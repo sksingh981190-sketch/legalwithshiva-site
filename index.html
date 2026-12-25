@@ -1958,6 +1958,26 @@
       .lws-reveal { opacity: 1 !important; transform: none !important; }
     }
 
+
+    /* Visual QA Fixes */
+    .reveal { opacity: 1 !important; transform: none !important; }
+    @media (min-width: 1025px) {
+      .header-inner { gap: 12px; }
+      .brand { flex: 0 0 auto; overflow: visible; }
+      .brand-name, .brand-sub { overflow: visible; text-overflow: clip; }
+      .nav-links { gap: 12px; font-size: 0.79rem; }
+      .header-actions { gap: 7px; }
+      .header-actions .btn-sm { padding: 7px 11px; font-size: 0.77rem; }
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #B89342, #E0C173) !important;
+      color: #14120E !important;
+      font-weight: 700 !important;
+    }
+    .srv-icon, .service-card .srv-top svg {
+      color: #8F6E24 !important;
+    }
+
   </style>
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Legal With Shiva | Rent Agreement &amp; Property Desk Greater Noida" />
@@ -2139,6 +2159,29 @@
     <!-- =========================================================
          PANEL 1: LEGAL & DOCUMENTATION WORK
     ========================================================== -->
+    
+    <!-- Live Scrolling Service Ticker -->
+    <div class="lws-marquee-wrap" aria-hidden="true">
+      <div class="lws-marquee-track">
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>11-Month Rent Agreement</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>Same-Day WhatsApp Draft</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>UPCOP Police Verification</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>Notary &amp; All Affidavits</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>6% Kisan Abadi Plots</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>GNIDA &amp; YEIDA TM / PTM</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>UP 2026 Stamp Duty Calculator</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>Doorstep Home Delivery</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>11-Month Rent Agreement</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>Same-Day WhatsApp Draft</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>UPCOP Police Verification</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>Notary &amp; All Affidavits</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>6% Kisan Abadi Plots</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>GNIDA &amp; YEIDA TM / PTM</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>UP 2026 Stamp Duty Calculator</span>
+        <span class="lws-marquee-item"><span class="lws-marquee-dot"></span>Doorstep Home Delivery</span>
+      </div>
+    </div>
+
     <section class="section division-panel active" id="panel-legal" role="tabpanel" aria-labelledby="tab-legal">
       <div class="container">
         <div class="section-head">
@@ -3809,5 +3852,103 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
   </button>
   <script type="module" src="/assets/lws-tracker.js"></script>
+
+  <button type="button" class="lws-top-btn" id="lws-top-btn" aria-label="Back to top">&uarr;</button>
+  <script>
+    (function () {
+      const hdr = document.querySelector(".site-header");
+      const topBtn = document.getElementById("lws-top-btn");
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY || 0;
+        if (hdr) hdr.classList.toggle("scrolled", y > 20);
+        if (topBtn) topBtn.classList.toggle("show", y > 420);
+      }, { passive: true });
+      if (topBtn) {
+        topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      }
+
+      // Interactive Hero Mini Stamp Duty Calculator (UP October 2026 slabs)
+      const slider = document.getElementById("hc-slider");
+      const rentDisplay = document.getElementById("hc-rent-display");
+      const totalEl = document.getElementById("hc-total");
+      const breakEl = document.getElementById("hc-breakdown");
+      const waEl = document.getElementById("hc-wa");
+      if (slider && rentDisplay && totalEl && breakEl) {
+        let mode = "11m";
+        const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+        function calcStamp(annual) {
+          if (annual <= 200000) return { duty: 1000, above: false };
+          if (annual <= 600000) return { duty: 3000, above: false };
+          if (annual <= 1000000) return { duty: 4500, above: false };
+          return { duty: 4500, above: true };
+        }
+        function updateHeroCalc() {
+          const monthly = Number(slider.value) || 18000;
+          const annual = monthly * 12;
+          const s = calcStamp(annual);
+          const reg = mode === "1y" ? s.duty : 0;
+          const total = s.duty + reg;
+          const plus = s.above ? "+" : "";
+          rentDisplay.textContent = fmt(monthly) + "/mo";
+          totalEl.textContent = fmt(total) + plus;
+          breakEl.innerHTML = mode === "1y"
+            ? `e-Stamp ${fmt(s.duty)}${plus}<br/>Reg. Fee ${fmt(reg)}${plus}`
+            : `e-Stamp ${fmt(s.duty)}${plus}<br/>No SRO visit`;
+          if (waEl) {
+            const msg = `Hello Legal With Shiva, I checked quick estimate for ${fmt(monthly)}/mo (${mode === "1y" ? "12 Months Registered" : "11 Months Notarized"}). Est. govt. fee: ${fmt(total)}${plus}. Please share exact quote.`;
+            waEl.href = "https://wa.me/919315573454?text=" + encodeURIComponent(msg);
+          }
+          document.querySelectorAll("#hc-chips .hc-chip").forEach((c) => {
+            c.classList.toggle("active", Number(c.dataset.hcRent) === monthly);
+          });
+        }
+        slider.addEventListener("input", updateHeroCalc);
+        slider.addEventListener("change", updateHeroCalc);
+        document.querySelectorAll("#hc-chips .hc-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            slider.value = btn.dataset.hcRent;
+            updateHeroCalc();
+          });
+        });
+        document.querySelectorAll("#hc-term button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#hc-term button").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            mode = btn.dataset.hcMode;
+            updateHeroCalc();
+          });
+        });
+        updateHeroCalc();
+      }
+
+      // Smooth scroll-reveal: immediately reveal anything in or above viewport on scroll/jump
+      const targets = Array.from(document.querySelectorAll(".service-card, .pillar-box, .step-item, .trust-item, .map-card"));
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const revealVisibleAndAbove = () => {
+          const vh = window.innerHeight || 800;
+          targets.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < vh + 100) el.classList.add("is-visible");
+          });
+        };
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-visible");
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.04, rootMargin: "120px 0px 80px 0px" });
+        targets.forEach((el, i) => {
+          el.classList.add("lws-reveal");
+          el.style.transitionDelay = Math.min((i % 4) * 45, 135) + "ms";
+          io.observe(el);
+        });
+        revealVisibleAndAbove();
+        window.addEventListener("scroll", revealVisibleAndAbove, { passive: true });
+        setTimeout(() => targets.forEach((el) => el.classList.add("is-visible")), 1200);
+      }
+    })();
+  </script>
 </body>
 </html>
