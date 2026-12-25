@@ -1,0 +1,21 @@
+{
+  "name": "Legal With Shiva \u2014 Greater Noida & YEIDA",
+  "short_name": "Legal With Shiva",
+  "description": "Rent Agreements, Police Verification, Notary, Affidavits, Registry, GNIDA/YEIDA Authority Work & Special Property Desk in Greater Noida.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#B89342",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
