@@ -2073,7 +2073,8 @@
               <span class="hc-badge">Live UP 2026</span>
               <span class="hc-tag">Free Instant Check</span>
             </div>
-            <h2 class="hc-title">Quick Rent Agreement Cost</h2>
+            <h2 class="hc-title">UP Stamp Duty Estimator</h2>
+            <p style="margin:-10px 0 13px;font-size:0.74rem;color:rgba(242,238,229,0.72);line-height:1.35;">Govt. stamp cost for your Rent Agreement</p>
             <div class="hc-label-row">
               <span>Monthly Rent</span>
               <span class="hc-rent-val" id="hc-rent-display">₹18,000/mo</span>
@@ -2092,7 +2093,7 @@
             </div>
             <div class="hc-result">
               <div>
-                <div class="hc-res-k">Est. Govt. Fee</div>
+                <div class="hc-res-k" id="hc-res-label">Est. Stamp Duty</div>
                 <div class="hc-res-v" id="hc-total">₹3,000</div>
               </div>
               <div class="hc-res-sub" id="hc-breakdown">e-Stamp ₹3,000<br/>No SRO visit</div>
@@ -2101,7 +2102,7 @@
               <a href="/stamp-duty-calculator/" class="hc-btn-gold">Full Calculator &rarr;</a>
               <a id="hc-wa" href="https://wa.me/919315573454?text=Hello%20Legal%20With%20Shiva%2C%20I%20need%20a%20Rent%20Agreement%20quote." target="_blank" rel="noopener" class="hc-btn-wa">WhatsApp Quote</a>
             </div>
-            <p class="hc-note">Based on Oct 2026 UP slab caps &bull; Final fee confirmed before draft.</p>
+            <p class="hc-note">Govt. stamp duty only (Oct 2026 UP slab) &bull; Drafting, notary &amp; delivery extra.</p>
           </aside>
         </div>
       </div>
@@ -3889,13 +3890,15 @@
           const reg = mode === "1y" ? s.duty : 0;
           const total = s.duty + reg;
           const plus = s.above ? "+" : "";
+          const resLabelEl = document.getElementById("hc-res-label");
+          if (resLabelEl) resLabelEl.textContent = mode === "1y" ? "Est. Stamp + Reg. Fee" : "Est. Stamp Duty";
           rentDisplay.textContent = fmt(monthly) + "/mo";
           totalEl.textContent = fmt(total) + plus;
           breakEl.innerHTML = mode === "1y"
             ? `e-Stamp ${fmt(s.duty)}${plus}<br/>Reg. Fee ${fmt(reg)}${plus}`
             : `e-Stamp ${fmt(s.duty)}${plus}<br/>No SRO visit`;
           if (waEl) {
-            const msg = `Hello Legal With Shiva, I checked quick estimate for ${fmt(monthly)}/mo (${mode === "1y" ? "12 Months Registered" : "11 Months Notarized"}). Est. govt. fee: ${fmt(total)}${plus}. Please share exact quote.`;
+            const msg = `Hello Legal With Shiva, I checked quick estimate for ${fmt(monthly)}/mo (${mode === "1y" ? "12 Months Registered" : "11 Months Notarized"}). Est. govt. stamp/reg. duty: ${fmt(total)}${plus}. Please share total quote (incl. drafting, notary & delivery).`;
             waEl.href = "https://wa.me/919315573454?text=" + encodeURIComponent(msg);
           }
           document.querySelectorAll("#hc-chips .hc-chip").forEach((c) => {
