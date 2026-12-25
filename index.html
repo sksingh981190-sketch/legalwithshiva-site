@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -1313,6 +1313,651 @@
       .map-card { grid-template-columns: minmax(0, 1fr); }
       .map-visual { height: 210px; }
     }
+
+    /* ================================================================
+       LEGAL WITH SHIVA 2.0 — SIGNATURE OBSIDIAN & CHAMPAGNE GOLD THEME
+    ================================================================ */
+    :root {
+      --obs: #0E1015;
+      --obs-2: #161A22;
+      --obs-line: rgba(255, 255, 255, 0.11);
+      --gold-bright: #E6C77A;
+      --gold-grad: linear-gradient(135deg, #B89342 0%, #DFBE6F 55%, #C69E45 100%);
+      --shadow-glow: 0 22px 54px rgba(10, 12, 18, 0.24);
+    }
+
+    h1, h2, h3, .brand-name, .div-title, .step-num {
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
+    }
+
+    /* Sleek Header Polish */
+    .site-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(223, 213, 194, 0.72);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .site-header.scrolled {
+      box-shadow: 0 8px 28px rgba(14, 16, 21, 0.08);
+      background: rgba(255, 255, 255, 0.98);
+    }
+    .nav-links { gap: 15px; font-size: 0.82rem; font-weight: 600; }
+    .nav-links a, .nav-links button { position: relative; }
+    .nav-links a::after, .nav-links button::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 2px;
+      background: var(--gold-grad);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+      border-radius: 2px;
+    }
+    .nav-links a:hover::after, .nav-links button:hover::after, .nav-links button.active-nav::after {
+      transform: scaleX(1);
+    }
+
+    /* Hero Scroll Progress Bar */
+    .scroll-progress {
+      background: var(--gold-grad) !important;
+      height: 3px !important;
+    }
+
+    /* Obsidian-Gold Split Hero */
+    .hero {
+      position: relative;
+      background-color: var(--obs);
+      background-image:
+        radial-gradient(ellipse 68% 72% at 78% 22%, rgba(212, 175, 90, 0.22) 0%, rgba(212, 175, 90, 0) 62%),
+        radial-gradient(ellipse 46% 52% at 10% 85%, rgba(21, 122, 70, 0.16) 0%, rgba(21, 122, 70, 0) 65%),
+        linear-gradient(108deg, rgba(11, 13, 18, 0.94) 0%, rgba(16, 19, 26, 0.88) 54%, rgba(14, 17, 23, 0.78) 100%),
+        url("assets/desk-hero.webp");
+      background-size: cover;
+      background-position: center right;
+      color: #F7F4EC;
+      padding: 46px 0 112px;
+      border-bottom: 1px solid rgba(223, 190, 111, 0.22);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(230, 199, 122, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(230, 199, 122, 0.045) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 90%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 90%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px; height: 420px;
+      right: -120px; top: -140px;
+      background: radial-gradient(circle, rgba(223, 190, 111, 0.24), transparent 70%);
+      border-radius: 50%;
+      filter: blur(18px);
+      animation: lwsFloatGlow 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes lwsFloatGlow {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+      100% { transform: translate(-28px, 34px) scale(1.12); opacity: 1; }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+      gap: 34px;
+      align-items: center;
+    }
+    .hero-content { max-width: 650px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(230, 199, 122, 0.12);
+      border: 1px solid rgba(230, 199, 122, 0.36);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(230, 199, 122, 0.9);
+    }
+    .hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(1.92rem, 3.65vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+    }
+    .hero-accent {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      background: linear-gradient(120deg, #F3DBA0 0%, #D9AE53 55%, #F7E5B4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding-right: 4px;
+    }
+    .hero-lead {
+      color: rgba(242, 238, 229, 0.84);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin: 0 0 22px;
+      max-width: 56ch;
+    }
+
+    /* Dark Glass Search Bar */
+    .hero-search-box {
+      background: rgba(255, 255, 255, 0.97) !important;
+      border: 1.5px solid rgba(230, 199, 122, 0.55) !important;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32) !important;
+      border-radius: 12px !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .hero-search-box:focus-within {
+      border-color: var(--gold-bright) !important;
+      box-shadow: 0 0 0 4px rgba(230, 199, 122, 0.22), 0 18px 42px rgba(0, 0, 0, 0.38) !important;
+      transform: translateY(-1px);
+    }
+    .hero-search-btn {
+      background: var(--gold-grad) !important;
+      color: #14120E !important;
+      font-weight: 700 !important;
+      border-radius: 8px !important;
+    }
+    .hero-search-btn:hover { filter: brightness(1.06); }
+    .search-dropdown {
+      background: #FFFFFF !important;
+      color: var(--ink) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34) !important;
+    }
+
+    /* Dark Glass Popular Chips */
+    .quick-label { color: rgba(230, 199, 122, 0.9) !important; font-weight: 600 !important; }
+    .q-chip {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.19) !important;
+      color: #F4EFE3 !important;
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease !important;
+    }
+    .q-chip:hover {
+      background: rgba(230, 199, 122, 0.2) !important;
+      border-color: var(--gold-bright) !important;
+      color: #FFFFFF !important;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Meta Strip */
+    .hero-meta {
+      border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: rgba(235, 230, 218, 0.85) !important;
+      margin-top: 18px;
+    }
+    .hero-meta-item svg { color: var(--gold-bright) !important; }
+    .live-pill {
+      background: rgba(21, 122, 70, 0.22) !important;
+      border: 1px solid rgba(56, 216, 123, 0.42) !important;
+      color: #B6F7D0 !important;
+    }
+
+    /* Hero Right: Interactive Mini Stamp Duty Glass Widget */
+    .hero-calc-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(230, 199, 122, 0.34);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-calc-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      background: var(--gold-grad);
+    }
+    .hc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hc-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #1A150B;
+      background: var(--gold-grad);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .hc-tag {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 500;
+    }
+    .hc-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+    }
+    .hc-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 6px;
+    }
+    .hc-rent-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .hc-slider {
+      width: 100%;
+      accent-color: #DFBE6F;
+      cursor: pointer;
+      margin: 0 0 10px;
+    }
+    .hc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .hc-chip {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hc-chip.active, .hc-chip:hover {
+      background: rgba(230, 199, 122, 0.24);
+      border-color: var(--gold-bright);
+      color: #FFFFFF;
+    }
+    .hc-term {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .hc-term button {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .hc-term button.active {
+      background: #FFFFFF;
+      color: #14120E;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+    .hc-result {
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(230, 199, 122, 0.24);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hc-res-k { font-size: 0.7rem; color: rgba(255, 255, 255, 0.68); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .hc-res-v { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--gold-bright); line-height: 1.1; }
+    .hc-res-sub { font-size: 0.71rem; color: rgba(255, 255, 255, 0.74); text-align: right; max-width: 130px; line-height: 1.35; }
+    .hc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hc-btn-gold {
+      background: var(--gold-grad);
+      color: #14120E;
+      border: 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .hc-btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .hc-btn-wa {
+      background: #1A9354;
+      color: #FFFFFF;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .hc-btn-wa:hover { background: #157A46; transform: translateY(-1px); }
+    .hc-note { font-size: 0.66rem; color: rgba(255, 255, 255, 0.56); margin: 10px 0 0; text-align: center; }
+
+    /* Elevated Division Switcher */
+    .division-wrap { margin-top: -70px; }
+    .division-switcher {
+      border-radius: 18px !important;
+      border: 1px solid rgba(223, 190, 111, 0.42) !important;
+      box-shadow: var(--shadow-glow) !important;
+      padding: 9px !important;
+    }
+    .div-tab {
+      border-radius: 13px !important;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .div-tab:hover { transform: translateY(-2px); border-color: rgba(184, 147, 66, 0.45) !important; }
+    .div-tab.active {
+      background: linear-gradient(135deg, #161920 0%, #232732 100%) !important;
+      color: #FFFFFF !important;
+      border-color: rgba(223, 190, 111, 0.65) !important;
+      box-shadow: 0 12px 28px rgba(14, 16, 21, 0.22) !important;
+    }
+    .div-tab.active .div-title { color: #FFFFFF !important; }
+    .div-tab.active .div-sub { color: rgba(242, 238, 229, 0.78) !important; }
+    .div-tab.active .div-kicker { color: var(--gold-bright) !important; }
+    .div-tab.active .div-icon {
+      background: var(--gold-grad) !important;
+      color: #15120B !important;
+      border-color: transparent !important;
+      transform: scale(1.04);
+    }
+
+    /* Animated Service Marquee Ticker */
+    .lws-marquee-wrap {
+      margin-top: 20px;
+      background: var(--obs);
+      border-top: 1px solid rgba(223, 190, 111, 0.28);
+      border-bottom: 1px solid rgba(223, 190, 111, 0.28);
+      overflow: hidden;
+      padding: 11px 0;
+      user-select: none;
+    }
+    .lws-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      animation: lwsMarquee 34s linear infinite;
+    }
+    .lws-marquee-wrap:hover .lws-marquee-track { animation-play-state: paused; }
+    .lws-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #F3EEE1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .lws-marquee-dot {
+      width: 6px; height: 6px;
+      border-radius: 2px;
+      background: var(--gold-bright);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    @keyframes lwsMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Trust Strip Polish */
+    .trust-strip {
+      border-radius: 14px !important;
+      border: 1px solid var(--border-strong) !important;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%) !important;
+      box-shadow: 0 8px 24px rgba(17, 18, 20, 0.045);
+    }
+
+    /* Service Cards Hover Delight */
+    .service-card {
+      border-radius: 14px !important;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      background: var(--gold-grad);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(184, 147, 66, 0.55) !important;
+      box-shadow: 0 18px 38px rgba(17, 18, 20, 0.1) !important;
+    }
+    .service-card:hover::before, .service-card.featured::before { transform: scaleX(1); }
+
+    /* Dark Obsidian Authority & Coverage Band */
+    .authority-band {
+      background-color: var(--obs) !important;
+      background-image:
+        radial-gradient(ellipse 65% 65% at 15% 20%, rgba(223, 190, 111, 0.16) 0%, transparent 65%),
+        linear-gradient(108deg, rgba(11, 13, 18, 0.94) 0%, rgba(18, 21, 28, 0.88) 58%, rgba(12, 14, 20, 0.92) 100%),
+        url("assets/noida-skyline.webp") !important;
+      color: #F6F2E8 !important;
+      border-top: 1px solid rgba(223, 190, 111, 0.28) !important;
+      border-bottom: 1px solid rgba(223, 190, 111, 0.28) !important;
+      padding: 66px 0 !important;
+    }
+    .authority-band .kicker { color: var(--gold-bright) !important; }
+    .authority-band .section-title { color: #FFFFFF !important; }
+    .authority-band .section-desc { color: rgba(242, 238, 229, 0.8) !important; }
+    .authority-band .area-chip {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      color: #F4EFE3 !important;
+      transition: all 0.18s ease !important;
+    }
+    .authority-band .area-chip:hover {
+      background: var(--gold-grad) !important;
+      border-color: transparent !important;
+      color: #14120E !important;
+      transform: translateY(-2px);
+    }
+    .authority-band .area-chip.highlight {
+      background: rgba(230, 199, 122, 0.18) !important;
+      border-color: rgba(230, 199, 122, 0.55) !important;
+      color: #FCE9B8 !important;
+    }
+    .authority-band .pillar-box {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      border-top: 2px solid rgba(230, 199, 122, 0.55) !important;
+      backdrop-filter: blur(10px);
+      border-radius: 12px !important;
+      transition: transform 0.2s ease, background 0.2s ease !important;
+    }
+    .authority-band .pillar-box:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.1) !important;
+    }
+    .authority-band .pillar-box h4 { color: #FFFFFF !important; }
+    .authority-band .pillar-box p { color: rgba(235, 230, 218, 0.78) !important; }
+    .authority-band .map-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(230, 199, 122, 0.45) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36) !important;
+      border-radius: 16px !important;
+      overflow: hidden;
+    }
+    .authority-band .map-info h3 { color: var(--ink) !important; }
+    .authority-band .map-info p { color: var(--ink-soft) !important; }
+
+    /* Editorial Process Steps */
+    .step-item {
+      position: relative;
+      border-radius: 16px !important;
+      padding: 28px 26px !important;
+      box-shadow: 0 8px 26px rgba(17, 18, 20, 0.045);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+    .step-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold) !important;
+      box-shadow: 0 18px 36px rgba(17, 18, 20, 0.09);
+    }
+    .step-num {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--gold-tint);
+      border: 1px solid #E5D4A9;
+      font-size: 1.05rem !important;
+      font-weight: 800 !important;
+      margin-bottom: 14px !important;
+    }
+
+    /* Spotlight Banner before Footer */
+    .lws-spotlight {
+      padding: 36px 0;
+      background: linear-gradient(120deg, #0E1015 0%, #1B1E27 55%, #2B2416 100%);
+      border-top: 1px solid rgba(230, 199, 122, 0.35);
+      border-bottom: 1px solid rgba(230, 199, 122, 0.28);
+      color: #FFFFFF;
+    }
+    .lws-spot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .lws-spot-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .lws-spot-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.22rem, 2.2vw, 1.62rem);
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: #FFFFFF;
+    }
+    .lws-spot-sub { font-size: 0.9rem; color: rgba(242, 238, 229, 0.8); margin: 0; max-width: 56ch; }
+    .lws-spot-btn-gold {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-grad); color: #14120E;
+      padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .lws-spot-btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .lws-spot-btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.08); color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.24);
+      padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 0.88rem;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .lws-spot-btn-ghost:hover { background: rgba(255,255,255,0.16); border-color: var(--gold-bright); }
+
+    /* Subtle Scroll Reveal (safe fallback) */
+    .lws-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .lws-reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Back to Top Button */
+    .lws-top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 84px;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--obs);
+      color: var(--gold-bright);
+      border: 1px solid rgba(230, 199, 122, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.18s ease;
+      z-index: 55;
+    }
+    .lws-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .lws-top-btn:hover { background: #232732; }
+
+    /* Responsive Hero Grid */
+    @media (max-width: 1120px) {
+      .nav-links { gap: 12px; font-size: 0.78rem; }
+    }
+    @media (max-width: 960px) {
+      .hero { padding: 34px 0 96px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .hero-content { max-width: none; }
+    }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.72rem; }
+      .hero-calc-card { padding: 18px; }
+      .hc-actions { grid-template-columns: 1fr; }
+      .lws-top-btn { right: 14px; bottom: 76px; width: 38px; height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero::after, .lws-marquee-track { animation: none !important; }
+      .lws-reveal { opacity: 1 !important; transform: none !important; }
+    }
+
   </style>
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Legal With Shiva | Rent Agreement &amp; Property Desk Greater Noida" />
@@ -1337,9 +1982,9 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <button type="button" class="active-nav" data-switch-division="legal" data-i18n="navLegal">Legal Work</button>
         <button type="button" data-switch-division="property" data-i18n="navProperty">Property Desk</button>
-        <a href="/stamp-duty-calculator">Stamp Calc</a>
-          <a href="/guides">Guides</a>
-          <a href="/rent-connect">Rent Hub</a>
+        <a href="/stamp-duty-calculator/">Stamp Calc</a>
+          <a href="/guides/">Guides</a>
+          <a href="/rent-connect/">Rent Hub</a>
         <a href="#coverage" data-i18n="navCoverage">GNIDA &amp; YEIDA</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
@@ -1359,9 +2004,10 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
+        <div class="hero-grid">
         <div class="hero-content">
           <div class="hero-eyebrow" data-i18n="heroEyebrow">Greater Noida &amp; Yamuna Expressway</div>
-          <h1 id="hero-title">One Trusted Desk for Legal Work &amp; Property Services</h1>
+          <h1 id="hero-title">One Trusted Desk for <span class="hero-accent">Legal Work</span> &amp; Property Services</h1>
           <p class="hero-lead" data-i18n="heroLead">
             Choose your section below — complete property legal &amp; authority documentation at your doorstep, or our dedicated Special Property Desk for renting, buying, selling, Owners &amp; Dealers.
           </p>
@@ -1399,6 +2045,44 @@
               <span>Base: Gamma 2, Greater Noida</span>
             </span>
           </div>
+        </div>
+
+          <!-- INTERACTIVE MINI STAMP DUTY CALCULATOR -->
+          <aside class="hero-calc-card" aria-label="Quick UP Stamp Duty Calculator">
+            <div class="hc-top">
+              <span class="hc-badge">Live UP 2026</span>
+              <span class="hc-tag">Free Instant Check</span>
+            </div>
+            <h2 class="hc-title">Quick Rent Agreement Cost</h2>
+            <div class="hc-label-row">
+              <span>Monthly Rent</span>
+              <span class="hc-rent-val" id="hc-rent-display">₹18,000/mo</span>
+            </div>
+            <input type="range" id="hc-slider" class="hc-slider" min="5000" max="100000" step="1000" value="18000" aria-label="Monthly rent amount" />
+            <div class="hc-chips" id="hc-chips">
+              <button type="button" class="hc-chip" data-hc-rent="12000">₹12k</button>
+              <button type="button" class="hc-chip active" data-hc-rent="18000">₹18k</button>
+              <button type="button" class="hc-chip" data-hc-rent="25000">₹25k</button>
+              <button type="button" class="hc-chip" data-hc-rent="40000">₹40k</button>
+              <button type="button" class="hc-chip" data-hc-rent="60000">₹60k</button>
+            </div>
+            <div class="hc-term" id="hc-term">
+              <button type="button" class="active" data-hc-mode="11m">11 Months (Notary)</button>
+              <button type="button" data-hc-mode="1y">12 Months (Regd.)</button>
+            </div>
+            <div class="hc-result">
+              <div>
+                <div class="hc-res-k">Est. Govt. Fee</div>
+                <div class="hc-res-v" id="hc-total">₹3,000</div>
+              </div>
+              <div class="hc-res-sub" id="hc-breakdown">e-Stamp ₹3,000<br/>No SRO visit</div>
+            </div>
+            <div class="hc-actions">
+              <a href="/stamp-duty-calculator/" class="hc-btn-gold">Full Calculator &rarr;</a>
+              <a id="hc-wa" href="https://wa.me/919315573454?text=Hello%20Legal%20With%20Shiva%2C%20I%20need%20a%20Rent%20Agreement%20quote." target="_blank" rel="noopener" class="hc-btn-wa">WhatsApp Quote</a>
+            </div>
+            <p class="hc-note">Based on Oct 2026 UP slab caps &bull; Final fee confirmed before draft.</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -2039,7 +2723,7 @@
             <strong style="color:#7F5E1B;text-transform:uppercase;font-size:11px;letter-spacing:.06em;margin-right:8px;background:#EFE4C6;padding:3px 8px;border-radius:999px;">New</strong>
             <strong>Student, PG &amp; Flat Rent Connect Board:</strong> Owners looking for students &amp; tenants needing flats/PGs can connect free (phone numbers stay private).
           </div>
-          <a href="/rent-connect" class="btn btn-dark btn-sm">Open Rent Hub &rarr;</a>
+          <a href="/rent-connect/" class="btn btn-dark btn-sm">Open Rent Hub &rarr;</a>
         </div>
 
         <!-- 4 Core Property Transaction Cards -->
@@ -2455,20 +3139,20 @@
 
   <!-- Footer -->
   
-  <section style="padding:22px 0;background:#FAF8F3;border-top:1px solid #ECE6DA;border-bottom:1px solid #ECE6DA;">
-    <div style="width:100%;max-width:1120px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
-      <div style="max-width:640px;">
-        <div style="font-size:11.5px;font-weight:700;color:#8F6E24;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Free UP 2026 Tool &amp; Guides</div>
-        <div style="font-size:16px;font-weight:700;color:#1F1D1A;">Estimate UP Rent Agreement Stamp Duty &amp; Check Compliance</div>
-        <div style="font-size:13.5px;color:#5A544B;margin-top:3px;">Check October 2026 UP slab rates (11 months to 10 years), security deposit caps, UPCOP police verification &amp; GNIDA/YEIDA checklists.</div>
+  <section class="lws-spotlight">
+    <div class="container lws-spot-inner">
+      <div>
+        <div class="lws-spot-eyebrow">Free UP 2026 Tool &amp; Knowledge Hub</div>
+        <h2 class="lws-spot-title">Estimate Stamp Duty &amp; Check Compliance in 10 Seconds</h2>
+        <p class="lws-spot-sub">Use our free UP Rent Agreement Calculator (11 months to 10 years) and step-by-step guides for UPCOP Police Verification, GNIDA TM, and YEIDA plots.</p>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:9px;">
-        <a href="/stamp-duty-calculator" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:10px;background:#1F1D1A;color:#FFFFFF;font-size:13.5px;font-weight:600;">Stamp Duty Calculator &rarr;</a>
-        <a href="/guides" style="display:inline-flex;align-items:center;padding:10px 16px;border-radius:10px;background:#FFFFFF;color:#1F1D1A;border:1px solid #DFD5C2;font-size:13.5px;font-weight:600;">Browse Guides</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="/stamp-duty-calculator/" class="lws-spot-btn-gold">Open Stamp Calculator &rarr;</a>
+        <a href="/guides/" class="lws-spot-btn-ghost">Browse All Guides</a>
       </div>
     </div>
   </section>
-  <footer class="site-footer">
+<footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -2502,9 +3186,9 @@
             <li><a href="/gnida-yeida-6-percent-kisan-abadi">6% Kisan Abadi &amp; GNIDA/YEIDA</a></li>
             <li><a href="/property-registry-tm-ptm-greater-noida">Registry, TM &amp; Mortgage (PTM)</a></li>
             <li><a href="/greater-noida-property-desk">Rent, Buy &amp; Sell Property Desk</a></li>
-            <li><a href="/stamp-duty-calculator">UP Stamp Duty Calculator (2026)</a></li>
-            <li><a href="/guides">Legal &amp; Property Guides</a></li>
-            <li><a href="/rent-connect">Student, PG &amp; Flat Rent Connect</a></li>
+            <li><a href="/stamp-duty-calculator/">UP Stamp Duty Calculator (2026)</a></li>
+            <li><a href="/guides/">Legal &amp; Property Guides</a></li>
+            <li><a href="/rent-connect/">Student, PG &amp; Flat Rent Connect</a></li>
           </ul>
         </div>
         <div class="footer-col">
