@@ -1986,7 +1986,7 @@
   <!-- GA4 Setup: paste your Google Analytics 4 gtag.js snippet (G-XXXXXXXXXX) here once created -->
 </head>
 <body>
-  <!-- 2-Second Logo Opening Animation (Homepage only; click/tap to skip) -->
+  <!-- 4-Second Logo Opening Animation (Homepage only; click/tap to skip) -->
   <style>
     #lws-intro {
       position: fixed;
@@ -2017,7 +2017,7 @@
       height: 340px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(201, 168, 92, 0.24) 0%, rgba(184, 147, 66, 0.06) 45%, transparent 72%);
-      animation: lwsGlowPulse 1.8s ease-out forwards;
+      animation: lwsGlowPulse 3.6s ease-out forwards;
       pointer-events: none;
     }
     .lws-intro-ring-wrap {
@@ -2048,7 +2048,7 @@
       stroke-linecap: round;
       stroke-dasharray: 452;
       stroke-dashoffset: 452;
-      animation: lwsRingDraw 1.25s cubic-bezier(0.25, 0.9, 0.35, 1) 0.08s forwards;
+      animation: lwsRingDraw 1.75s cubic-bezier(0.25, 0.9, 0.35, 1) 0.1s forwards;
     }
     .lws-intro-logo-box {
       position: relative;
@@ -2061,7 +2061,7 @@
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(201, 168, 92, 0.22);
       opacity: 0;
       transform: scale(0.68);
-      animation: lwsLogoPop 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+      animation: lwsLogoPop 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
     }
     .lws-intro-logo-box img {
       width: 100%;
@@ -2075,7 +2075,7 @@
       inset: 0;
       background: linear-gradient(120deg, transparent 22%, rgba(255, 245, 212, 0.55) 48%, transparent 72%);
       transform: translateX(-130%);
-      animation: lwsSheen 0.85s ease-in-out 0.65s forwards;
+      animation: lwsSheen 1.15s ease-in-out 1.0s forwards;
       pointer-events: none;
     }
     .lws-intro-title {
@@ -2090,14 +2090,14 @@
       padding: 0 16px;
       opacity: 0;
       transform: translateY(12px);
-      animation: lwsTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+      animation: lwsTextReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
     }
     .lws-intro-divider {
       width: 0;
       height: 1.5px;
       margin: 11px 0 10px;
       background: linear-gradient(90deg, transparent 0%, #E2C57E 50%, transparent 100%);
-      animation: lwsDividerExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
+      animation: lwsDividerExpand 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
     }
     .lws-intro-sub {
       font-size: clamp(0.68rem, 2.1vw, 0.78rem);
@@ -2109,7 +2109,7 @@
       padding: 0 18px;
       opacity: 0;
       transform: translateY(8px);
-      animation: lwsSubReveal 0.55s ease-out 0.68s forwards;
+      animation: lwsSubReveal 0.7s ease-out 1.15s forwards;
     }
     .lws-intro-bar {
       width: min(190px, 52vw);
@@ -2119,14 +2119,14 @@
       border-radius: 999px;
       overflow: hidden;
       opacity: 0;
-      animation: lwsFadeIn 0.25s ease 0.25s forwards;
+      animation: lwsFadeIn 0.3s ease 0.25s forwards;
     }
     .lws-intro-bar span {
       display: block;
       width: 0%;
       height: 100%;
       background: linear-gradient(90deg, #B89342 0%, #F1D996 100%);
-      animation: lwsBarFill 1.5s cubic-bezier(0.25, 0.8, 0.35, 1) 0.12s forwards;
+      animation: lwsBarFill 3.35s cubic-bezier(0.25, 0.8, 0.35, 1) 0.15s forwards;
     }
     .lws-intro-skip {
       position: absolute;
@@ -2136,7 +2136,7 @@
       text-transform: uppercase;
       color: rgba(242, 238, 229, 0.45);
       opacity: 0;
-      animation: lwsFadeIn 0.4s ease 0.5s forwards;
+      animation: lwsFadeIn 0.4s ease 0.6s forwards;
     }
     @keyframes lwsLogoPop {
       0% { opacity: 0; transform: scale(0.68); }
@@ -2219,12 +2219,12 @@
         }, 560);
       }
       el.addEventListener("click", dismiss, { passive: true });
-      // Auto-dismiss right at ~1.65s so full exit finishes at ~2.1s
-      setTimeout(dismiss, 1650);
+      // Auto-dismiss at 3.55s so smooth 0.45s fade-out completes right at ~4.0s
+      setTimeout(dismiss, 3550);
       // Hard safety cleanup in case tab was backgrounded
       setTimeout(function () {
         if (el && el.parentNode) el.parentNode.removeChild(el);
-      }, 2800);
+      }, 5200);
     })();
   </script>
 
