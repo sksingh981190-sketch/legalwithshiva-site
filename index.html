@@ -1986,6 +1986,248 @@
   <!-- GA4 Setup: paste your Google Analytics 4 gtag.js snippet (G-XXXXXXXXXX) here once created -->
 </head>
 <body>
+  <!-- 2-Second Logo Opening Animation (Homepage only; click/tap to skip) -->
+  <style>
+    #lws-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #262016 0%, #141210 58%, #0B0A08 100%);
+      overflow: hidden;
+      opacity: 1;
+      visibility: visible;
+      cursor: pointer;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.45s ease;
+    }
+    #lws-intro.lws-intro-hide {
+      opacity: 0;
+      transform: scale(1.035);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .lws-intro-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 92, 0.24) 0%, rgba(184, 147, 66, 0.06) 45%, transparent 72%);
+      animation: lwsGlowPulse 1.8s ease-out forwards;
+      pointer-events: none;
+    }
+    .lws-intro-ring-wrap {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .lws-intro-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .lws-intro-ring-track {
+      fill: none;
+      stroke: rgba(226, 197, 126, 0.16);
+      stroke-width: 2;
+    }
+    .lws-intro-ring-draw {
+      fill: none;
+      stroke: url(#lwsGoldGrad);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-dasharray: 452;
+      stroke-dashoffset: 452;
+      animation: lwsRingDraw 1.25s cubic-bezier(0.25, 0.9, 0.35, 1) 0.08s forwards;
+    }
+    .lws-intro-logo-box {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 2px solid rgba(226, 197, 126, 0.72);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(201, 168, 92, 0.22);
+      opacity: 0;
+      transform: scale(0.68);
+      animation: lwsLogoPop 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+    }
+    .lws-intro-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lws-intro-logo-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 22%, rgba(255, 245, 212, 0.55) 48%, transparent 72%);
+      transform: translateX(-130%);
+      animation: lwsSheen 0.85s ease-in-out 0.65s forwards;
+      pointer-events: none;
+    }
+    .lws-intro-title {
+      font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 4.4vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F7F1E3;
+      margin: 0;
+      text-align: center;
+      padding: 0 16px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: lwsTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+    }
+    .lws-intro-divider {
+      width: 0;
+      height: 1.5px;
+      margin: 11px 0 10px;
+      background: linear-gradient(90deg, transparent 0%, #E2C57E 50%, transparent 100%);
+      animation: lwsDividerExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
+    }
+    .lws-intro-sub {
+      font-size: clamp(0.68rem, 2.1vw, 0.78rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #E2C57E;
+      text-align: center;
+      padding: 0 18px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: lwsSubReveal 0.55s ease-out 0.68s forwards;
+    }
+    .lws-intro-bar {
+      width: min(190px, 52vw);
+      height: 2px;
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      opacity: 0;
+      animation: lwsFadeIn 0.25s ease 0.25s forwards;
+    }
+    .lws-intro-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #B89342 0%, #F1D996 100%);
+      animation: lwsBarFill 1.5s cubic-bezier(0.25, 0.8, 0.35, 1) 0.12s forwards;
+    }
+    .lws-intro-skip {
+      position: absolute;
+      bottom: 22px;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(242, 238, 229, 0.45);
+      opacity: 0;
+      animation: lwsFadeIn 0.4s ease 0.5s forwards;
+    }
+    @keyframes lwsLogoPop {
+      0% { opacity: 0; transform: scale(0.68); }
+      65% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes lwsRingDraw {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes lwsGlowPulse {
+      0% { transform: scale(0.65); opacity: 0; }
+      45% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1.18); opacity: 0.7; }
+    }
+    @keyframes lwsSheen {
+      to { transform: translateX(130%); }
+    }
+    @keyframes lwsTextReveal {
+      to { opacity: 1; transform: translateY(0); letter-spacing: 0.09em; }
+    }
+    @keyframes lwsDividerExpand {
+      to { width: 140px; }
+    }
+    @keyframes lwsSubReveal {
+      to { opacity: 0.92; transform: translateY(0); }
+    }
+    @keyframes lwsBarFill {
+      to { width: 100%; }
+    }
+    @keyframes lwsFadeIn {
+      to { opacity: 1; }
+    }
+    @media (max-width: 520px) {
+      .lws-intro-ring-wrap { width: 128px; height: 128px; margin-bottom: 16px; }
+      .lws-intro-logo-box { width: 100px; height: 100px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #lws-intro { display: none !important; }
+    }
+  </style>
+  <div id="lws-intro" aria-hidden="true" role="presentation">
+    <div class="lws-intro-glow"></div>
+    <div class="lws-intro-ring-wrap">
+      <svg class="lws-intro-svg" viewBox="0 0 152 152">
+        <defs>
+          <linearGradient id="lwsGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F2DB9B" />
+            <stop offset="50%" stop-color="#C7A252" />
+            <stop offset="100%" stop-color="#8F6E24" />
+          </linearGradient>
+        </defs>
+        <circle class="lws-intro-ring-track" cx="76" cy="76" r="72" />
+        <circle class="lws-intro-ring-draw" cx="76" cy="76" r="72" />
+      </svg>
+      <div class="lws-intro-logo-box">
+        <img src="assets/logo-user.webp" alt="" width="120" height="120" fetchpriority="high" decoding="sync" />
+      </div>
+    </div>
+    <div class="lws-intro-title">Legal With Shiva</div>
+    <div class="lws-intro-divider"></div>
+    <div class="lws-intro-sub">Documentation &amp; Property Desk</div>
+    <div class="lws-intro-bar"><span></span></div>
+    <div class="lws-intro-skip">Tap to skip</div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById("lws-intro");
+      if (!el) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.remove();
+        return;
+      }
+      var done = false;
+      function dismiss() {
+        if (done) return;
+        done = true;
+        el.classList.add("lws-intro-hide");
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 560);
+      }
+      el.addEventListener("click", dismiss, { passive: true });
+      // Auto-dismiss right at ~1.65s so full exit finishes at ~2.1s
+      setTimeout(dismiss, 1650);
+      // Hard safety cleanup in case tab was backgrounded
+      setTimeout(function () {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      }, 2800);
+    })();
+  </script>
+
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Header -->
