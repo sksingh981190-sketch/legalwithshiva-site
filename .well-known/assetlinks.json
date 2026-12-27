@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.legalwithshiva.app",
+      "sha256_cert_fingerprints": [
+        "7D:C7:E4:AC:F6:DE:C0:74:3B:2E:14:F1:42:81:C7:EA:CA:E9:6B:D2:0F:C8:2F:17:F2:2C:39:17:02:56:33:50"
+      ]
+    }
+  }
+]
