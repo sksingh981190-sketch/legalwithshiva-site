@@ -2308,6 +2308,14 @@
             <button type="button" class="q-chip" data-quick-search="Property Sale">Sale / Purchase</button>
           </div>
 
+          <div class="hero-app-row">
+            <button type="button" class="hero-app-btn" data-install-app id="hero-install-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span data-install-label>Download App (Home Screen)</span>
+            </button>
+            <a href="/downloads/LegalWithShiva-v1.0.0-release.apk" download="LegalWithShiva-v1.0.0-release.apk" class="hero-apk-link">Direct APK (4.3 MB)</a>
+          </div>
+
           <div class="hero-meta">
             <span class="live-pill" id="live-status-pill"><span class="live-dot" id="live-dot"></span><span id="live-status-text">9:00 AM &ndash; 7:00 PM Daily</span></span>
             <span class="hero-meta-item">
@@ -4332,6 +4340,177 @@
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       });
     }
+  </script>
+
+  <style>
+    .hero-app-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 14px 0 16px;
+    }
+    .hero-app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid #F0D48C;
+      background: linear-gradient(135deg, #F0D48C 0%, #C69F47 100%);
+      color: #0E1624;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(184, 147, 66, 0.34);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hero-app-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(184, 147, 66, 0.44); }
+    .hero-app-btn:active { transform: scale(0.98); }
+    .hero-app-btn.installed {
+      background: #157A46;
+      border-color: #26A463;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(21, 122, 70, 0.28);
+    }
+    .hero-apk-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #E6C77A;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hero-apk-link:hover { color: #FFF3CE; }
+    .lws-inst-steps {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: #3D3830;
+      line-height: 1.55;
+    }
+    .lws-inst-steps li { margin-bottom: 8px; }
+    .lws-inst-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lws-inst-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+    }
+    .lws-inst-primary {
+      background: #0B1A2D;
+      color: #F0D48C;
+      border: 1.5px solid #B89342;
+    }
+    .lws-inst-secondary {
+      background: #FAF8F3;
+      color: #1F1D1A;
+      border: 1px solid #DFD5C2;
+    }
+  </style>
+
+  <div class="ra-modal-backdrop" id="lws-install-modal" role="dialog" aria-modal="true" aria-labelledby="lws-install-title">
+    <div class="ra-modal" style="max-width:440px;">
+      <div class="ra-modal-head">
+        <div>
+          <div class="ra-modal-eyebrow">Legal With Shiva &bull; 100% Free App</div>
+          <h3 id="lws-install-title">Home Screen Par Install Karein</h3>
+        </div>
+        <button type="button" class="ra-modal-close" id="lws-install-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="ra-modal-body">
+        <div id="lws-install-guide"></div>
+        <div class="lws-inst-actions">
+          <a class="lws-inst-btn lws-inst-primary" href="/downloads/LegalWithShiva-v1.0.0-release.apk" download="LegalWithShiva-v1.0.0-release.apk">&#11015;&#65039; Direct Android APK Download (4.3 MB)</a>
+          <a class="lws-inst-btn lws-inst-secondary" href="/app/">Open Full App Page &amp; QR Code &rarr;</a>
+        </div>
+        <div class="ra-modal-note">100% Free &bull; Zero Ads &bull; Works on Android &amp; iPhone</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let deferredPrompt = null;
+      const modal = document.getElementById("lws-install-modal");
+      const closeBtn = document.getElementById("lws-install-close");
+      const guide = document.getElementById("lws-install-guide");
+      const labels = document.querySelectorAll("[data-install-label]");
+      const heroBtn = document.getElementById("hero-install-btn");
+
+      const setInstalledUI = () => {
+        labels.forEach((el) => { el.textContent = "App Installed ✓"; });
+        if (heroBtn) heroBtn.classList.add("installed");
+      };
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      if (isStandalone) setInstalledUI();
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        labels.forEach((el) => { el.textContent = "Install App (1 Tap • Free)"; });
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        setInstalledUI();
+        if (modal) { modal.classList.remove("open"); document.body.style.overflow = ""; }
+      });
+
+      const openGuide = () => {
+        if (!modal || !guide) return;
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPhone|iPad|iPod/i.test(ua);
+        const isInApp = /WhatsApp|Instagram|FBAN|FBAV|Telegram/i.test(ua);
+        if (isStandalone) {
+          guide.innerHTML = "<p class='ra-modal-sub'><strong>Legal With Shiva</strong> pehle se aapke phone ki home screen par installed hai!</p>";
+        } else if (isIOS) {
+          guide.innerHTML = "<ol class='lws-inst-steps'><li>Neeche Safari ke <strong>Share</strong> button (&#11014;&#65039;) par tap karein.</li><li><strong>Add to Home Screen</strong> chunein aur upar <strong>Add</strong> dabayein.</li></ol>";
+        } else if (isInApp) {
+          guide.innerHTML = "<ol class='lws-inst-steps'><li>Upar menu (<strong>&#8942;</strong>) par tap karke <strong>Open in Chrome</strong> chunein.</li><li>Chrome mein <strong>Download App (Home Screen)</strong> dabayein — turant install ho jayega!</li><li>Ya neeche se seedha <strong>Android APK (4.3 MB)</strong> download karein.</li></ol>";
+        } else {
+          guide.innerHTML = "<ol class='lws-inst-steps'><li>Browser menu (<strong>&#8942;</strong>) kholein &rarr; <strong>Install app</strong> ya <strong>Add to Home screen</strong> par tap karein.</li><li>Ya Android phone par neeche se seedha <strong>Direct Android APK (4.3 MB)</strong> download karke install karein.</li></ol>";
+        }
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeModal = () => {
+        if (!modal) return;
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+
+      document.querySelectorAll("[data-install-app]").forEach((el) => {
+        el.addEventListener("click", async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const choice = await deferredPrompt.userChoice;
+            if (choice && choice.outcome === "accepted") {
+              labels.forEach((l) => { l.textContent = "Installing…"; });
+            }
+            deferredPrompt = null;
+            return;
+          }
+          openGuide();
+        });
+      });
+
+      closeBtn?.addEventListener("click", closeModal);
+      modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal?.classList.contains("open")) closeModal(); });
+    })();
   </script>
 </body>
 </html>
