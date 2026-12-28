@@ -27,6 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -3116,6 +3118,40 @@
           </article>
         </div>
 
+        <!-- 3D HD GREATER NOIDA LIVE MAP (RENT & PROPERTY EXPLORER) -->
+        <section id="gn-3d-map" class="gn3d-wrap" aria-label="3D Greater Noida Rent and Property Map">
+          <div class="gn3d-head">
+            <div>
+              <div class="gn3d-eyebrow">&#9679; Live 3D HD Map &bull; Greater Noida &amp; Noida Ext.</div>
+              <h3 class="gn3d-title">Greater Noida 3D Explorer &mdash; Ghar Rent Ya Property Dekhein</h3>
+              <p class="gn3d-sub">Kisi bhi sector par tap karke real 3D buildings, roads &amp; HD satellite view dekhein &mdash; zoom, tilt (2 fingers) aur rotate karein.</p>
+            </div>
+            <div class="gn3d-controls" role="group" aria-label="Map view controls">
+              <button type="button" class="gn3d-mode active" data-gn-style="city">&#127970; 3D City View</button>
+              <button type="button" class="gn3d-mode" data-gn-style="sat">&#128752;&#65039; HD Satellite</button>
+              <button type="button" class="gn3d-mode" id="gn3d-orbit-btn">&#8635; 3D Tour</button>
+              <button type="button" class="gn3d-mode" id="gn3d-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="gn3d-chips" id="gn3d-chips" aria-label="Jump to Greater Noida sector"></div>
+
+          <div class="gn3d-stage">
+            <div id="gn3d-canvas" class="gn3d-canvas"></div>
+            <div class="gn3d-hint" id="gn3d-hint">Drag to move &bull; Right-drag / 2-finger to tilt &amp; rotate 3D</div>
+            <div class="gn3d-fallback" id="gn3d-fallback" hidden>
+              <strong>3D Map preview could not load on this browser.</strong>
+              <p>Aap seedhe Greater Noida map open kar sakte hain ya WhatsApp par apna preferred sector bhej sakte hain.</p>
+              <a class="btn btn-wa btn-sm" href="https://maps.google.com/?q=Gamma+2+Greater+Noida" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+            </div>
+          </div>
+
+          <div class="gn3d-foot">
+            <span><strong>Tip:</strong> Kisi bhi sector pin par tap karke seedhe WhatsApp par <em>Rent Flat</em> ya <em>List Property</em> request bhejein.</span>
+            <a href="https://wa.me/919315573454?text=Namaste%20Legal%20With%20Shiva%2C%20mujhe%20Greater%20Noida%20mein%20rent%20par%20ghar%2Fflat%20chahiye." target="_blank" rel="noopener" class="gn3d-wa-link">Ask Availability on WhatsApp &rarr;</a>
+          </div>
+        </section>
+
         <!-- JOIN AS AN OWNER | JOIN AS A DEALER -->
         <div class="join-grid">
           <!-- Join as Owner -->
@@ -3551,6 +3587,7 @@
         });
 
         try { history.replaceState(null, "", isProp ? "#property-desk" : "#legal-work"); } catch {}
+        window.dispatchEvent(new CustomEvent("lws:division-changed", { detail: { name } }));
         if (scroll) {
           document.getElementById("divisions").scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -4510,6 +4547,515 @@
       closeBtn?.addEventListener("click", closeModal);
       modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal?.classList.contains("open")) closeModal(); });
+    })();
+  </script>
+
+  <style>
+    .gn3d-wrap {
+      margin: 26px 0 30px;
+      scroll-margin-top: 90px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #102036 0%, #0B1626 100%);
+      border: 1.5px solid rgba(226, 197, 126, 0.55);
+      box-shadow: 0 18px 46px rgba(11, 22, 38, 0.28);
+      color: #FAF6EE;
+    }
+    .gn3d-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px 14px;
+    }
+    .gn3d-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E6C77A;
+      margin-bottom: 5px;
+    }
+    .gn3d-title {
+      margin: 0 0 4px;
+      font-size: clamp(1.15rem, 2.5vw, 1.48rem);
+      color: #FFFBF2;
+      line-height: 1.25;
+    }
+    .gn3d-sub {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #C8C2B5;
+      max-width: 62ch;
+    }
+    .gn3d-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .gn3d-mode {
+      border: 1px solid rgba(226, 197, 126, 0.45);
+      background: rgba(255, 255, 255, 0.07);
+      color: #F4EFE4;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .gn3d-mode:hover { background: rgba(226, 197, 126, 0.22); }
+    .gn3d-mode.active {
+      background: linear-gradient(135deg, #F0D48C 0%, #B89342 100%);
+      color: #0E1624;
+      border-color: #F0D48C;
+    }
+    .gn3d-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 22px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(226, 197, 126, 0.5) transparent;
+    }
+    .gn3d-chip {
+      flex: 0 0 auto;
+      border: 1px solid rgba(226, 197, 126, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F0E9DA;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .gn3d-chip:hover, .gn3d-chip.active {
+      background: rgba(226, 197, 126, 0.92);
+      color: #0E1624;
+      border-color: #E6C77A;
+    }
+    .gn3d-chip.base {
+      border-color: #E6C77A;
+      color: #F0D48C;
+      font-weight: 800;
+    }
+    .gn3d-chip.base.active, .gn3d-chip.base:hover {
+      color: #0E1624;
+    }
+    .gn3d-stage {
+      position: relative;
+      height: 500px;
+      background: #0A1524;
+      border-top: 1px solid rgba(226, 197, 126, 0.25);
+      border-bottom: 1px solid rgba(226, 197, 126, 0.25);
+    }
+    .gn3d-canvas { width: 100%; height: 100%; }
+    .gn3d-hint {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 4;
+      background: rgba(11, 22, 38, 0.84);
+      border: 1px solid rgba(226, 197, 126, 0.45);
+      color: #F5EBD0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+      max-width: calc(100% - 70px);
+    }
+    .gn3d-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      background: #0B1A2D;
+      color: #FAF6EE;
+    }
+    .gn3d-fallback[hidden] { display: none; }
+    .gn3d-fallback p { margin: 0; max-width: 420px; font-size: 0.88rem; color: #C9C3B6; }
+    .gn3d-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 22px;
+      font-size: 0.83rem;
+      color: #D2CCBE;
+    }
+    .gn3d-wa-link {
+      color: #F0D48C;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .gn3d-wa-link:hover { text-decoration: underline; }
+    /* Custom MapLibre sector pins & popups */
+    .gn3d-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(11, 26, 45, 0.92);
+      border: 1.5px solid #E6C77A;
+      color: #FFFBF2;
+      font-family: "Inter", sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .gn3d-pin:hover { transform: scale(1.08); background: #1A3354; z-index: 10; }
+    .gn3d-pin.is-base {
+      background: linear-gradient(135deg, #F0D48C 0%, #B89342 100%);
+      color: #0E1624;
+      border-color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 11px;
+      box-shadow: 0 0 0 6px rgba(230, 199, 122, 0.32), 0 8px 20px rgba(0, 0, 0, 0.45);
+      z-index: 5;
+    }
+    .gn3d-pin-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #25D366;
+      flex-shrink: 0;
+    }
+    .gn3d-pin.is-base .gn3d-pin-dot { display: none; }
+    .maplibregl-popup-content {
+      border-radius: 14px !important;
+      padding: 14px 15px !important;
+      background: #0B1A2D !important;
+      color: #FAF6EE !important;
+      border: 1.5px solid #E6C77A !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+      font-family: "Inter", -apple-system, sans-serif !important;
+      min-width: 220px;
+    }
+    .maplibregl-popup-tip { border-top-color: #0B1A2D !important; }
+    .maplibregl-popup-close-button { color: #E6C77A !important; font-size: 18px !important; padding: 4px 8px !important; }
+    .gn3d-pop-title { font-size: 14px; font-weight: 800; color: #F0D48C; margin: 0 0 4px; padding-right: 18px; }
+    .gn3d-pop-sub { font-size: 11.5px; color: #C9C3B6; margin: 0 0 11px; line-height: 1.4; }
+    .gn3d-pop-btns { display: grid; gap: 7px; }
+    .gn3d-pop-btn {
+      display: block;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none !important;
+      outline: none;
+    }
+    .gn3d-pop-btn:focus-visible { box-shadow: 0 0 0 2px #F0D48C; }
+    .gn3d-pop-rent { background: #157A46; color: #FFFFFF !important; }
+    .gn3d-pop-list { background: rgba(230, 199, 122, 0.16); color: #F0D48C !important; border: 1px solid rgba(230, 197, 122, 0.55); }
+    @media (max-width: 680px) {
+      .gn3d-head { padding: 16px 16px 12px; }
+      .gn3d-chips { padding: 2px 16px 12px; }
+      .gn3d-stage { height: 410px; }
+      .gn3d-foot { padding: 12px 16px; }
+      .gn3d-hint { font-size: 0.66rem; left: 10px; top: 10px; padding: 4px 9px; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      const WA = "919315573454";
+      // Verified OpenStreetMap coordinates for Greater Noida & Noida Extension sectors
+      const SECTORS = [
+        { name: "Gamma 2 (Our Base)", short: "Gamma 2 ★", lat: 28.49050, lon: 77.50935, base: true, desc: "Legal With Shiva Office Desk • Doorstep Agreements & Property Help" },
+        { name: "Pari Chowk", short: "Pari Chowk", lat: 28.46313, lon: 77.50810, desc: "Main Metro & Commercial Hub • Flats, PGs & Shops" },
+        { name: "Alpha 1", short: "Alpha 1", lat: 28.47103, lon: 77.51274, desc: "Prime Residential & Commercial Belt near Metro" },
+        { name: "Alpha 2", short: "Alpha 2", lat: 28.47856, lon: 77.51782, desc: "Independent Houses, Floors & Plots" },
+        { name: "Beta 1", short: "Beta 1", lat: 28.48080, lon: 77.50687, desc: "Central Residential Sector • Easy Connectivity" },
+        { name: "Beta 2", short: "Beta 2", lat: 28.48487, lon: 77.51346, desc: "Quiet Family Homes & Builder Floors" },
+        { name: "Gamma 1", short: "Gamma 1", lat: 28.48478, lon: 77.50015, desc: "Residential Plots & Near Jagat Farm Market" },
+        { name: "Delta 1", short: "Delta 1", lat: 28.47848, lon: 77.52573, desc: "Near Delta Metro • Flats & Independent Houses" },
+        { name: "Delta 2", short: "Delta 2", lat: 28.48933, lon: 77.52103, desc: "Family Residential Sector • Parks & Schools" },
+        { name: "Jagat Farm", short: "Jagat Farm", lat: 28.47925, lon: 77.50137, desc: "Major Market Hub • Shops, PGs & Rentals" },
+        { name: "Knowledge Park 2", short: "KP 2", lat: 28.45699, lon: 77.50020, desc: "College & Student PG / Hostel Zone" },
+        { name: "Knowledge Park 3", short: "KP 3", lat: 28.46149, lon: 77.49989, desc: "Universities, PGs, Studio Flats & Offices" },
+        { name: "Omega 2 (P1)", short: "Omega 2", lat: 28.46087, lon: 77.51117, desc: "Upscale Societies near Pari Chowk" },
+        { name: "Eta 1", short: "Eta 1", lat: 28.49444, lon: 77.52853, desc: "High-Rise Apartments near Depot Metro" },
+        { name: "Pi 1", short: "Pi 1", lat: 28.47083, lon: 77.53907, desc: "Residential Societies & Family Flats" },
+        { name: "Sigma 1", short: "Sigma 1", lat: 28.45304, lon: 77.54738, desc: "Independent Villas & Society Homes" },
+        { name: "Phi 3", short: "Phi 3", lat: 28.44326, lon: 77.52211, desc: "Plots, Villas & Residential Societies" },
+        { name: "Chi 4", short: "Chi 4", lat: 28.42995, lon: 77.51627, desc: "High-Rise Societies & Plots (Chi-Phi Belt)" },
+        { name: "Omicron 1", short: "Omicron 1", lat: 28.46269, lon: 77.56232, desc: "Gated Societies & Affordable Family Flats" },
+        { name: "Omicron 3", short: "Omicron 3", lat: 28.46895, lon: 77.56782, desc: "Residential Plots & Apartments" },
+        { name: "Surajpur", short: "Surajpur", lat: 28.51065, lon: 77.47861, desc: "Court, Industrial & Rental Hub" },
+        { name: "Gaur City / Noida Ext.", short: "Gaur City", lat: 28.60939, lon: 77.43773, desc: "Greater Noida West • High-Rise Flats & Shops" }
+      ];
+
+      const DEFAULT_VIEW = { center: [77.513, 28.476], zoom: 13.7, pitch: 60, bearing: -20 };
+      const SAT_STYLE = {
+        version: 8,
+        sources: {
+          esriSat: {
+            type: "raster",
+            tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution: "Imagery © Esri"
+          },
+          esriRoads: {
+            type: "raster",
+            tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}"],
+            tileSize: 256,
+            maxzoom: 19
+          },
+          esriLabels: {
+            type: "raster",
+            tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],
+            tileSize: 256,
+            maxzoom: 19
+          }
+        },
+        layers: [
+          { id: "sat-base", type: "raster", source: "esriSat" },
+          { id: "sat-roads", type: "raster", source: "esriRoads", paint: { "raster-opacity": 0.72 } },
+          { id: "sat-labels", type: "raster", source: "esriLabels", paint: { "raster-opacity": 0.95 } }
+        ]
+      };
+      const CITY_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+
+      const chipsEl = document.getElementById("gn3d-chips");
+      const canvasEl = document.getElementById("gn3d-canvas");
+      const fallbackEl = document.getElementById("gn3d-fallback");
+      const orbitBtn = document.getElementById("gn3d-orbit-btn");
+      const resetBtn = document.getElementById("gn3d-reset-btn");
+      if (!canvasEl || !chipsEl) return;
+
+      let map = null;
+      let currentStyle = "city";
+      let markers = [];
+      let orbitRAF = null;
+      let orbiting = false;
+      let mapReady = false;
+
+      // Build clickable sector chips immediately
+      SECTORS.forEach((s, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "gn3d-chip" + (s.base ? " base" : "");
+        b.textContent = s.short;
+        b.addEventListener("click", () => {
+          stopOrbit();
+          document.querySelectorAll(".gn3d-chip").forEach((c) => c.classList.remove("active"));
+          b.classList.add("active");
+          initMap();
+          if (map) {
+            map.flyTo({ center: [s.lon, s.lat], zoom: s.base ? 15.6 : 15.1, pitch: currentStyle === "sat" ? 52 : 62, bearing: -12, duration: 1300 });
+            const m = markers[i];
+            if (m) {
+              markers.forEach((mk) => mk.getPopup()?.remove());
+              m.togglePopup();
+            }
+          }
+        });
+        chipsEl.appendChild(b);
+      });
+
+      function stopOrbit() {
+        orbiting = false;
+        if (orbitRAF) { cancelAnimationFrame(orbitRAF); orbitRAF = null; }
+        if (orbitBtn) orbitBtn.classList.remove("active");
+      }
+
+      function startOrbit() {
+        if (!map) return;
+        orbiting = true;
+        if (orbitBtn) orbitBtn.classList.add("active");
+        const step = () => {
+          if (!orbiting || !map) return;
+          map.setBearing((map.getBearing() + 0.14) % 360);
+          orbitRAF = requestAnimationFrame(step);
+        };
+        orbitRAF = requestAnimationFrame(step);
+      }
+
+      function buildPopupHtml(s) {
+        const rentMsg = encodeURIComponent(`Namaste Legal With Shiva, mujhe ${s.name}, Greater Noida mein ghar/flat rent par chahiye.`);
+        const listMsg = encodeURIComponent(`Namaste Legal With Shiva, mujhe ${s.name}, Greater Noida mein apna flat/ghar rent out karna hai.`);
+        return `<div class="gn3d-pop-title">${s.name}</div>` +
+          `<div class="gn3d-pop-sub">${s.desc}</div>` +
+          `<div class="gn3d-pop-btns">` +
+          `<a class="gn3d-pop-btn gn3d-pop-rent" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${rentMsg}">Rent Flat Here &rarr;</a>` +
+          `<a class="gn3d-pop-btn gn3d-pop-list" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${listMsg}">List My Property Here</a>` +
+          `</div>`;
+      }
+
+      function mountMarkers() {
+        markers.forEach((m) => m.remove());
+        markers = [];
+        SECTORS.forEach((s) => {
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = "gn3d-pin" + (s.base ? " is-base" : "");
+          el.innerHTML = `<span class="gn3d-pin-dot"></span><span>${s.short}</span>`;
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
+            stopOrbit();
+            map.flyTo({ center: [s.lon, s.lat], zoom: 15.2, pitch: currentStyle === "sat" ? 52 : 62, duration: 950 });
+          });
+          const popup = new maplibregl.Popup({ offset: 18, maxWidth: "260px" }).setHTML(buildPopupHtml(s));
+          const mk = new maplibregl.Marker({ element: el, anchor: "bottom" })
+            .setLngLat([s.lon, s.lat])
+            .setPopup(popup)
+            .addTo(map);
+          markers.push(mk);
+        });
+      }
+
+      function enhance3DBuildings() {
+        if (!map || currentStyle !== "city") return;
+        try {
+          const layers = map.getStyle().layers || [];
+          const extrusions = layers.filter((l) => l.type === "fill-extrusion");
+          if (extrusions.length) {
+            extrusions.forEach((l) => {
+              try { map.setLayerZoomRange(l.id, 12, 24); } catch {}
+              map.setPaintProperty(l.id, "fill-extrusion-opacity", 0.92);
+              map.setPaintProperty(l.id, "fill-extrusion-vertical-gradient", true);
+              map.setPaintProperty(l.id, "fill-extrusion-height", [
+                "case",
+                [">", ["coalesce", ["get", "render_height"], 0], 5],
+                ["get", "render_height"],
+                11
+              ]);
+              map.setPaintProperty(l.id, "fill-extrusion-color", [
+                "interpolate", ["linear"],
+                ["coalesce", ["get", "render_height"], 11],
+                0, "#dad3c4",
+                16, "#c9bea6",
+                36, "#b49c70",
+                70, "#8d7448"
+              ]);
+            });
+            return;
+          }
+          const src = map.getSource("openmaptiles") ? "openmaptiles" : null;
+          if (!src) return;
+          const labelLayer = layers.find((l) => l.type === "symbol" && l.layout && l.layout["text-field"]);
+          map.addLayer({
+            id: "lws-3d-buildings",
+            source: src,
+            "source-layer": "building",
+            type: "fill-extrusion",
+            minzoom: 12,
+            paint: {
+              "fill-extrusion-color": ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 11], 0, "#dad3c4", 16, "#c9bea6", 36, "#b49c70", 70, "#8d7448"],
+              "fill-extrusion-height": ["case", [">", ["coalesce", ["get", "render_height"], 0], 5], ["get", "render_height"], 11],
+              "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+              "fill-extrusion-opacity": 0.92,
+              "fill-extrusion-vertical-gradient": true
+            }
+          }, labelLayer ? labelLayer.id : undefined);
+        } catch {}
+      }
+
+      function initMap() {
+        if (map) {
+          setTimeout(() => { try { map.resize(); } catch {} }, 80);
+          return;
+        }
+        if (typeof window.maplibregl === "undefined") {
+          setTimeout(initMap, 250);
+          return;
+        }
+        try {
+          map = new maplibregl.Map({
+            container: "gn3d-canvas",
+            style: CITY_STYLE,
+            center: DEFAULT_VIEW.center,
+            zoom: DEFAULT_VIEW.zoom,
+            pitch: DEFAULT_VIEW.pitch,
+            bearing: DEFAULT_VIEW.bearing,
+            maxPitch: 75,
+            antialias: true,
+            attributionControl: false
+          });
+          map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+          map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+          map.addControl(new maplibregl.FullscreenControl(), "top-right");
+
+          map.on("load", () => {
+            mapReady = true;
+            enhance3DBuildings();
+            mountMarkers();
+          });
+          map.on("style.load", () => {
+            enhance3DBuildings();
+            mountMarkers();
+          });
+          ["dragstart", "zoomstart", "pitchstart", "rotatestart", "touchstart"].forEach((ev) => {
+            map.on(ev, () => { if (orbiting) stopOrbit(); });
+          });
+          map.on("error", () => {
+            if (!mapReady && fallbackEl) fallbackEl.hidden = false;
+          });
+        } catch {
+          if (fallbackEl) fallbackEl.hidden = false;
+        }
+      }
+
+      document.querySelectorAll("[data-gn-style]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const st = btn.dataset.gnStyle;
+          if (st === currentStyle && map) return;
+          currentStyle = st;
+          stopOrbit();
+          document.querySelectorAll("[data-gn-style]").forEach((b) => b.classList.toggle("active", b.dataset.gnStyle === st));
+          initMap();
+          if (map) {
+            map.setStyle(st === "sat" ? SAT_STYLE : CITY_STYLE);
+            map.easeTo({ pitch: st === "sat" ? 50 : 60, duration: 700 });
+          }
+        });
+      });
+
+      orbitBtn?.addEventListener("click", () => {
+        initMap();
+        if (orbiting) stopOrbit(); else startOrbit();
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        stopOrbit();
+        document.querySelectorAll(".gn3d-chip").forEach((c) => c.classList.remove("active"));
+        initMap();
+        if (map) map.flyTo({ ...DEFAULT_VIEW, duration: 1100 });
+      });
+
+      window.addEventListener("lws:division-changed", (e) => {
+        if (e.detail && e.detail.name === "property") {
+          setTimeout(initMap, 60);
+        }
+      });
+
+      // Initialize right away if user landed directly on #property-desk
+      if (document.getElementById("panel-property")?.classList.contains("active")) {
+        window.addEventListener("load", () => setTimeout(initMap, 120));
+      }
     })();
   </script>
 </body>
