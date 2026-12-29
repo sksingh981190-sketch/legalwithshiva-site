@@ -75,15 +75,13 @@
       min-height: calc(100vh - 66px);
       display: flex; align-items: center; justify-content: center;
       padding: 28px 16px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(226,197,126,0.18), transparent 46%),
-        radial-gradient(circle at 80% 80%, rgba(21,122,70,0.14), transparent 44%),
-        linear-gradient(155deg, #0D1B2E 0%, #091321 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
     }
     .gate-card {
       width: 100%; max-width: 440px; background: #fff;
       border-radius: 20px; padding: 38px 30px; text-align: center;
-      box-shadow: 0 28px 68px rgba(0,0,0,0.48);
+      box-shadow: 0 18px 42px rgba(17, 18, 20, 0.1);
+      border: 1px solid var(--border);
       border-top: 4px solid var(--gold);
     }
     .gate-card img { width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 14px; border: 2px solid rgba(184,147,66,0.55); box-shadow: 0 6px 18px rgba(184,147,66,0.22); }
@@ -162,16 +160,19 @@
       gap: 14px; margin-bottom: 18px;
     }
     .ins-card {
-      background: linear-gradient(155deg, #0E1F35 0%, #0A1626 100%);
-      color: #FAF6EE; border-radius: 14px; padding: 16px 18px;
-      border: 1px solid rgba(226,197,126,0.35);
+      background: #FFFFFF;
+      color: var(--ink); border-radius: 14px; padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
     }
-    .ins-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #E6C77A; }
-    .ins-main { font-size: 24px; font-weight: 800; color: #FFFFFF; margin: 5px 0 3px; line-height: 1.15; }
-    .ins-sub { font-size: 12px; color: #C9C3B6; line-height: 1.4; }
-    .ins-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.16); margin-top: 9px; overflow: hidden; display: flex; }
-    .ins-bar .seg-a { height: 100%; background: #22C55E; }
-    .ins-bar .seg-b { height: 100%; background: #E6C77A; }
+    .ins-card:nth-child(2) { border-top-color: var(--green); }
+    .ins-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-l); }
+    .ins-card:nth-child(2) .ins-label { color: var(--green); }
+    .ins-main { font-size: 24px; font-weight: 800; color: var(--ink); margin: 5px 0 3px; line-height: 1.15; }
+    .ins-sub { font-size: 12px; color: var(--soft); line-height: 1.4; }
+    .ins-bar { height: 6px; border-radius: 99px; background: #F1EFE9; margin-top: 9px; overflow: hidden; display: flex; }
+    .ins-bar .seg-a { height: 100%; background: var(--green); }
+    .ins-bar .seg-b { height: 100%; background: var(--gold); }
     @media (max-width: 900px) { .insight-strip { grid-template-columns: 1fr; } }
 
     .grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }

@@ -14,35 +14,46 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0B1A2D" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0B1A2D;
-      --navy-2: #122640;
-      --gold: #E2C57E;
-      --gold-d: #B89342;
-      --ink: #FAF6EE;
-      --muted: #C9C3B6;
+      --surface: #FFFFFF;
+      --surface-alt: #FAF8F3;
+      --surface-subtle: #FDFCF9;
+      --border: #ECE6DA;
+      --border-strong: #DFD5C2;
+      --ink: #1F1D1A;
+      --ink-soft: #5A544B;
+      --ink-muted: #847D72;
+      --gold: #B89342;
+      --gold-dark: #8F6E24;
+      --gold-tint: #F8F2E4;
+      --gold-grad: linear-gradient(135deg, #B89342 0%, #DFBE6F 55%, #C69E45 100%);
       --wa: #157A46;
-      --border: rgba(226, 197, 126, 0.32);
+      --wa-hover: #0F6237;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #173154 0%, #0B1A2D 55%, #07101C 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.55;
       min-height: 100vh;
     }
+    h1, h2 { font-family: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif; }
     .wrap { max-width: 680px; margin: 0 auto; padding: 24px 18px 54px; }
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .home-link { color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .home-link { color: var(--gold-dark); text-decoration: none; font-size: 14px; font-weight: 700; }
+    .home-link:hover { text-decoration: underline; }
     .badge {
       display: inline-block;
-      background: rgba(226, 197, 126, 0.16);
-      border: 1px solid var(--border);
-      color: var(--gold);
+      background: var(--gold-tint);
+      border: 1px solid #E5D4A9;
+      color: var(--gold-dark);
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -53,37 +64,40 @@
     }
     .hero {
       text-align: center;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-top: 3px solid var(--gold);
+      border-radius: 20px;
       padding: 28px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 32px rgba(17, 18, 20, 0.07);
     }
     .logo {
       width: 108px;
       height: 108px;
       border-radius: 50%;
       border: 2.5px solid var(--gold);
-      box-shadow: 0 10px 28px rgba(226, 197, 126, 0.25);
+      box-shadow: 0 8px 22px rgba(184, 147, 66, 0.22);
       margin-bottom: 14px;
       object-fit: cover;
+      background: #FFFFFF;
     }
-    h1 { margin: 0 0 8px; font-size: clamp(1.55rem, 4.5vw, 2.05rem); color: #FFFBF2; line-height: 1.2; }
-    .sub { margin: 0 auto 20px; max-width: 500px; font-size: 14.5px; color: var(--muted); }
+    h1 { margin: 0 0 8px; font-size: clamp(1.55rem, 4.5vw, 2.05rem); color: var(--ink); line-height: 1.2; }
+    .sub { margin: 0 auto 20px; max-width: 500px; font-size: 14.5px; color: var(--ink-soft); }
     .meta-row {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 22px;
       font-size: 12.5px;
-      color: #EAE3D2;
+      color: var(--ink);
     }
     .meta-pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
       padding: 5px 12px;
       border-radius: 99px;
+      font-weight: 600;
     }
     .btn {
       display: flex;
@@ -92,48 +106,51 @@
       gap: 10px;
       width: 100%;
       padding: 15px 18px;
-      border-radius: 14px;
+      border-radius: 12px;
       font-size: 15.5px;
-      font-weight: 800;
+      font-weight: 700;
       text-decoration: none;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
       margin-bottom: 12px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
     .btn-gold {
-      background: linear-gradient(135deg, #F0D48C 0%, #B89342 100%);
-      color: #0E1624;
-      box-shadow: 0 8px 24px rgba(184, 147, 66, 0.35);
+      background: var(--gold-grad);
+      color: #14120E;
+      box-shadow: 0 6px 18px rgba(184, 147, 66, 0.28);
     }
     .btn-apk {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FAF6EE;
+      background: var(--surface);
+      color: var(--gold-dark);
       border: 1.5px solid var(--gold);
     }
+    .btn-apk:hover { background: var(--gold-tint); }
     .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-wa:hover { background: var(--wa-hover); }
     .status-box {
       display: none;
       margin: 8px 0 14px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(226, 197, 126, 0.12);
-      border: 1px solid var(--border);
+      background: var(--gold-tint);
+      border: 1px solid #E5D4A9;
       font-size: 13.5px;
-      color: #F6ECD4;
+      color: var(--ink);
       text-align: left;
     }
     .status-box.show { display: block; }
     .section {
-      margin-top: 20px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 20px;
+      box-shadow: 0 4px 14px rgba(17, 18, 20, 0.04);
     }
-    .section h2 { margin: 0 0 12px; font-size: 17px; color: var(--gold); }
-    .steps { margin: 0; padding-left: 20px; font-size: 14px; color: #E4DEC9; }
+    .section h2 { margin: 0 0 12px; font-size: 17px; color: var(--ink); }
+    .steps { margin: 0; padding-left: 20px; font-size: 14px; color: var(--ink-soft); }
     .steps li { margin-bottom: 8px; }
     .features {
       display: grid;
@@ -143,13 +160,13 @@
     }
     @media (max-width: 480px) { .features { grid-template-columns: 1fr; } }
     .feat {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(226, 197, 126, 0.22);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 12px 13px;
     }
-    .feat strong { display: block; color: var(--gold); margin-bottom: 3px; font-size: 13.5px; }
-    .feat span { color: var(--muted); font-size: 12.5px; }
+    .feat strong { display: block; color: var(--gold-dark); margin-bottom: 3px; font-size: 13.5px; }
+    .feat span { color: var(--ink-soft); font-size: 12.5px; }
     .qr-wrap {
       display: flex;
       align-items: center;
@@ -166,12 +183,12 @@
       border-radius: 14px;
       border: 2px solid var(--gold);
     }
-    .qr-text { flex: 1; min-width: 210px; font-size: 13.5px; color: #E4DEC9; }
+    .qr-text { flex: 1; min-width: 210px; font-size: 13.5px; color: var(--ink-soft); }
     .disc {
       margin-top: 22px;
       text-align: center;
       font-size: 12px;
-      color: #9D988C;
+      color: var(--ink-muted);
       line-height: 1.5;
     }
   </style>
@@ -228,7 +245,7 @@
       <div class="qr-wrap">
         <img class="qr-img" src="/assets/app-qr.png" alt="QR Code to download Legal With Shiva App" />
         <div class="qr-text">
-          Apne clients, tenants ya property dealer partners ko yeh QR code dikhayein ya WhatsApp par bhejein. Scan karte hi seedha yeh install page khulega: <br/><strong style="color:#E2C57E;">legalwithshiva.in/app</strong>
+          Apne clients, tenants ya property dealer partners ko yeh QR code dikhayein ya WhatsApp par bhejein. Scan karte hi seedha yeh install page khulega: <br/><strong style="color:var(--gold-dark);">legalwithshiva.in/app</strong>
         </div>
       </div>
     </div>
