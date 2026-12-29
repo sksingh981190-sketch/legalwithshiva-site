@@ -64,8 +64,8 @@
       border: 1px solid transparent; transition: 0.16s ease; white-space: nowrap;
     }
     .btn-gold { background: linear-gradient(135deg, #B89342, #CFAF63); color: #FFFFFF; }
-    .btn-outline-light { background: transparent; border-color: rgba(255,255,255,0.28); color: #fff; }
-    .btn-outline-light:hover { border-color: var(--gold-l); color: var(--gold-l); }
+    .btn-outline-light { background: #FFFFFF; border-color: #D8CFC0; color: #1F1D1A; }
+    .btn-outline-light:hover { border-color: var(--gold); color: var(--gold-l); background: var(--gold-t); }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--ink); }
     .btn-outline:hover { border-color: var(--gold); }
     .btn-dark { background: #FFFFFF; color: #8F6E24; border: 1px solid #D8BF84; }
@@ -75,25 +75,36 @@
       min-height: calc(100vh - 66px);
       display: flex; align-items: center; justify-content: center;
       padding: 28px 16px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(226,197,126,0.18), transparent 46%),
+        radial-gradient(circle at 80% 80%, rgba(21,122,70,0.14), transparent 44%),
+        linear-gradient(155deg, #0D1B2E 0%, #091321 100%);
     }
     .gate-card {
       width: 100%; max-width: 440px; background: #fff;
-      border-radius: 18px; padding: 36px 30px; text-align: center;
-      box-shadow: 0 28px 64px rgba(0,0,0,0.42);
+      border-radius: 20px; padding: 38px 30px; text-align: center;
+      box-shadow: 0 28px 68px rgba(0,0,0,0.48);
       border-top: 4px solid var(--gold);
     }
-    .gate-card img { width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 14px; border: 2px solid rgba(176,136,51,0.5); }
-    .gate-card h1 { margin: 0 0 8px; font-size: 22px; }
-    .gate-card p { margin: 0 0 22px; font-size: 14px; color: var(--soft); }
+    .gate-card img { width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 14px; border: 2px solid rgba(184,147,66,0.55); box-shadow: 0 6px 18px rgba(184,147,66,0.22); }
+    .gate-card h1 { margin: 0 0 8px; font-size: 23px; color: #111827; }
+    .gate-card p { margin: 0 0 16px; font-size: 13.8px; color: var(--soft); }
+    .owner-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-t); border: 1px solid #E5D4A9; color: #7C5F1E;
+      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      margin-bottom: 18px;
+    }
     .google-btn {
-      width: 100%; padding: 13px 18px; border-radius: 10px;
-      background: #FFFFFF; color: #8F6E24; border: 1px solid #D8BF84; border: 1.5px solid var(--charcoal);
+      width: 100%; padding: 13px 18px; border-radius: 11px;
+      background: #FFFFFF; color: #16181D; border: 1.5px solid #D4CFC4;
       display: flex; align-items: center; justify-content: center; gap: 11px;
       font-size: 14.5px; font-weight: 700; transition: 0.16s ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
     }
-    .google-btn:hover { background: #A07D32; }
-    .gate-note { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.5; }
+    .google-btn:hover { background: var(--gold-t); border-color: var(--gold); color: #16181D; }
+    .google-btn:disabled { opacity: 0.65; cursor: wait; }
+    .gate-note { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.55; }
     .alert-box {
       display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px;
       background: var(--red-t); color: var(--red); border: 1px solid #FECACA;
@@ -145,6 +156,23 @@
     .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .kpi-val { font-size: 30px; font-weight: 800; color: var(--ink); margin: 6px 0 2px; line-height: 1.1; }
     .kpi-sub { font-size: 11.5px; color: var(--soft); }
+
+    .insight-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px; margin-bottom: 18px;
+    }
+    .ins-card {
+      background: linear-gradient(155deg, #0E1F35 0%, #0A1626 100%);
+      color: #FAF6EE; border-radius: 14px; padding: 16px 18px;
+      border: 1px solid rgba(226,197,126,0.35);
+    }
+    .ins-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #E6C77A; }
+    .ins-main { font-size: 24px; font-weight: 800; color: #FFFFFF; margin: 5px 0 3px; line-height: 1.15; }
+    .ins-sub { font-size: 12px; color: #C9C3B6; line-height: 1.4; }
+    .ins-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.16); margin-top: 9px; overflow: hidden; display: flex; }
+    .ins-bar .seg-a { height: 100%; background: #22C55E; }
+    .ins-bar .seg-b { height: 100%; background: #E6C77A; }
+    @media (max-width: 900px) { .insight-strip { grid-template-columns: 1fr; } }
 
     .grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -265,7 +293,7 @@
       </a>
       <div class="top-actions">
         <a href="/" class="btn btn-outline-light hide-sm">View Website</a>
-        <span id="admin-email-chip" class="hide-sm" style="font-size:12px;color:#CFC9BC;"></span>
+        <span id="admin-email-chip" class="hide-sm" style="font-size:12px;color:#4B5563;font-weight:600;"></span>
         <button id="signout-btn" class="btn btn-gold" style="display:none;">Sign Out</button>
       </div>
     </div>
@@ -275,16 +303,18 @@
   <main id="gate" class="gate-wrap">
     <div class="gate-card">
       <img src="/assets/logo-user.webp" alt="Legal With Shiva Seal" />
-      <h1>Admin Login</h1>
-      <p>Sirf authorized owner account se sign in karke dekhein ki aapki website par kitne log aaye, kahan se aaye, aur kitne WhatsApp / Call clicks mile.</p>
+      <h1>Owner Admin Login</h1>
+      <p>Sirf aapki authorized Google ID se login karke dekhein ki website par <strong>kitne log aaye</strong>, kaunse page dekhe, aur <strong>kitne ne contact kiya</strong> (aur kitne bina contact kiye gaye).</p>
+      <div class="owner-chip">&#128274; Owner ID: sksingh981190@gmail.com</div>
       <button id="google-login-btn" class="google-btn" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.9 3.4 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg>
         <span>Sign in with Google</span>
       </button>
       <div id="gate-alert" class="alert-box" role="alert"></div>
       <div class="gate-note">
-        Authorized account only.<br />
-        Data protected by Firebase Auth &amp; Firestore Security Rules.
+        Authorized owner Google account only (no password required).<br />
+        Secured by Firebase Auth &amp; Firestore Security Rules.<br />
+        <span style="color:#545A66;">Note: Aapke /admin visits count mein nahi judte.</span>
       </div>
     </div>
   </main>
@@ -315,6 +345,26 @@
           <button type="button" class="range-btn" data-range="all">All Time</button>
         </div>
         <button type="button" id="csv-btn" class="btn btn-outline">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="insight-strip" aria-label="Visitor summary insights">
+      <div class="ins-card">
+        <div class="ins-label">Aaj vs Kal (Unique Visitors)</div>
+        <div class="ins-main" id="ins-tvsy">0 vs 0</div>
+        <div class="ins-sub" id="ins-tvsy-sub">Today &amp; yesterday unique browsers (IST)</div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-label">Contacted vs Bina Contact Gaye</div>
+        <div class="ins-main" id="ins-conv">0% Converted</div>
+        <div class="ins-sub" id="ins-conv-sub">0 contacted &bull; 0 sirf dekh kar gaye</div>
+        <div class="ins-bar"><div class="seg-a" id="ins-conv-bar" style="width:0%"></div></div>
+      </div>
+      <div class="ins-card">
+        <div class="ins-label">New vs Returning Visitors</div>
+        <div class="ins-main" id="ins-ret">0 New / 0 Returning</div>
+        <div class="ins-sub" id="ins-ret-sub">Pehli baar aaye vs wapas aaye</div>
+        <div class="ins-bar"><div class="seg-b" id="ins-ret-bar" style="width:0%"></div></div>
       </div>
     </div>
 
@@ -525,6 +575,12 @@
 
     loginBtn.addEventListener("click", async () => {
       alertBox.classList.remove("show");
+      const ua = navigator.userAgent || "";
+      if (/WhatsApp|Instagram|FBAN|FBAV|Telegram/i.test(ua)) {
+        showAlert("Aap WhatsApp/Instagram ke andar hain. Upar <strong>⋮ &rarr; Open in Chrome / Safari</strong> dabayein, phir Google Sign-In ek tap mein ho jayega.");
+        return;
+      }
+      loginBtn.disabled = true;
       try {
         if (window.self !== window.top) {
           showAlert("Google Sign-In popup preview window mein blocked ho sakta hai. Kripya naye browser tab mein kholein:", true);
@@ -537,6 +593,8 @@
         } else {
           showAlert("Login error: " + (err?.message || code));
         }
+      } finally {
+        loginBtn.disabled = false;
       }
     });
 
@@ -602,6 +660,49 @@
       document.getElementById("k-call").textContent = call;
       document.getElementById("k-engage").textContent = engage;
       document.getElementById("k-form").textContent = forms;
+
+      // Visitor insights: Today vs Yesterday, Contacted vs Browse-only, New vs Returning
+      const todayKey = istDateKey();
+      const yestKey = istDateKey(new Date(Date.now() - 86400000));
+      const todayUniq = new Set(allEvents.filter((e) => e.dateKey === todayKey).map((e) => e.visitorId)).size;
+      const yestUniq = new Set(allEvents.filter((e) => e.dateKey === yestKey).map((e) => e.visitorId)).size;
+      const diff = todayUniq - yestUniq;
+      const diffText = diff > 0 ? `+${diff} zyada kal se` : diff < 0 ? `${Math.abs(diff)} kam kal se` : "Kal ke barabar";
+      document.getElementById("ins-tvsy").textContent = `${todayUniq} vs ${yestUniq}`;
+      document.getElementById("ins-tvsy-sub").textContent = `Aaj ${todayUniq} visitors • Kal ${yestUniq} (${diffText})`;
+
+      const periodVisitorIds = new Set(rows.map((e) => e.visitorId).filter(Boolean));
+      const contactedIds = new Set(
+        rows.filter((e) => e.type === "wa_click" || e.type === "call_click" || e.type === "form_submit")
+          .map((e) => e.visitorId).filter(Boolean)
+      );
+      const contactedCnt = contactedIds.size;
+      const totalV = periodVisitorIds.size;
+      const browseOnlyCnt = Math.max(0, totalV - contactedCnt);
+      const convPct = totalV ? Math.round((contactedCnt / totalV) * 100) : 0;
+      document.getElementById("ins-conv").textContent = `${convPct}% Converted`;
+      document.getElementById("ins-conv-sub").textContent = `${contactedCnt} ne contact kiya • ${browseOnlyCnt} sirf dekh kar gaye`;
+      document.getElementById("ins-conv-bar").style.width = `${convPct}%`;
+
+      // New vs Returning (based on earliest IST dateKey seen across synced events)
+      const firstSeen = {};
+      allEvents.forEach((e) => {
+        if (!e.visitorId || !e.dateKey) return;
+        if (!firstSeen[e.visitorId] || e.dateKey < firstSeen[e.visitorId]) firstSeen[e.visitorId] = e.dateKey;
+      });
+      const periodMinKey = currentRange === "today" ? todayKey
+        : currentRange === "7d" ? istDateKey(new Date(Date.now() - 6 * 86400000))
+        : currentRange === "30d" ? istDateKey(new Date(Date.now() - 29 * 86400000))
+        : "0000-00-00";
+      let newCnt = 0, retCnt = 0;
+      periodVisitorIds.forEach((vid) => {
+        if (firstSeen[vid] && firstSeen[vid] < periodMinKey) retCnt++;
+        else newCnt++;
+      });
+      const retPct = totalV ? Math.round((retCnt / totalV) * 100) : 0;
+      document.getElementById("ins-ret").textContent = `${newCnt} New / ${retCnt} Returning`;
+      document.getElementById("ins-ret-sub").textContent = totalV ? `${100 - retPct}% naye visitors • ${retPct}% wapas aaye` : "Pehli baar aaye vs wapas aaye";
+      document.getElementById("ins-ret-bar").style.width = `${retPct}%`;
 
       // 7-day bar chart (always last 7 IST days)
       const dayKeys = [];
@@ -867,10 +968,10 @@
       signoutBtn.style.display = "inline-flex";
       emailChip.textContent = user.email || "";
 
-      if (user.email !== ADMIN_EMAIL) {
+      if (user.email !== ADMIN_EMAIL || user.emailVerified !== true) {
         gate.style.display = "flex";
         dash.classList.remove("show");
-        showAlert(`<strong>Access Denied:</strong> "${esc(user.email)}" authorized admin nahi hai. Kripya owner account se sign in karein.`);
+        showAlert(`<strong>Access Denied:</strong> "${esc(user.email)}" authorized owner account nahi hai (ya email verified nahi hai). Kripya <strong>${ADMIN_EMAIL}</strong> se sign in karein.`);
         return;
       }
 
