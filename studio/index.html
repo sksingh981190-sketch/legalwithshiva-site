@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Unlimited Brand Studio | Legal With Shiva</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface: #FFFFFF;
+      --surface-alt: #FAF8F3;
+      --surface-subtle: #FDFCF9;
+      --border: #ECE6DA;
+      --border-strong: #DFD5C2;
+      --ink: #1F1D1A;
+      --ink-soft: #5A544B;
+      --ink-muted: #847D72;
+      --gold: #B89342;
+      --gold-dark: #8F6E24;
+      --gold-bright: #E6C77A;
+      --gold-tint: #F8F2E4;
+      --gold-grad: linear-gradient(135deg, #B89342 0%, #DFBE6F 55%, #C69E45 100%);
+      --wa: #157A46;
+      --wa-hover: #0F6237;
+      --obs: #0E1015;
+      --obs-2: #161A22;
+      --shadow-sm: 0 6px 20px rgba(17, 18, 20, 0.06);
+      --shadow-lg: 0 18px 42px rgba(17, 18, 20, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--surface-alt);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .jakarta { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Sticky Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .topbar-in {
+      max-width: 1240px; margin: 0 auto; padding: 0 18px;
+      height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand img { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; }
+    .brand strong { display: block; font-size: 16.5px; line-height: 1.15; white-space: nowrap; }
+    .brand span { display: block; font-size: 10.5px; font-weight: 700; color: var(--gold-dark); letter-spacing: 0.08em; text-transform: uppercase; }
+    .top-links { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; transition: 0.15s ease; white-space: nowrap;
+    }
+    .btn-gold { background: var(--gold-grad); color: #14120E; }
+    .btn-gold:hover { filter: brightness(1.04); }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--gold); background: var(--gold-tint); color: var(--gold-dark); }
+    .btn-obs { background: var(--obs); color: var(--gold-bright); border-color: var(--gold); }
+    .btn-sm { padding: 7px 12px; font-size: 12.2px; border-radius: 8px; }
+
+    /* Container & Hero Banner */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 18px 64px; }
+    .studio-banner {
+      background: var(--obs);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px 24px;
+      border: 1px solid var(--gold);
+      border-top: 4px solid var(--gold);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .studio-banner .eyebrow {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-bright); margin-bottom: 4px;
+    }
+    .studio-banner h1 { margin: 0 0 4px; font-size: clamp(1.3rem, 2.8vw, 1.75rem); color: #FFFFFF; }
+    .studio-banner p { margin: 0; font-size: 13.5px; color: rgba(250, 248, 243, 0.8); max-width: 64ch; }
+    .stat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-pill {
+      background: rgba(230, 199, 122, 0.14);
+      border: 1px solid rgba(230, 199, 122, 0.45);
+      color: var(--gold-bright);
+      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 10px 16px; border-radius: 999px;
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      color: var(--ink-soft); font-size: 13.5px; font-weight: 700; cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+    .tab-btn.active {
+      background: var(--gold-grad); border-color: var(--gold); color: #14120E;
+      box-shadow: 0 6px 16px rgba(184, 147, 66, 0.25);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Builder Layout */
+    .builder-grid {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 17px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card h2 span { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); font-family: "Inter", sans-serif; }
+
+    .preset-grid {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px;
+    }
+    .preset-chip {
+      border: 1px solid var(--border-strong); background: var(--surface-subtle);
+      color: var(--ink); font-size: 12px; font-weight: 600; padding: 6px 11px;
+      border-radius: 999px; cursor: pointer; transition: 0.14s ease;
+    }
+    .preset-chip:hover, .preset-chip.active {
+      background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); font-weight: 700;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border-strong);
+      border-radius: 10px; font-size: 13.2px; background: var(--surface-subtle); color: var(--ink);
+      outline: none; transition: border-color 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); background: #fff; }
+    .field textarea { resize: vertical; min-height: 78px; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12.8px; font-weight: 600; color: var(--ink-soft); }
+    .check-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    /* Preview Sticky Card */
+    .preview-card { position: sticky; top: 82px; }
+    .canvas-stage {
+      background: var(--surface-alt);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      min-height: 300px;
+    }
+    canvas#post-canvas, canvas#video-canvas {
+      max-width: 100%; max-height: 520px; width: auto; height: auto;
+      border-radius: 10px; box-shadow: var(--shadow-lg);
+      background: #FFFFFF;
+    }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    .action-row .full { grid-column: 1 / -1; }
+    .note-box {
+      font-size: 11.8px; color: var(--ink-soft); background: var(--gold-tint);
+      border: 1px solid #E5D4A9; border-radius: 10px; padding: 9px 12px;
+    }
+
+    /* Media Libraries */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .mcard {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mcard.featured { border-color: var(--gold); border-top: 3px solid var(--gold); }
+    .mcard h3 { margin: 0; font-size: 14.8px; color: var(--ink); }
+    .mmeta { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+    .mcard video, .mcard img.mimg {
+      width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #0E1015;
+    }
+    .mcard video { max-height: 360px; }
+    .mcard img.mimg { max-height: 320px; object-fit: contain; background: var(--surface-alt); }
+    .mtag {
+      display: inline-block; align-self: flex-start;
+      background: var(--gold-tint); color: var(--gold-dark); border: 1px solid #E5D4A9;
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
+    }
+
+    /* Message Templates */
+    .msg-controls {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+    }
+    .msg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .msg-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--gold); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm);
+    }
+    .msg-card.wa { border-left-color: var(--wa); }
+    .msg-card pre {
+      margin: 0; white-space: pre-wrap; font-family: "Inter", sans-serif;
+      font-size: 12.6px; color: var(--ink-soft); background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; flex: 1;
+    }
+    .msg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+      background: var(--obs); color: var(--gold-bright); border: 1.5px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: 0.22s ease; z-index: 90;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .builder-grid, .msg-grid { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preview-card { position: static; }
+    }
+    @media (max-width: 640px) {
+      .media-grid, .msg-controls, .form-grid { grid-template-columns: 1fr; }
+      .hide-sm { display: none; }
+      .action-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a href="/" class="brand">
+        <img src="/assets/logo-user.webp" alt="Legal With Shiva" />
+        <div>
+          <strong>Legal With Shiva</strong>
+          <span>Unlimited Brand Studio</span>
+        </div>
+      </a>
+      <div class="top-links">
+        <a href="/admin/" class="btn btn-outline btn-sm hide-sm">Admin</a>
+        <a href="/downloads/" class="btn btn-outline btn-sm hide-sm">Downloads</a>
+        <a href="/" class="btn btn-gold btn-sm">Main Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="studio-banner">
+      <div>
+        <div class="eyebrow">&#9679; Locked Official Branding &bull; 100% Free &amp; Private</div>
+        <h1>Unlimited Templates, Photos &amp; Reel Videos</h1>
+        <p>Apne phone ya laptop par 10 second mein jitne chahein utne <strong>Legal With Shiva</strong> branded posts, property photos, animated Reels, aur WhatsApp/Google messages banayein — official logo, colours &amp; number hamesha locked!</p>
+      </div>
+      <div class="stat-pills">
+        <span class="stat-pill">&#8734; Custom Posts</span>
+        <span class="stat-pill">16 Instant Presets</span>
+        <span class="stat-pill">17 Ready Reels</span>
+        <span class="stat-pill">5 HD Photos</span>
+        <span class="stat-pill">12 Msg Templates</span>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Studio tools">
+      <button type="button" class="tab-btn active" data-tab="post">&#127912; Unlimited Post Maker</button>
+      <button type="button" class="tab-btn" data-tab="video">&#127916; Unlimited Video Maker</button>
+      <button type="button" class="tab-btn" data-tab="reels">&#128249; Ready Reels (17)</button>
+      <button type="button" class="tab-btn" data-tab="photos">&#128444;&#65039; Ready Photos (5)</button>
+      <button type="button" class="tab-btn" data-tab="msgs">&#128172; Message Templates (12)</button>
+    </div>
+
+    <!-- TAB 1: UNLIMITED POST & PHOTO MAKER -->
+    <section class="panel active" id="panel-post">
+      <div class="builder-grid">
+        <div class="card">
+          <h2>1. Pick Preset or Customize <span>16 presets &bull; unlimited edits</span></h2>
+          <div class="preset-grid" id="preset-grid"></div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="p-format">Post Format / Size</label>
+              <select id="p-format">
+                <option value="1080x1080">WhatsApp / IG Square (1080&times;1080)</option>
+                <option value="1200x900">Google Business Banner (1200&times;900)</option>
+                <option value="1080x1350">Instagram Portrait (1080&times;1350)</option>
+                <option value="1080x1920">Story / Status / Reel Cover (1080&times;1920)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p-theme">Official Brand Theme</label>
+              <select id="p-theme">
+                <option value="ivory">Ivory Luxury (Light)</option>
+                <option value="obsidian">Obsidian Gold (Dark)</option>
+                <option value="emerald">Ivory + Emerald Accent</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="p-badge">Top Badge / Eyebrow</label>
+              <input id="p-badge" type="text" maxlength="42" value="DOORSTEP SERVICE • GREATER NOIDA" />
+            </div>
+            <div class="field">
+              <label for="p-area">Location / Sector Tag</label>
+              <input id="p-area" type="text" maxlength="40" value="Gamma 2, Greater Noida" />
+            </div>
+            <div class="field full">
+              <label for="p-title">Main Headline</label>
+              <input id="p-title" type="text" maxlength="90" value="Rent Agreement, Authority Work & Property Desk" />
+            </div>
+            <div class="field full">
+              <label for="p-sub">Subheadline / Short Offer</label>
+              <input id="p-sub" type="text" maxlength="120" value="Same-day WhatsApp draft check • Genuine e-Stamp, Notary & Doorstep Delivery" />
+            </div>
+            <div class="field full">
+              <label for="p-bullets">Key Points (one per line, max 4)</label>
+              <textarea id="p-bullets">Residential & Commercial Rent Agreement
+UPCOP Tenant Police Verification
+GNIDA / YEIDA (6% Abadi, TM, PTM, NDC)
+Free PDF Maker & Live 3D Greater Noida Map</textarea>
+            </div>
+            <div class="field full">
+              <label for="p-cta">Bottom CTA Line</label>
+              <input id="p-cta" type="text" maxlength="70" value="WhatsApp / Call Now • Fast Response" />
+            </div>
+            <div class="field full">
+              <label for="p-bg-upload">Upload Your Own Property / Flat / Office Photo (Optional, 100% Private)</label>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input id="p-bg-upload" type="file" accept="image/*" style="flex:1;min-width:190px;" />
+                <button type="button" id="p-bg-clear" class="btn btn-outline btn-sm">Remove Photo</button>
+              </div>
+            </div>
+            <div class="field full">
+              <div class="check-row">
+                <label><input type="checkbox" id="p-show-qr" checked /> Include Free App QR Code</label>
+                <label><input type="checkbox" id="p-show-disc" checked /> Include Disclaimer Line</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <h2>2. Live HD Preview <span id="p-dims">1080&times;1080 px</span></h2>
+          <div class="canvas-stage">
+            <canvas id="post-canvas" width="1080" height="1080"></canvas>
+          </div>
+          <div class="action-row">
+            <button type="button" id="p-download" class="btn btn-gold full">&#11015;&#65039; Download Crisp HD PNG</button>
+            <button type="button" id="p-copy-cap" class="btn btn-outline">&#128203; Copy Matching Caption</button>
+            <button type="button" id="p-wa-share" class="btn btn-wa">&#128172; Share Caption on WA</button>
+          </div>
+          <div class="note-box">
+            <strong>Locked Brand Protection:</strong> Official Legal With Shiva logo, <code>+91 93155 73454</code>, <code>legalwithshiva.in</code>, aur official colour palette har export mein automatically fixed rehte hain. Aapki uploaded photos sirf aapke phone mein process hoti hain.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: UNLIMITED ANIMATED REEL VIDEO MAKER -->
+    <section class="panel" id="panel-video">
+      <div class="builder-grid">
+        <div class="card">
+          <h2>1. Design Your Custom Animated Reel <span>9:16 Vertical (720&times;1280, 30 fps)</span></h2>
+          <p style="font-size:13px;color:var(--ink-soft);margin:0 0 14px;">Browser mein turant unlimited <strong>animated Legal With Shiva promo clips</strong> banayein (logo glow &rarr; hook reveal &rarr; bullet pop-in &rarr; WhatsApp CTA endcard!). Download karke Instagram / WhatsApp Status par post karein aur apni voice ya trending music lagayein.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="v-dur">Video Duration</label>
+              <select id="v-dur">
+                <option value="8">8 Seconds (Quick Status)</option>
+                <option value="12" selected>12 Seconds (Hook Reel)</option>
+                <option value="15">15 Seconds (Full Promo)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="v-theme">Style Theme</label>
+              <select id="v-theme">
+                <option value="obsidian">Obsidian Gold (Dark Cinema)</option>
+                <option value="ivory">Ivory Luxury (Light Editorial)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="v-hook">0&ndash;3s Hook Badge</label>
+              <input id="v-hook" type="text" maxlength="44" value="GREATER NOIDA ALERT!" />
+            </div>
+            <div class="field full">
+              <label for="v-title">Big Animated Headline</label>
+              <input id="v-title" type="text" maxlength="70" value="Rent Agreement Sirf 2 Min Mein!" />
+            </div>
+            <div class="field full">
+              <label for="v-points">3 Short Highlights (one per line)</label>
+              <textarea id="v-points">Free Online PDF Draft Maker
+Live 3D Greater Noida Map
+Doorstep e-Stamp, Notary & PV</textarea>
+            </div>
+            <div class="field full">
+              <label for="v-cta">Final CTA Text</label>
+              <input id="v-cta" type="text" maxlength="55" value="WhatsApp: +91 93155 73454" />
+            </div>
+            <div class="field full">
+              <label for="v-bg-upload">Optional Background Photo (Flat / Shop / Society / Office)</label>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input id="v-bg-upload" type="file" accept="image/*" style="flex:1;min-width:190px;" />
+                <button type="button" id="v-bg-clear" class="btn btn-outline btn-sm">Clear</button>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="v-copy-from-post" class="btn btn-outline btn-sm">&#8644; Copy Text from Post Maker</button>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <h2>2. Animated Reel Preview <span id="v-status">Ready</span></h2>
+          <div class="canvas-stage">
+            <canvas id="video-canvas" width="720" height="1280"></canvas>
+          </div>
+          <div class="action-row">
+            <button type="button" id="v-preview-btn" class="btn btn-obs">&#9654;&#65039; Play Preview</button>
+            <button type="button" id="v-export-btn" class="btn btn-gold">&#127916; Record &amp; Download Video</button>
+          </div>
+          <div class="note-box">
+            <strong>Format Note:</strong> Export aapke browser ke best supported format (<code>.mp4</code> ya <code>.webm</code>) mein sidha save hota hai. Instagram Reels par upload karke koi bhi trending audio ya apni real voiceover add kar sakte hain!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: READY-MADE REELS LIBRARY (17 MP4s) -->
+    <section class="panel" id="panel-reels">
+      <div class="filter-row" id="reel-filters">
+        <button type="button" class="preset-chip active" data-rf="all">All (17)</button>
+        <button type="button" class="preset-chip" data-rf="4k">TRUE 4K UHD</button>
+        <button type="button" class="preset-chip" data-rf="hook">Hook Reels</button>
+        <button type="button" class="preset-chip" data-rf="dealer">Dealers</button>
+        <button type="button" class="preset-chip" data-rf="owner">Owners &amp; Safety</button>
+        <button type="button" class="preset-chip" data-rf="authority">GNIDA / YEIDA</button>
+        <button type="button" class="preset-chip" data-rf="viral">Native Viral</button>
+      </div>
+      <div class="media-grid" id="reels-grid"></div>
+    </section>
+
+    <!-- TAB 4: READY-MADE PHOTOS LIBRARY (5 HD PNGs) -->
+    <section class="panel" id="panel-photos">
+      <div class="media-grid" id="photos-grid"></div>
+    </section>
+
+    <!-- TAB 5: MESSAGE TEMPLATES LIBRARY (12+) -->
+    <section class="panel" id="panel-msgs">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Personalize All 12 Messages Instantly <span>Optional — leave blank for general text</span></h2>
+        <div class="msg-controls">
+          <div class="field"><label for="m-name">Client / Dealer Name</label><input id="m-name" type="text" placeholder="e.g. Rajesh Ji" /></div>
+          <div class="field"><label for="m-sector">Sector / Property</label><input id="m-sector" type="text" placeholder="e.g. Gamma 2, 2 BHK" /></div>
+          <div class="field"><label for="m-amt">Amount / Rent (&#8377;)</label><input id="m-amt" type="text" placeholder="e.g. 18,000" /></div>
+        </div>
+      </div>
+      <div class="msg-grid" id="msgs-grid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Done!</div>
+
+  <script>
+    (function () {
+      const WA_NUM = "919315573454";
+      const PHONE_TXT = "+91 93155 73454";
+      const ALT_TXT = "+91 98119 07136";
+      const SITE_TXT = "legalwithshiva.in";
+      const DISC_TXT = "Independent documentation & property coordination desk (not an advocate, law firm, or govt. authority).";
+
+      // Load official locked brand assets
+      const logoImg = new Image();
+      const qrImg = new Image();
+      let postBgImg = null;
+      let vidBgImg = null;
+      logoImg.src = "/assets/logo-user.webp";
+      qrImg.src = "/assets/app-qr.png";
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + btn.dataset.tab));
+          if (btn.dataset.tab === "post") drawPost();
+          if (btn.dataset.tab === "video") drawVideoFrame(0.65);
+        });
+      });
+
+      // 16 Instant Presets
+      const PRESETS = [
+        { k: "All-in-One", theme: "ivory", badge: "DOORSTEP SERVICE • GREATER NOIDA", area: "Gamma 2, Greater Noida", title: "Rent Agreement, Authority Work & Property Desk", sub: "Same-day WhatsApp draft check • Genuine e-Stamp, Notary & Doorstep Delivery", bullets: ["Residential & Commercial Rent Agreement", "UPCOP Tenant Police Verification", "GNIDA / YEIDA (6% Abadi, TM, PTM, NDC)", "Free PDF Maker & Live 3D Greater Noida Map"], cta: "WhatsApp / Call Now • Fast Response" },
+        { k: "Rent Agreement", theme: "ivory", badge: "SAME-DAY DRAFT • DOORSTEP", area: "Greater Noida & Noida Ext.", title: "Residential & Commercial Rent Agreement", sub: "Draft pehle WhatsApp par check karein — phir genuine e-Stamp & Notary doorstep!", bullets: ["11-Month Notarized Rent Agreement", "12+ Month Registered Lease Deed", "Free Online Draft PDF (All India)", "Zero Office Visit • Fast Delivery"], cta: "Draft Ke Liye WhatsApp Karein" },
+        { k: "Commercial Lease", theme: "obsidian", badge: "SHOP • OFFICE • WAREHOUSE", area: "Pari Chowk / Jagat Farm / Surajpur", title: "Commercial Rent & Lease Agreement", sub: "Lock-in, GST/CAM, signage & fit-out clauses ke sath professional draft!", bullets: ["17-Clause Commercial Draft Ready", "Shop, Showroom, Clinic & Office", "Genuine UP e-Stamp Coordination", "Same-Day Digital & Hard Copy"], cta: "Commercial Quote On WhatsApp" },
+        { k: "Police Verification", theme: "emerald", badge: "MANDATORY TENANT SAFETY", area: "All Greater Noida Sectors", title: "UPCOP Tenant Police Verification", sub: "Ghar ya PG kiraye par dene se pehle verification zaroor karwayein!", bullets: ["Online UPCOP Filing Coordination", "Flat, House, Floor & PG Tenants", "Only Aadhaar + Photo Needed", "Fast Status Receipt on WhatsApp"], cta: "Aaj Hi Verification Karwayein" },
+        { k: "3D Noida Map", theme: "obsidian", badge: "NEW! LIVE 3D HD FEATURE", area: "22+ Sectors Covered", title: "Greater Noida Ka Asli 3D Property Map", sub: "Ghar rent par chahiye? Ab 3D buildings & HD satellite view mein area dekhein!", bullets: ["Gamma 2, Alpha, Beta, Delta, Eta", "Pari Chowk, KP 2/3, Chi-Phi, Omicron", "Surajpur & Gaur City / Noida Ext.", "Tap Any Pin → Direct WhatsApp"], cta: "Open Free Map: legalwithshiva.in" },
+        { k: "Free PDF App", theme: "obsidian", badge: "100% FREE • ZERO ADS", area: "Pan-India Online Tool", title: "Free Rent Agreement PDF Maker & App", sub: "2 minute mein Residential ya Commercial ready draft PDF phone par download karein!", bullets: ["1-Tap Install (Android & iPhone)", "100% Private (Data Stays On Phone)", "UP 2026 Stamp Duty Calculator", "Scan QR To Install Right Now"], cta: "Install Free: legalwithshiva.in/app" },
+        { k: "6% Kisan Abadi", theme: "ivory", badge: "GNIDA & YEIDA DESK", area: "Greater Noida & YEIDA", title: "6% Kisan Abadi Plot Documentation", sub: "Kisan Abadi file preparation, checking & smooth coordination desk.", bullets: ["Document Checklist Verification", "Transfer Memorandum (TM) Support", "Lease Deed & Mutation Coordination", "Clear Upfront Process Updates"], cta: "Free Document Check On WhatsApp" },
+        { k: "TM / PTM / NOC", theme: "ivory", badge: "AUTHORITY COORDINATION", area: "GNIDA • YEIDA", title: "TM, PTM / Loan NOC, Mutation & NDC", sub: "Authority paperwork ab bina pareshani ke — complete file tracking!", bullets: ["Transfer Memorandum (TM) Filing", "Mortgage Permission (PTM / Loan NOC)", "Mutation & No Dues Certificate (NDC)", "Complete Checklist Support"], cta: "File Query? WhatsApp Now" },
+        { k: "Property Registry", theme: "obsidian", badge: "SALE • PURCHASE • DEED", area: "Greater Noida Sub-Registrar", title: "Property Registry, GPA & Will Drafting", sub: "Drafting se lekar slot & document coordination tak complete help.", bullets: ["Sale Deed & Agreement to Sell", "Registered / Notarized GPA & Will", "Gift Deed & Relinquishment Deed", "UP Stamp Duty Estimation First"], cta: "Registry Quote On WhatsApp" },
+        { k: "Property Desk", theme: "emerald", badge: "OWNERS • TENANTS • DEALERS", area: "Greater Noida & Noida Ext.", title: "Special Property Desk — Rent, Sale & Buy", sub: "Flat, House, Shop ya Plot kiraye par dein/lein — ya buy/sell connect karein!", bullets: ["Owner Direct Listing Support", "Verified Rental & Buyer Leads", "Dealer Partner Coordination", "Agreement + PV Done Together"], cta: "Send Property Details On WA" },
+        { k: "Dealer Partners", theme: "obsidian", badge: "EXCLUSIVE FOR DEALERS", area: "Greater Noida Brokers", title: "Property Dealers Ka Fast Legal Partner", sub: "Draft delay se client mat gawao — 2 min mein draft, same-day delivery!", bullets: ["Priority Support For Partner Dealers", "Same-Day Rent Agreement & PV", "Res. & Com. Free Draft Tool", "Direct Doorstep Delivery To Client"], cta: "Join Dealer Network On WA" },
+        { k: "Owner Alert", theme: "emerald", badge: "OWNER SAFETY CHECKLIST", area: "Flat & PG Owners", title: "Bina 3 Kaam Kiye Chabi Mat Dena!", sub: "Har makan malik ke liye 3 zaroori safety steps — bilkul simple.", bullets: ["1. Proper 11-Month Rent Agreement", "2. UPCOP Tenant Police Verification", "3. Signed Inventory & Meter Reading", "Doorstep Service Across Gr. Noida"], cta: "Safe Onboarding On WhatsApp" },
+        { k: "₹100 Stamp Alert", theme: "ivory", badge: "PUBLIC AWARENESS • UP 2026", area: "Uttar Pradesh Slab Info", title: "₹100 Ka Fake Online Stamp Mat Use Karo!", sub: "Khud generate kiya stamp illegal hai. UP 2026 genuine e-Stamp rates dekhein.", bullets: ["Rent ≤ ₹2L/yr → ₹1,000 e-Stamp", "₹2L–₹6L/yr → ₹3,000 e-Stamp", "₹6L–₹10L/yr → ₹4,500 e-Stamp", "Check Free On Our Calculator!"], cta: "Check Right Stamp On Site" },
+        { k: "Property Listing", theme: "ivory", badge: "AVAILABLE FOR RENT", area: "Gamma 2, Greater Noida", title: "2 BHK Flat Available For Rent!", sub: "Well-maintained family flat near metro, market & parks. Contact now!", bullets: ["Spacious 2 BHK • Semi-Furnished", "24x7 Security & Power Backup", "Family / Working Professionals", "Direct Visit & Fast Agreement"], cta: "Visit Schedule Karein On WA" },
+        { k: "Google Review", theme: "ivory", badge: "THANK YOU FOR TRUSTING US", area: "Gamma 2, Greater Noida", title: "Aapka 1 Review Hamara Hausla Badhata Hai", sub: "Agar aapko hamari doorstep service pasand aayi, to Google par 5-star review dein!", bullets: ["Fast Same-Day Agreement Desk", "Polite & Transparent Updates", "Zero Hidden Charges", "Trusted By Owners & Dealers"], cta: "Search: Legal With Shiva Google" },
+        { k: "Festival Wish", theme: "obsidian", badge: "WARM WISHES", area: "Legal With Shiva Family", title: "Hardik Shubhkamnayein!", sub: "Aapke parivaar mein sukh, shanti aur samriddhi bani rahe — Happy Celebrations!", bullets: ["Rent Agreement & Legal Desk", "GNIDA / YEIDA Coordination", "Special Property Desk", "Always At Your Service (9–7 PM)"], cta: "Warm Regards • Legal With Shiva" },
+      ];
+
+      const presetGrid = document.getElementById("preset-grid");
+      PRESETS.forEach((pr, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "preset-chip" + (idx === 0 ? " active" : "");
+        b.textContent = pr.k;
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#preset-grid .preset-chip").forEach((c) => c.classList.remove("active"));
+          b.classList.add("active");
+          document.getElementById("p-theme").value = pr.theme;
+          document.getElementById("p-badge").value = pr.badge;
+          document.getElementById("p-area").value = pr.area;
+          document.getElementById("p-title").value = pr.title;
+          document.getElementById("p-sub").value = pr.sub;
+          document.getElementById("p-bullets").value = pr.bullets.join("\n");
+          document.getElementById("p-cta").value = pr.cta;
+          drawPost();
+        });
+        presetGrid.appendChild(b);
+      });
+
+      // Canvas Helpers
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+      function wrapText(ctx, text, x, y, maxW, lineH, maxLines = 4) {
+        const words = String(text || "").split(/\s+/).filter(Boolean);
+        let line = ""; let lines = [];
+        for (const w of words) {
+          const test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > maxW && line) {
+            lines.push(line); line = w;
+            if (lines.length === maxLines) break;
+          } else line = test;
+        }
+        if (line && lines.length < maxLines) lines.push(line);
+        lines.forEach((ln, i) => ctx.fillText(ln, x, y + i * lineH));
+        return lines.length * lineH;
+      }
+      function drawCover(ctx, img, w, h) {
+        const ir = img.width / img.height, cr = w / h;
+        let dw = w, dh = h, ox = 0, oy = 0;
+        if (ir > cr) { dw = h * ir; ox = (w - dw) / 2; }
+        else { dh = w / ir; oy = (h - dh) / 2; }
+        ctx.drawImage(img, ox, oy, dw, dh);
+      }
+      function drawCircleImg(ctx, img, cx, cy, r, ringColor) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
+        ctx.fillStyle = ringColor; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        if (img.complete && img.naturalWidth) ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
+        ctx.restore();
+      }
+
+      // Draw Post Canvas
+      const postCanvas = document.getElementById("post-canvas");
+      const pCtx = postCanvas.getContext("2d");
+
+      function drawPost() {
+        const [W, H] = document.getElementById("p-format").value.split("x").map(Number);
+        if (postCanvas.width !== W || postCanvas.height !== H) {
+          postCanvas.width = W; postCanvas.height = H;
+        }
+        document.getElementById("p-dims").textContent = `${W}×${H} px`;
+        const theme = document.getElementById("p-theme").value;
+        const badge = document.getElementById("p-badge").value.trim();
+        const area = document.getElementById("p-area").value.trim();
+        const title = document.getElementById("p-title").value.trim();
+        const sub = document.getElementById("p-sub").value.trim();
+        const bullets = document.getElementById("p-bullets").value.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 4);
+        const cta = document.getElementById("p-cta").value.trim();
+        const showQr = document.getElementById("p-show-qr").checked;
+        const showDisc = document.getElementById("p-show-disc").checked;
+
+        const isDark = theme === "obsidian";
+        const accent = theme === "emerald" ? "#157A46" : "#B89342";
+        const isTall = H >= 1350;
+        const isWide = W > H;
+        const pad = isWide ? 54 : 58;
+
+        // Background
+        if (postBgImg) {
+          drawCover(pCtx, postBgImg, W, H);
+          const ov = pCtx.createLinearGradient(0, 0, 0, H);
+          if (isDark) { ov.addColorStop(0, "rgba(14,16,21,0.88)"); ov.addColorStop(0.5, "rgba(14,16,21,0.78)"); ov.addColorStop(1, "rgba(14,16,21,0.95)"); }
+          else { ov.addColorStop(0, "rgba(255,255,255,0.90)"); ov.addColorStop(0.55, "rgba(250,248,243,0.88)"); ov.addColorStop(1, "rgba(250,248,243,0.95)"); }
+          pCtx.fillStyle = ov; pCtx.fillRect(0, 0, W, H);
+        } else {
+          const g = pCtx.createLinearGradient(0, 0, 0, H);
+          if (isDark) { g.addColorStop(0, "#161A22"); g.addColorStop(0.6, "#0E1015"); g.addColorStop(1, "#0A0B0F"); }
+          else { g.addColorStop(0, "#FFFFFF"); g.addColorStop(1, "#FAF8F3"); }
+          pCtx.fillStyle = g; pCtx.fillRect(0, 0, W, H);
+        }
+
+        // Top Gold Bar
+        const barG = pCtx.createLinearGradient(0, 0, W, 0);
+        barG.addColorStop(0, "#B89342"); barG.addColorStop(0.55, "#DFBE6F"); barG.addColorStop(1, "#B89342");
+        pCtx.fillStyle = barG; pCtx.fillRect(0, 0, W, 12);
+
+        // Header brand bar
+        const logoR = isWide ? 36 : 42;
+        const headerY = isWide ? 70 : 84;
+        drawCircleImg(pCtx, logoImg, pad + logoR, headerY, logoR, "#E6C77A");
+
+        pCtx.fillStyle = isDark ? "#FFFFFF" : "#1F1D1A";
+        pCtx.font = `800 ${isWide ? 30 : 34}px "Plus Jakarta Sans", Inter, sans-serif`;
+        pCtx.textAlign = "left"; pCtx.textBaseline = "middle";
+        pCtx.fillText("Legal With Shiva", pad + logoR * 2 + 20, headerY - 12);
+        pCtx.fillStyle = isDark ? "#E6C77A" : "#8F6E24";
+        pCtx.font = `700 ${isWide ? 14 : 16}px Inter, sans-serif`;
+        pCtx.fillText("DOCUMENTATION & PROPERTY DESK", pad + logoR * 2 + 20, headerY + 18);
+
+        // Area pill right
+        if (area) {
+          pCtx.font = `700 ${isWide ? 16 : 18}px Inter, sans-serif`;
+          const aw = pCtx.measureText(area).width + 36;
+          roundRect(pCtx, W - pad - aw, headerY - 22, aw, 44, 22);
+          pCtx.fillStyle = isDark ? "rgba(230,199,122,0.16)" : "#F8F2E4";
+          pCtx.fill();
+          pCtx.strokeStyle = isDark ? "#E6C77A" : "#DFD5C2"; pCtx.lineWidth = 2; pCtx.stroke();
+          pCtx.fillStyle = isDark ? "#F5E6B8" : "#8F6E24";
+          pCtx.textAlign = "center"; pCtx.fillText(area, W - pad - aw / 2, headerY + 1);
+        }
+
+        // Divider
+        let y = headerY + logoR + (isWide ? 32 : 42);
+        pCtx.strokeStyle = isDark ? "rgba(230,199,122,0.28)" : "#ECE6DA";
+        pCtx.lineWidth = 2; pCtx.beginPath(); pCtx.moveTo(pad, y); pCtx.lineTo(W - pad, y); pCtx.stroke();
+        y += isWide ? 34 : (isTall ? 56 : 42);
+
+        // Eyebrow badge
+        if (badge) {
+          pCtx.font = `800 ${isWide ? 16 : 18}px Inter, sans-serif`;
+          const bw = pCtx.measureText(badge).width + 38;
+          roundRect(pCtx, pad, y, bw, 40, 20);
+          pCtx.fillStyle = theme === "emerald" ? "#157A46" : "#B89342";
+          pCtx.fill();
+          pCtx.fillStyle = theme === "emerald" ? "#FFFFFF" : "#14120E";
+          pCtx.textAlign = "left"; pCtx.textBaseline = "middle";
+          pCtx.fillText(badge, pad + 19, y + 21);
+          y += isTall ? 72 : 60;
+        }
+
+        // Headline
+        const hSize = isWide ? 48 : (isTall ? 66 : 56);
+        pCtx.font = `800 ${hSize}px "Plus Jakarta Sans", Inter, sans-serif`;
+        pCtx.fillStyle = isDark ? "#FFFFFF" : "#1F1D1A";
+        pCtx.textBaseline = "top";
+        y += wrapText(pCtx, title, pad, y, W - pad * 2, hSize * 1.14, 3);
+        y += isWide ? 14 : 20;
+
+        // Subheadline
+        if (sub) {
+          const sSize = isWide ? 22 : (isTall ? 28 : 25);
+          pCtx.font = `500 ${sSize}px Inter, sans-serif`;
+          pCtx.fillStyle = isDark ? "rgba(250,248,243,0.84)" : "#5A544B";
+          y += wrapText(pCtx, sub, pad, y, W - pad * 2, sSize * 1.38, 2);
+          y += isWide ? 26 : (isTall ? 44 : 32);
+        }
+
+        // Bullet Card
+        const bItemH = isWide ? 56 : (isTall ? 88 : 66);
+        const cardH = Math.max(90, bullets.length * bItemH + 34);
+        roundRect(pCtx, pad, y, W - pad * 2, cardH, 22);
+        pCtx.fillStyle = isDark ? "rgba(255,255,255,0.06)" : "#FFFFFF";
+        pCtx.fill();
+        pCtx.strokeStyle = isDark ? "rgba(230,199,122,0.42)" : "#DFD5C2"; pCtx.lineWidth = 2.5; pCtx.stroke();
+        // Left accent stripe
+        roundRect(pCtx, pad, y, 8, cardH, 4);
+        pCtx.fillStyle = accent; pCtx.fill();
+
+        let by = y + 24;
+        bullets.forEach((b) => {
+          const cy = by + (bItemH - 12) / 2;
+          // Green check circle
+          pCtx.beginPath(); pCtx.arc(pad + 44, cy, 16, 0, Math.PI * 2);
+          pCtx.fillStyle = "#157A46"; pCtx.fill();
+          pCtx.fillStyle = "#FFFFFF"; pCtx.font = `900 20px Inter, sans-serif`;
+          pCtx.textAlign = "center"; pCtx.textBaseline = "middle";
+          pCtx.fillText("✓", pad + 44, cy + 1);
+
+          pCtx.fillStyle = isDark ? "#FFFFFF" : "#1F1D1A";
+          pCtx.font = `700 ${isWide ? 23 : (isTall ? 30 : 26)}px Inter, sans-serif`;
+          pCtx.textAlign = "left"; pCtx.textBaseline = "middle";
+          pCtx.fillText(b, pad + 78, cy, W - pad * 2 - 104);
+          by += bItemH;
+        });
+
+        // Bottom Contact Strip (always locked!)
+        const stripH = isWide ? 142 : 162;
+        const discH = showDisc ? 34 : 0;
+        const stripY = H - pad - stripH - discH;
+
+        roundRect(pCtx, pad, stripY, W - pad * 2, stripH, 24);
+        pCtx.fillStyle = isDark ? "#157A46" : "#FFFFFF";
+        pCtx.fill();
+        pCtx.strokeStyle = isDark ? "#E6C77A" : "#B89342"; pCtx.lineWidth = 3; pCtx.stroke();
+
+        pCtx.textAlign = "left"; pCtx.textBaseline = "top";
+        pCtx.fillStyle = isDark ? "rgba(255,255,255,0.9)" : "#8F6E24";
+        pCtx.font = `800 ${isWide ? 15 : 17}px Inter, sans-serif`;
+        pCtx.fillText((cta || "WHATSAPP / CALL NOW").toUpperCase(), pad + 32, stripY + 26);
+
+        pCtx.fillStyle = isDark ? "#FFFFFF" : "#157A46";
+        pCtx.font = `800 ${isWide ? 42 : 48}px "Plus Jakarta Sans", Inter, sans-serif`;
+        pCtx.fillText(PHONE_TXT, pad + 32, stripY + (isWide ? 50 : 54));
+
+        pCtx.fillStyle = isDark ? "#E6C77A" : "#5A544B";
+        pCtx.font = `700 ${isWide ? 18 : 20}px Inter, sans-serif`;
+        pCtx.fillText(`Alt: ${ALT_TXT}  •  ${SITE_TXT}  •  9 AM – 7 PM`, pad + 32, stripY + (isWide ? 102 : 114));
+
+        if (showQr && qrImg.complete && qrImg.naturalWidth) {
+          const qs = isWide ? 104 : 116;
+          const qx = W - pad - qs - 24;
+          const qy = stripY + (stripH - qs) / 2;
+          roundRect(pCtx, qx - 6, qy - 6, qs + 12, qs + 12, 14);
+          pCtx.fillStyle = "#FFFFFF"; pCtx.fill();
+          pCtx.strokeStyle = "#B89342"; pCtx.lineWidth = 2; pCtx.stroke();
+          pCtx.drawImage(qrImg, qx, qy, qs, qs);
+        }
+
+        if (showDisc) {
+          pCtx.textAlign = "center"; pCtx.textBaseline = "bottom";
+          pCtx.fillStyle = isDark ? "rgba(250,248,243,0.58)" : "#847D72";
+          pCtx.font = `500 ${isWide ? 14 : 15}px Inter, sans-serif`;
+          pCtx.fillText(DISC_TXT, W / 2, H - 18, W - pad * 2);
+        }
+      }
+
+      ["p-format", "p-theme", "p-badge", "p-area", "p-title", "p-sub", "p-bullets", "p-cta", "p-show-qr", "p-show-disc"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", drawPost);
+        document.getElementById(id).addEventListener("change", drawPost);
+      });
+
+      document.getElementById("p-bg-upload").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => { postBgImg = im; drawPost(); toast("Photo added privately!"); };
+          im.src = r.result;
+        };
+        r.readAsDataURL(file);
+      });
+      document.getElementById("p-bg-clear").addEventListener("click", () => {
+        postBgImg = null;
+        document.getElementById("p-bg-upload").value = "";
+        drawPost();
+      });
+
+      function buildPostCaption() {
+        const t = document.getElementById("p-title").value.trim();
+        const s = document.getElementById("p-sub").value.trim();
+        const a = document.getElementById("p-area").value.trim();
+        const bs = document.getElementById("p-bullets").value.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => "✅ " + x).join("\n");
+        return `${t}${a ? " — " + a : ""}\n${s}\n\n${bs}\n\n📲 WhatsApp / Call: ${PHONE_TXT} | ${ALT_TXT}\n🌐 https://${SITE_TXT}/\n_(Independent documentation & property coordination desk; not an advocate/law firm or govt. authority.)_`;
+      }
+
+      document.getElementById("p-download").addEventListener("click", () => {
+        drawPost();
+        const a = document.createElement("a");
+        a.download = `LegalWithShiva_Post_${Date.now()}.png`;
+        a.href = postCanvas.toDataURL("image/png");
+        a.click();
+        toast("HD PNG Downloaded!");
+      });
+      document.getElementById("p-copy-cap").addEventListener("click", () => {
+        navigator.clipboard.writeText(buildPostCaption()).then(() => toast("Caption Copied!"));
+      });
+      document.getElementById("p-wa-share").addEventListener("click", () => {
+        window.open("https://wa.me/?text=" + encodeURIComponent(buildPostCaption()), "_blank", "noopener");
+      });
+
+      // Redraw once images & fonts load
+      logoImg.onload = () => { drawPost(); drawVideoFrame(0.65); };
+      qrImg.onload = () => { drawPost(); drawVideoFrame(0.65); };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawPost(); drawVideoFrame(0.65); });
+
+      // -------------------------------------------------------------
+      // TAB 2: UNLIMITED ANIMATED VIDEO MAKER (Canvas + MediaRecorder)
+      // -------------------------------------------------------------
+      const vCanvas = document.getElementById("video-canvas");
+      const vCtx = vCanvas.getContext("2d");
+      let animRAF = null;
+
+      function easeOut(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+
+      function drawVideoFrame(p) {
+        const W = 720, H = 1280;
+        const dark = document.getElementById("v-theme").value === "obsidian";
+        const hook = document.getElementById("v-hook").value.trim() || "GREATER NOIDA ALERT!";
+        const title = document.getElementById("v-title").value.trim() || "Rent Agreement Sirf 2 Min Mein!";
+        const pts = document.getElementById("v-points").value.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 3);
+        const cta = document.getElementById("v-cta").value.trim() || "WhatsApp: +91 93155 73454";
+
+        // Background + subtle zoom
+        vCtx.save();
+        const zoom = 1 + p * 0.06;
+        if (vidBgImg) {
+          vCtx.translate(W / 2, H / 2); vCtx.scale(zoom, zoom); vCtx.translate(-W / 2, -H / 2);
+          drawCover(vCtx, vidBgImg, W, H);
+          vCtx.setTransform(1, 0, 0, 1, 0, 0);
+          vCtx.fillStyle = dark ? "rgba(14,16,21,0.78)" : "rgba(255,255,255,0.88)";
+          vCtx.fillRect(0, 0, W, H);
+        } else {
+          const g = vCtx.createLinearGradient(0, 0, 0, H);
+          if (dark) { g.addColorStop(0, "#181C24"); g.addColorStop(0.55, "#0E1015"); g.addColorStop(1, "#090A0D"); }
+          else { g.addColorStop(0, "#FFFFFF"); g.addColorStop(1, "#FAF8F3"); }
+          vCtx.fillStyle = g; vCtx.fillRect(0, 0, W, H);
+        }
+        // Subtle radial gold glow
+        const rg = vCtx.createRadialGradient(W / 2, 220, 20, W / 2, 220, 420);
+        rg.addColorStop(0, dark ? "rgba(230,199,122,0.22)" : "rgba(230,199,122,0.24)");
+        rg.addColorStop(1, "transparent");
+        vCtx.fillStyle = rg; vCtx.fillRect(0, 0, W, H);
+        vCtx.restore();
+
+        // Top Gold Brand Header (always appears fast)
+        const hA = easeOut(p / 0.14);
+        vCtx.save(); vCtx.globalAlpha = hA;
+        drawCircleImg(vCtx, logoImg, W / 2, 145 + (1 - hA) * 20, 62, "#E6C77A");
+        vCtx.textAlign = "center"; vCtx.fillStyle = dark ? "#FFFFFF" : "#1F1D1A";
+        vCtx.font = `800 34px "Plus Jakarta Sans", Inter, sans-serif`;
+        vCtx.fillText("Legal With Shiva", W / 2, 250);
+        vCtx.fillStyle = dark ? "#E6C77A" : "#8F6E24";
+        vCtx.font = `700 17px Inter, sans-serif`;
+        vCtx.fillText("GREATER NOIDA & YEIDA", W / 2, 282);
+        vCtx.restore();
+
+        // Hook Badge (0.10 -> 0.28)
+        const bA = easeOut((p - 0.08) / 0.14);
+        if (bA > 0) {
+          vCtx.save(); vCtx.globalAlpha = bA;
+          vCtx.font = `900 22px Inter, sans-serif`;
+          const bw = Math.min(W - 80, vCtx.measureText(hook).width + 52);
+          roundRect(vCtx, (W - bw) / 2, 336 + (1 - bA) * 26, bw, 50, 25);
+          vCtx.fillStyle = "#B89342"; vCtx.fill();
+          vCtx.fillStyle = "#14120E"; vCtx.textAlign = "center"; vCtx.textBaseline = "middle";
+          vCtx.fillText(hook, W / 2, 362 + (1 - bA) * 26, bw - 24);
+          vCtx.restore();
+        }
+
+        // Headline (0.18 -> 0.36)
+        const tA = easeOut((p - 0.18) / 0.16);
+        if (tA > 0) {
+          vCtx.save(); vCtx.globalAlpha = tA;
+          vCtx.textAlign = "center"; vCtx.textBaseline = "top";
+          vCtx.fillStyle = dark ? "#FFFFFF" : "#1F1D1A";
+          vCtx.font = `800 58px "Plus Jakarta Sans", Inter, sans-serif`;
+          wrapText(vCtx, title, W / 2, 430 + (1 - tA) * 40, W - 96, 68, 3);
+          vCtx.restore();
+        }
+
+        // 3 Animated Bullet Cards (0.34, 0.46, 0.58)
+        pts.forEach((pt, idx) => {
+          const st = 0.32 + idx * 0.12;
+          const a = easeOut((p - st) / 0.12);
+          if (a <= 0) return;
+          const cy = 678 + idx * 112 + (1 - a) * 32;
+          vCtx.save(); vCtx.globalAlpha = a;
+          roundRect(vCtx, 52, cy, W - 104, 88, 20);
+          vCtx.fillStyle = dark ? "rgba(255,255,255,0.08)" : "#FFFFFF"; vCtx.fill();
+          vCtx.strokeStyle = idx === 1 ? "#157A46" : "#E6C77A"; vCtx.lineWidth = 2.5; vCtx.stroke();
+          vCtx.beginPath(); vCtx.arc(100, cy + 44, 20, 0, Math.PI * 2);
+          vCtx.fillStyle = idx === 1 ? "#157A46" : "#B89342"; vCtx.fill();
+          vCtx.fillStyle = idx === 1 ? "#FFFFFF" : "#14120E";
+          vCtx.font = `900 22px Inter, sans-serif`; vCtx.textAlign = "center"; vCtx.textBaseline = "middle";
+          vCtx.fillText(String(idx + 1), 100, cy + 45);
+          vCtx.fillStyle = dark ? "#FFFFFF" : "#1F1D1A";
+          vCtx.font = `700 28px Inter, sans-serif`; vCtx.textAlign = "left";
+          vCtx.fillText(pt, 138, cy + 45, W - 210);
+          vCtx.restore();
+        });
+
+        // Pulsing CTA Strip (0.66 -> 1.0)
+        const cA = easeOut((p - 0.64) / 0.14);
+        if (cA > 0) {
+          const pulse = 1 + Math.sin(p * Math.PI * 10) * 0.025;
+          vCtx.save(); vCtx.globalAlpha = cA;
+          vCtx.translate(W / 2, 1105); vCtx.scale(pulse, pulse); vCtx.translate(-W / 2, -1105);
+          roundRect(vCtx, 52, 1052, W - 104, 106, 26);
+          vCtx.fillStyle = "#157A46"; vCtx.fill();
+          vCtx.fillStyle = "#FFFFFF"; vCtx.textAlign = "center"; vCtx.textBaseline = "middle";
+          vCtx.font = `800 34px "Plus Jakarta Sans", Inter, sans-serif`;
+          vCtx.fillText(cta, W / 2, 1092, W - 140);
+          vCtx.fillStyle = "#E6C77A"; vCtx.font = `700 22px Inter, sans-serif`;
+          vCtx.fillText(SITE_TXT + " • Gamma 2, Greater Noida", W / 2, 1132);
+          vCtx.restore();
+        }
+
+        // Bottom Gold Progress Bar
+        vCtx.fillStyle = "#B89342";
+        vCtx.fillRect(0, H - 10, W * p, 10);
+      }
+
+      document.getElementById("v-bg-upload").addEventListener("change", (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { const im = new Image(); im.onload = () => { vidBgImg = im; drawVideoFrame(0.7); toast("Video photo added!"); }; im.src = r.result; };
+        r.readAsDataURL(f);
+      });
+      document.getElementById("v-bg-clear").addEventListener("click", () => { vidBgImg = null; document.getElementById("v-bg-upload").value = ""; drawVideoFrame(0.7); });
+      document.getElementById("v-copy-from-post").addEventListener("click", () => {
+        document.getElementById("v-hook").value = document.getElementById("p-badge").value.slice(0, 44);
+        document.getElementById("v-title").value = document.getElementById("p-title").value.slice(0, 70);
+        document.getElementById("v-points").value = document.getElementById("p-bullets").value.split("\n").slice(0, 3).join("\n");
+        drawVideoFrame(0.7); toast("Copied from Post Maker!");
+      });
+      ["v-theme", "v-hook", "v-title", "v-points", "v-cta"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => drawVideoFrame(0.7));
+        document.getElementById(id).addEventListener("change", () => drawVideoFrame(0.7));
+      });
+
+      function playAnimation(onDone) {
+        if (animRAF) cancelAnimationFrame(animRAF);
+        const durMs = Number(document.getElementById("v-dur").value) * 1000;
+        const t0 = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / durMs);
+          drawVideoFrame(p);
+          if (p < 1) animRAF = requestAnimationFrame(step);
+          else { animRAF = null; if (onDone) onDone(); }
+        };
+        animRAF = requestAnimationFrame(step);
+      }
+
+      document.getElementById("v-preview-btn").addEventListener("click", () => {
+        document.getElementById("v-status").textContent = "Playing...";
+        playAnimation(() => { document.getElementById("v-status").textContent = "Preview Done"; });
+      });
+
+      document.getElementById("v-export-btn").addEventListener("click", () => {
+        if (typeof vCanvas.captureStream !== "function" || typeof MediaRecorder === "undefined") {
+          toast("Use Chrome/Edge for direct video export");
+          return;
+        }
+        const btn = document.getElementById("v-export-btn");
+        btn.disabled = true;
+        const mime = ["video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+          .find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "video/webm";
+        const ext = mime.includes("mp4") ? "mp4" : "webm";
+        const stream = vCanvas.captureStream(30);
+        const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+        const chunks = [];
+        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = `LegalWithShiva_CustomReel_${Date.now()}.${ext}`; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          document.getElementById("v-status").textContent = `Saved (${ext.toUpperCase()})!`;
+          btn.disabled = false;
+          toast(`Video Exported (.${ext.toUpperCase()})!`);
+        };
+        document.getElementById("v-status").textContent = "Recording...";
+        rec.start();
+        playAnimation(() => rec.stop());
+      });
+
+      // -------------------------------------------------------------
+      // TAB 3: READY REELS LIBRARY (All 17 verified MP4s)
+      // -------------------------------------------------------------
+      const REELS = [
+        { f: "LegalWithShiva_Reel16_ViralPromo_4K_Hindi.mp4", t: "Reel 16 — Viral Promo + Hindi Voice", m: "TRUE 4K 2160×3840 • 34.3s • 18.8 MB", c: "4k", feat: true },
+        { f: "LegalWithShiva_Reel17_ViralPromo_4K_NoVoice.mp4", t: "Reel 17 — Beat + SFX Only (Own Voice)", m: "TRUE 4K 2160×3840 • 34.3s • 18.8 MB", c: "4k", feat: true },
+        { f: "LegalWithShiva_Reel12_3DMap_Hook_Hindi.mp4", t: "Reel 12 — 3D Greater Noida Map Hook", m: "Full HD 1080×1920 • 27.8s • Male Voice", c: "hook", feat: true },
+        { f: "LegalWithShiva_Reel13_100StampMyth_Hook_Hindi.mp4", t: "Reel 13 — ₹100 Stamp Myth Hook", m: "Full HD 1080×1920 • 31.1s • Female Voice", c: "hook", feat: true },
+        { f: "LegalWithShiva_Reel14_OwnerSafety_Hook_Hindi.mp4", t: "Reel 14 — Owner 3 Safety Rules Hook", m: "Full HD 1080×1920 • 32.8s • Male Voice", c: "owner" },
+        { f: "LegalWithShiva_Reel15_DealerSpeed_Hook_Hindi.mp4", t: "Reel 15 — Property Dealers Speed Hook", m: "Full HD 1080×1920 • 28.5s • Female Voice", c: "dealer" },
+        { f: "LegalWithShiva_Reel9_RealWhatsAppChat_Viral.mp4", t: "Reel 9 — Real WhatsApp Dealer Chat", m: "Zero-AI Native Viral • 18.1s • 0.7 MB", c: "viral" },
+        { f: "LegalWithShiva_Reel10_RealPhoneDemo_Viral.mp4", t: "Reel 10 — Real Phone Screen Demo", m: "Zero-AI Native Viral • 24.6s • 4.0 MB", c: "viral" },
+        { f: "LegalWithShiva_Reel11_3Mistakes_Viral.mp4", t: "Reel 11 — Ye 3 Galtiyan Mat Karna", m: "Kinetic Hook • 16.5s • 0.4 MB", c: "viral" },
+        { f: "LegalWithShiva_Reel5_PropertyDealers_Hindi.mp4", t: "Reel 5 — Dealers Special Promo", m: "Full HD • Male Voice • 4.8 MB", c: "dealer" },
+        { f: "LegalWithShiva_Reel6_HouseOwners_Hindi.mp4", t: "Reel 6 — House Owners Safety", m: "Full HD • Female Voice • 5.0 MB", c: "owner" },
+        { f: "LegalWithShiva_Reel7_FreeApp_PDFMaker_Hindi.mp4", t: "Reel 7 — Free App + 2-Min PDF Maker", m: "Full HD • Male Voice • 4.7 MB", c: "hook" },
+        { f: "LegalWithShiva_Reel8_GNIDA_YEIDA_Registry_Hindi.mp4", t: "Reel 8 — GNIDA / YEIDA / Registry", m: "Full HD • Female Voice • 6.2 MB", c: "authority" },
+        { f: "LegalWithShiva_Reel4_LiveDemo_Hindi.mp4", t: "Reel 4 — Live Website Walkthrough", m: "Real Screen Recording • 33.6s", c: "viral" },
+        { f: "LegalWithShiva_Reel3_Promo_GreaterNoida_Hindi.mp4", t: "Reel 3 — Greater Noida Promo Ad", m: "4-Scene Commercial • 29.6s", c: "owner" },
+        { f: "LegalWithShiva_Reel2_GNIDA_YEIDA_Hindi.mp4", t: "Reel 2 — GNIDA, YEIDA & Property Desk", m: "Fast Female Hindi Voice • 31.4s", c: "authority" },
+        { f: "LegalWithShiva_Reel1_HomeDelivery_Hindi.mp4", t: "Reel 1 — Ghar Baithe Legal Kaam", m: "Fast Male Hindi Voice • 28.5s", c: "owner" },
+      ];
+
+      function renderReels(filter = "all") {
+        const list = filter === "all" ? REELS : REELS.filter((r) => r.c === filter);
+        document.getElementById("reels-grid").innerHTML = list.map((r) => `
+          <div class="mcard ${r.feat ? "featured" : ""}">
+            <span class="mtag">${r.c.toUpperCase()}</span>
+            <h3>${r.t}</h3>
+            <div class="mmeta">${r.m}</div>
+            <video controls playsinline preload="none" src="/downloads/${r.f}"></video>
+            <a class="btn btn-gold btn-sm" href="/downloads/${r.f}" download="${r.f}">&#11015;&#65039; Download MP4</a>
+          </div>`).join("");
+      }
+      renderReels();
+      document.querySelectorAll("#reel-filters .preset-chip").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#reel-filters .preset-chip").forEach((c) => c.classList.remove("active"));
+          b.classList.add("active");
+          renderReels(b.dataset.rf);
+        });
+      });
+
+      // -------------------------------------------------------------
+      // TAB 4: READY PHOTOS LIBRARY (All 5 verified HD PNGs)
+      // -------------------------------------------------------------
+      const PHOTOS = [
+        { f: "LegalWithShiva_WhatsApp_Google_SquarePost.png", t: "WhatsApp & Google Square Post (1:1)", m: "2160×2160 HD PNG • Universal", tag: "NEW", feat: true },
+        { f: "LegalWithShiva_GoogleBusiness_BannerPost.png", t: "Google Business Profile Banner (4:3)", m: "2400×1800 HD PNG • GBP Posts", tag: "NEW", feat: true },
+        { f: "LegalWithShiva_Promotional_Post_IG.png", t: "Promotional Feed Post (4:5)", m: "1080×1350 PNG • IG / FB / WA", tag: "PROMO" },
+        { f: "LegalWithShiva_WhatsApp_VisitingCard.png", t: "WhatsApp Digital Visiting Card", m: "HD PNG • Quick Client Share", tag: "CARD" },
+        { f: "LegalWithShiva_Dealer_Brochure_Full.png", t: "Full Dealer Partner Brochure", m: "HD PNG • All Services & Rates", tag: "BROCHURE" },
+      ];
+      document.getElementById("photos-grid").innerHTML = PHOTOS.map((p) => `
+        <div class="mcard ${p.feat ? "featured" : ""}">
+          <span class="mtag">${p.tag}</span>
+          <h3>${p.t}</h3>
+          <div class="mmeta">${p.m}</div>
+          <img class="mimg" src="/downloads/${p.f}" alt="${p.t}" loading="lazy" />
+          <a class="btn btn-gold btn-sm" href="/downloads/${p.f}" download="${p.f}">&#11015;&#65039; Download PNG</a>
+        </div>`).join("");
+
+      // -------------------------------------------------------------
+      // TAB 5: 12 PERSONALIZABLE MESSAGE TEMPLATES
+      // -------------------------------------------------------------
+      const MSGS = [
+        { title: "1. Property Dealer Partnership Pitch", wa: true, tpl: (n, s, a) => `Namaste ${n}! 🙏 *Legal With Shiva* (Gamma 2, Greater Noida) se.\n\nDealers ke liye fast legal support:\n✅ 2 Min FREE Rent Agreement PDF (Res. & Com.)\n✅ Same-day genuine e-Stamp & Notary delivery\n✅ UPCOP Police Verification & Registry/TM/PTM work\n\nJab bhi koi deal final ho, bas WhatsApp karein — draft 15 min mein!\n📲 ${PHONE_TXT} | https://${SITE_TXT}/` },
+        { title: "2. New Client Welcome Message", wa: true, tpl: (n, s, a) => `Namaste ${n}! 🙏 Legal With Shiva mein aapka swagat hai.\nAapki *${s}* request mil gayi hai. Hum turant check karke clear process aur quote WhatsApp par share kar rahe hain.\n\nOffice Timing: 9 AM – 7 PM Daily\n📞 ${PHONE_TXT} | ${SITE_TXT}` },
+        { title: "3. Rent Agreement Draft Ready", wa: true, tpl: (n, s, a) => `Hello ${n}, aapka *${s}* Rent Agreement draft ready hai! 📄\nKripya naam, address, rent (₹${a}) aur dates dhyan se check kar lein. Agar sab sahi hai to confirm karein — hum genuine e-Stamp & Notary ready karwa denge.\n— Legal With Shiva (${PHONE_TXT})` },
+        { title: "4. Rent Agreement Required Docs List", wa: false, tpl: (n, s, a) => `*Rent Agreement Documents (${s}):*\n1. Landlord Aadhaar + PAN copy\n2. Tenant Aadhaar + PAN copy\n3. 2-2 Passport Photos\n4. Flat/Shop address & Electricity bill / Allotment proof\n5. Monthly Rent (₹${a}), Deposit & Lock-in details\n\nBhej dein yahan WhatsApp par: ${PHONE_TXT}` },
+        { title: "5. Police Verification Docs List (UPCOP)", wa: false, tpl: (n, s, a) => `*UPCOP Tenant Police Verification (${s}):*\n1. Tenant Aadhaar Card (Front & Back)\n2. Tenant Passport Size Photo\n3. Landlord Name, Mobile & Address\n4. Permanent Home Address + 2 References\n\nDoorstep coordination: ${PHONE_TXT}` },
+        { title: "6. GNIDA / YEIDA Work Checklist", wa: false, tpl: (n, s, a) => `Namaste ${n}, *${s}* ke authority work (6% Abadi / TM / PTM / Loan NOC / Mutation / NDC) ke liye kripya yeh bhejein:\n• Allotment Letter / Lease Deed PDF\n• Latest Payment Receipt / NDC status\n• Owner ID proofs\nFree file check: ${PHONE_TXT}` },
+        { title: "7. Google Business 5-Star Review Request", wa: true, tpl: (n, s, a) => `Namaste ${n}! 🙏 Ummeed hai Legal With Shiva ki doorstep service aapko pasand aayi hogi.\nAgar aapko 30 second milein, to Google par *"Legal With Shiva Greater Noida"* search karke ek pyara 5-star review zaroor dein. Bahut dhanyavaad! ⭐` },
+        { title: "8. Polite Follow-Up Reminder", wa: false, tpl: (n, s, a) => `Namaste ${n}, bas ek chhota follow-up tha aapke *${s}* kaam ke regarding. Jab bhi documents ready hon ya start karna ho, bas yahan reply kar dijiye. Hum ready hain! — Legal With Shiva (${PHONE_TXT})` },
+        { title: "9. Rent Agreement Renewal Reminder", wa: false, tpl: (n, s, a) => `Namaste ${n}, aapke *${s}* Rent Agreement ka renewal time aa raha hai! Seamless renewal (revised rent ₹${a}) aur fresh genuine e-Stamp/Notary ke liye bas ek message kar dein — ghar baithe complete karwa denge. — ${PHONE_TXT}` },
+        { title: "10. Owner Property Listing Invite", wa: true, tpl: (n, s, a) => `Namaste ${n}! Kya aap *${s}* rent out ya sell karna chahte hain? Legal With Shiva *Special Property Desk* par list karein — genuine leads + Agreement & Police Verification sab ek hi jagah!\nFree 3D Map dekhein: https://${SITE_TXT}/#property-desk` },
+        { title: "11. Payment / Stamp Charges Reminder", wa: false, tpl: (n, s, a) => `Namaste ${n}, *${s}* ke stamp/documentation process ko aage badhane ke liye ₹${a} pending hain. Confirm hote hi e-Stamp procurement & delivery schedule kar di jayegi. Thank you! — Legal With Shiva` },
+        { title: "12. Free App Forward (Viral Share)", wa: true, tpl: (n, s, a) => `Ab Rent Agreement ke liye kisi shop par line nahi! 🔥\n*Legal With Shiva FREE App* install karein (Android & iPhone):\n✅ 2-Min Rent Agreement PDF Maker (All India)\n✅ UP 2026 Stamp Duty Calculator\n✅ Live 3D Greater Noida Map\n👉 https://${SITE_TXT}/app/` },
+      ];
+
+      function renderMsgs() {
+        const n = document.getElementById("m-name").value.trim() || "Ji";
+        const s = document.getElementById("m-sector").value.trim() || "Greater Noida property";
+        const a = document.getElementById("m-amt").value.trim() || "—";
+        document.getElementById("msgs-grid").innerHTML = MSGS.map((m, i) => {
+          const txt = m.tpl(n, s, a);
+          const enc = encodeURIComponent(txt);
+          return `
+            <div class="msg-card ${m.wa ? "wa" : ""}">
+              <h3 style="margin:0;font-size:15px;">${m.title}</h3>
+              <pre id="msg-${i}">${txt.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre>
+              <div class="msg-actions">
+                <button type="button" class="btn btn-gold btn-sm" data-copy-msg="msg-${i}">&#128203; Copy</button>
+                <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${enc}">&#128172; Share on WhatsApp</a>
+              </div>
+            </div>`;
+        }).join("");
+      }
+      renderMsgs();
+      ["m-name", "m-sector", "m-amt"].forEach((id) => document.getElementById(id).addEventListener("input", renderMsgs));
+      document.getElementById("msgs-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-copy-msg]");
+        if (!btn) return;
+        const txt = document.getElementById(btn.dataset.copyMsg).textContent;
+        navigator.clipboard.writeText(txt).then(() => toast("Message Copied!"));
+      });
+    })();
+  </script>
+  <script type="module" src="/assets/lws-tracker.js"></script>
+</body>
+</html>
