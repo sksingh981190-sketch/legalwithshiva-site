@@ -1152,3 +1152,125 @@ button, input, select, textarea { font-family: inherit; }
   .drop-card { padding: 24px 16px; }
   .notice-inner { font-size: 11px; }
 }
+
+/* INSTALL APP PILL & MODALS + POST-EXPORT WHATSAPP BAR */
+.btn-install-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--obsidian);
+  color: var(--gold-light);
+  border: 1px solid rgba(230, 199, 122, 0.55);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(14, 16, 21, 0.16);
+}
+.btn-install-pill:hover {
+  background: linear-gradient(135deg, var(--gold), #D4AF5A);
+  color: #14120E;
+  border-color: var(--gold);
+}
+.btn-install-pill.ready {
+  animation: lwsPulse 2.2s ease-in-out infinite;
+}
+@keyframes lwsPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 147, 66, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(184, 147, 66, 0); }
+}
+
+.field-row input[type="tel"] {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+.field-row input[type="tel"]:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: #FFFFFF;
+}
+.modal-sm { max-width: 440px; }
+.install-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.install-ic-preview {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+.mini-muted { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+.modal-p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.guide-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.guide-box strong { color: var(--ink); }
+.guide-box ol { margin: 6px 0 0; padding-left: 18px; line-height: 1.55; }
+
+.wa-after-bar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 125;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--obsidian);
+  color: #F6F2E8;
+  border: 1.5px solid rgba(230, 199, 122, 0.55);
+  border-radius: 999px;
+  padding: 8px 10px 8px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+  max-width: 94vw;
+}
+.wa-after-btn {
+  background: var(--wa);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wa-after-btn:hover { background: var(--wa-hover); }
+.wa-after-x {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: #F6F2E8;
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1;
+}
+@media (max-width: 640px) {
+  .btn-install-pill { padding: 5px 10px; font-size: 11.5px; }
+  .wa-after-bar { font-size: 11.5px; padding: 7px 8px 7px 12px; gap: 7px; }
+}

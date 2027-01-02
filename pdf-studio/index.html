@@ -5,24 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Smart PDF Scanner &amp; Font Editor Studio | Legal With Shiva</title>
   <meta name="description" content="Free 100% private browser-based Document Scanner to HD PDF (perspective crop, shadow removal, Magic Color, B&amp;W) and PDF/Photo Font Editor (change text fonts, OCR English/Hindi, signature pad, stamp &amp; merge). Zero uploads." />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://legalwithshiva.in/pdf-studio/" />
-  <meta property="og:title" content="Smart PDF Scanner &amp; Font Editor Studio | Legal With Shiva" />
-  <meta property="og:description" content="Scan any photo/file into a crisp real-feel PDF with 4-corner perspective crop &amp; shadow removal, or edit PDF/photo text &amp; fonts directly in your browser. 100% Free &amp; Private." />
-  <meta property="og:image" content="https://legalwithshiva.in/assets/logo-og.jpg" />
+  <meta property="og:title" content="LWS PDF Scanner &amp; Font Editor" />
+  <meta property="og:description" content="Personal 100% private Document Scanner to HD PDF &amp; PDF/Photo Font Editor with 1-tap WhatsApp Share." />
+  <meta property="og:image" content="https://legalwithshiva.in/pdf-studio/icons/icon-512.png" />
   <meta property="og:url" content="https://legalwithshiva.in/pdf-studio/" />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/pdf-studio/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/pdf-studio/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/pdf-studio/manifest.webmanifest" />
+  <meta name="theme-color" content="#0E1015" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LWS PDF" />
+  <meta name="mobile-web-app-capable" content="yes" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&family=Roboto+Mono:wght@400;600;700&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=1" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 
   <!-- Classic UMD browser libraries (100% free, zero server uploads) -->
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
@@ -52,6 +55,10 @@
       </nav>
 
       <div class="topbar-actions">
+        <button type="button" class="btn-install-pill" id="installAppBtn" title="Add LWS PDF to your phone Home Screen">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Add App</span>
+        </button>
         <span class="privacy-pill" title="All files stay on your device. Nothing is uploaded to any server.">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <span>100% Private</span>
@@ -263,15 +270,16 @@
         </div>
 
         <div class="panel-foot">
-          <button type="button" class="btn-gold full" id="scanSendToEditorBtn">
-            ✏️ Open in Font Editor →
+          <button type="button" class="btn-wa full" id="scanSharePdfBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+            <span>Share PDF on WhatsApp</span>
           </button>
-          <button type="button" class="btn-wa full" id="scanExportPdfBtn">
+          <button type="button" class="btn-gold full" id="scanExportPdfBtn">
             ⬇ Download HD PDF
           </button>
           <div class="foot-mini-row">
+            <button type="button" class="btn-outline-xs" id="scanSendToEditorBtn">✏️ Edit Font</button>
             <button type="button" class="btn-outline-xs" id="scanDownloadJpgBtn">Save JPG</button>
-            <button type="button" class="btn-outline-xs" id="scanSharePdfBtn">Share PDF</button>
             <button type="button" class="btn-outline-xs danger" id="scanClearAllBtn">Clear</button>
           </div>
         </div>
@@ -636,12 +644,16 @@
         </div>
 
         <div class="panel-foot">
-          <button type="button" class="btn-wa full" id="editExportPdfBtn">
+          <button type="button" class="btn-wa full" id="editSharePdfBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.64-.61-2.88-1.25-4.76-4.16-4.9-4.35-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+            <span>Share PDF on WhatsApp</span>
+          </button>
+          <button type="button" class="btn-gold full" id="editExportPdfBtn">
             ⬇ Export Edited PDF
           </button>
           <div class="foot-mini-row">
             <button type="button" class="btn-outline-xs" id="editExportPngBtn">Save PNG</button>
-            <button type="button" class="btn-outline-xs" id="editSharePdfBtn">Share PDF</button>
+            <button type="button" class="btn-outline-xs" id="editWaNumBtn">Send to #</button>
             <button type="button" class="btn-outline-xs danger" id="editCloseDocBtn">New File</button>
           </div>
         </div>
@@ -685,14 +697,84 @@
     </div>
   </div>
 
+  <!-- ADD TO HOME SCREEN MODAL -->
+  <div id="installModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <div class="install-brand-row">
+          <img src="/pdf-studio/icons/icon-192.png" alt="LWS PDF icon" class="install-ic-preview" />
+          <div>
+            <h3 id="installModalTitle">Add &ldquo;LWS PDF&rdquo; to Home Screen</h3>
+            <span class="mini-muted">Separate personal app icon &bull; Offline ready</span>
+          </div>
+        </div>
+        <button type="button" class="modal-x" id="installCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div id="installNativePane" class="hidden">
+        <p class="modal-p">Ek tap mein is tool ko apne phone/desktop ki <strong>Home Screen</strong> par alag app icon ke roop mein save karein!</p>
+        <button type="button" class="btn-gold full" id="installPromptNowBtn">📲 Install LWS PDF App Now</button>
+      </div>
+      <div id="installManualPane">
+        <div class="guide-box">
+          <strong>Android (Chrome):</strong>
+          <ol>
+            <li>Top-right <strong>⋮ (3 dots)</strong> par tap karein</li>
+            <li><strong>Add to Home screen</strong> ya <strong>Install app</strong> choose karein</li>
+            <li><strong>Install / Add</strong> par tap karein &mdash; <em>LWS PDF</em> icon home screen par aa jayega!</li>
+          </ol>
+        </div>
+        <div class="guide-box">
+          <strong>iPhone (Safari):</strong>
+          <ol>
+            <li>Neeche <strong>Share (↑)</strong> button par tap karein</li>
+            <li><strong>Add to Home Screen</strong> par tap karein</li>
+            <li>Top-right <strong>Add</strong> tap karein!</li>
+          </ol>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline-sm" id="installDoneBtn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP PDF SHARE MODAL -->
+  <div id="waShareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="waModalTitle">Share PDF on WhatsApp</h3>
+        <button type="button" class="modal-x" id="waCloseBtn" aria-label="Close">×</button>
+      </div>
+      <p class="modal-p" id="waModalInfo">Your PDF is ready &amp; downloaded. On desktop browsers, open WhatsApp Web/App and attach the saved file in 1 second (on mobile, WhatsApp opens directly with the PDF attached!).</p>
+      <label class="field-row">
+        <span>Customer WhatsApp Number (optional, 10 digits)</span>
+        <input type="tel" id="waPhoneInput" placeholder="e.g. 9315573454 (leave blank to pick any chat)" maxlength="15" />
+      </label>
+      <label class="field-row" style="margin-top:8px;">
+        <span>Message</span>
+        <textarea id="waMsgInput" rows="2">Namaste! Please find attached PDF document.</textarea>
+      </label>
+      <div class="modal-foot" style="flex-wrap:wrap;">
+        <button type="button" class="btn-outline-sm" id="waReDownloadBtn">⬇ Save PDF Again</button>
+        <button type="button" class="btn-wa" id="waOpenChatBtn">Open WhatsApp &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST-EXPORT QUICK WHATSAPP BAR -->
+  <div id="waAfterBar" class="wa-after-bar hidden" role="status">
+    <span id="waAfterText">PDF ready!</span>
+    <button type="button" class="wa-after-btn" id="waAfterShareBtn">📲 Share on WhatsApp</button>
+    <button type="button" class="wa-after-x" id="waAfterCloseBtn" aria-label="Dismiss">×</button>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <!-- App scripts -->
-  <script src="./scanner.js?v=1" defer></script>
-  <script src="./editor.js?v=1" defer></script>
+  <script src="./scanner.js?v=2" defer></script>
+  <script src="./editor.js?v=2" defer></script>
   <script>
-    // Mode switcher shared between Scanner & Editor
     document.addEventListener('DOMContentLoaded', () => {
       const btnScan = document.getElementById('tabBtnScanner');
       const btnEdit = document.getElementById('tabBtnEditor');
@@ -713,6 +795,11 @@
       btnScan.addEventListener('click', () => window.switchStudioMode('scanner'));
       btnEdit.addEventListener('click', () => window.switchStudioMode('editor'));
 
+      // Support Home Screen shortcut ?mode=editor / ?mode=scanner
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'editor') window.switchStudioMode('editor');
+
+      // Toast helper
       let toastTimer = null;
       window.showToast = (msg, ms = 2800) => {
         const el = document.getElementById('toast');
@@ -722,6 +809,135 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.add('hidden'), ms);
       };
+
+      // Scoped Service Worker for /pdf-studio/ standalone Home Screen app
+      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+        navigator.serviceWorker.register('/pdf-studio/sw.js', { scope: '/pdf-studio/' }).catch(() => {});
+      }
+
+      // Dedicated Add to Home Screen / Install flow
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+      const installModal = document.getElementById('installModal');
+      const nativePane = document.getElementById('installNativePane');
+      const manualPane = document.getElementById('installManualPane');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone && installBtn) installBtn.classList.add('hidden');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) {
+          installBtn.classList.remove('hidden');
+          installBtn.classList.add('ready');
+        }
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+        installModal.classList.add('hidden');
+        window.showToast('LWS PDF added to Home Screen!');
+      });
+
+      const openInstall = () => {
+        nativePane.classList.toggle('hidden', !deferredPrompt);
+        manualPane.classList.toggle('hidden', !!deferredPrompt);
+        installModal.classList.remove('hidden');
+      };
+      if (installBtn) installBtn.addEventListener('click', openInstall);
+      document.getElementById('installCloseBtn').addEventListener('click', () => installModal.classList.add('hidden'));
+      document.getElementById('installDoneBtn').addEventListener('click', () => installModal.classList.add('hidden'));
+      document.getElementById('installPromptNowBtn').addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const res = await deferredPrompt.userChoice;
+        if (res && res.outcome === 'accepted') deferredPrompt = null;
+        installModal.classList.add('hidden');
+      });
+
+      // Shared WhatsApp PDF Share helper (native file share on mobile, WA Web modal on desktop)
+      let lastPdfBlob = null;
+      let lastPdfName = 'LegalWithShiva_Document.pdf';
+      let afterTimer = null;
+
+      const saveBlob = (blob, fname) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      };
+
+      const waModal = document.getElementById('waShareModal');
+      const waMsg = document.getElementById('waMsgInput');
+      const waPhone = document.getElementById('waPhoneInput');
+      const waAfterBar = document.getElementById('waAfterBar');
+
+      window.showAfterExportWhatsApp = (blob, fname) => {
+        lastPdfBlob = blob;
+        lastPdfName = fname;
+        const t = document.getElementById('toast');
+        if (t) t.classList.add('hidden');
+        document.getElementById('waAfterText').textContent = `Saved ${fname} (${(blob.size / 1024).toFixed(0)} KB)`;
+        waAfterBar.classList.remove('hidden');
+        clearTimeout(afterTimer);
+        afterTimer = setTimeout(() => waAfterBar.classList.add('hidden'), 12000);
+      };
+
+      window.openWhatsAppModal = (blob, fname) => {
+        lastPdfBlob = blob;
+        lastPdfName = fname;
+        const t = document.getElementById('toast');
+        if (t) t.classList.add('hidden');
+        waAfterBar.classList.add('hidden');
+        waMsg.value = `Namaste! Please find attached: ${fname}`;
+        document.getElementById('waModalInfo').innerHTML =
+          `Saved <strong>${fname}</strong> (${(blob.size / 1024).toFixed(0)} KB). WhatsApp open karke file attach kar dein (mobile par direct PDF share sheet khulti hai!).`;
+        waModal.classList.remove('hidden');
+      };
+
+      window.sharePdfOnWhatsApp = async (blob, fname, forceModal = false) => {
+        lastPdfBlob = blob;
+        lastPdfName = fname;
+        if (!forceModal) {
+          const file = new File([blob], fname, { type: 'application/pdf' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: fname,
+                text: `Please find attached: ${fname}`
+              });
+              window.showToast('Opened share menu — pick WhatsApp to send!');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+        }
+        saveBlob(blob, fname);
+        window.openWhatsAppModal(blob, fname);
+      };
+
+      document.getElementById('waCloseBtn').addEventListener('click', () => waModal.classList.add('hidden'));
+      document.getElementById('waReDownloadBtn').addEventListener('click', () => {
+        if (lastPdfBlob) saveBlob(lastPdfBlob, lastPdfName);
+      });
+      document.getElementById('waOpenChatBtn').addEventListener('click', () => {
+        const digits = (waPhone.value || '').replace(/\D+/g, '');
+        const num = digits.length === 10 ? '91' + digits : digits;
+        const txt = encodeURIComponent(waMsg.value || `Please find attached: ${lastPdfName}`);
+        const url = num ? `https://wa.me/${num}?text=${txt}` : `https://wa.me/?text=${txt}`;
+        window.open(url, '_blank', 'noopener');
+        waModal.classList.add('hidden');
+      });
+
+      document.getElementById('waAfterShareBtn').addEventListener('click', () => {
+        waAfterBar.classList.add('hidden');
+        if (lastPdfBlob) window.sharePdfOnWhatsApp(lastPdfBlob, lastPdfName);
+      });
+      document.getElementById('waAfterCloseBtn').addEventListener('click', () => waAfterBar.classList.add('hidden'));
 
       // Configure PDF.js worker once available
       const setWorker = () => {
@@ -737,7 +953,6 @@
         setTimeout(() => clearInterval(t), 12000);
       }
 
-      // Sign modal ink default check (classic black/charcoal ink)
       const signInk = document.getElementById('signInkColor');
       if (signInk) signInk.value = '#1F1D1A';
     });

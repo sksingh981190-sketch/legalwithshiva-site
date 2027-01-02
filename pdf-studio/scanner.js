@@ -938,13 +938,15 @@
       if (!state.pages.length) return;
       try {
         const blob = await buildPdfBlob();
+        const fname = safeName($('scanPdfName').value, 'pdf');
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = safeName($('scanPdfName').value, 'pdf');
+        a.download = fname;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
-        window.showToast(`HD PDF downloaded (${(blob.size / 1024).toFixed(0)} KB)!`);
+        if (window.showAfterExportWhatsApp) window.showAfterExportWhatsApp(blob, fname);
+        else window.showToast(`HD PDF downloaded (${(blob.size / 1024).toFixed(0)} KB)!`);
       } catch (err) {
         console.error(err);
         window.showToast('PDF export error: ' + err.message);
@@ -966,16 +968,11 @@
       try {
         const blob = await buildPdfBlob();
         const fname = safeName($('scanPdfName').value, 'pdf');
-        const file = new File([blob], fname, { type: 'application/pdf' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: fname });
-        } else {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a'); a.href = url; a.download = fname; a.click();
-          window.showToast('Share not supported on this browser — PDF downloaded instead.');
-        }
+        setBusy(false);
+        if (window.sharePdfOnWhatsApp) await window.sharePdfOnWhatsApp(blob, fname);
       } catch (err) {
-        if (err.name !== 'AbortError') window.showToast('Share cancelled.');
+        console.error(err);
+        window.showToast('Could not prepare PDF for WhatsApp.');
       } finally { setBusy(false); }
     });
 
