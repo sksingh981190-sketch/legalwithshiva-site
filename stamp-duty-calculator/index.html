@@ -268,6 +268,22 @@
     .words-preview {
       font-size: 12px; font-weight: 600; color: var(--gold-dark); margin-top: 5px;
     }
+    .words-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 5px;
+    }
+    .words-row .words-preview { margin-top: 0; }
+    .clear-mini {
+      display: none; padding: 2px 9px; font-size: 11px; font-weight: 700; font-family: inherit;
+      color: var(--gold-dark); background: var(--gold-tint); border: 1px solid var(--gold);
+      border-radius: 999px; cursor: pointer;
+    }
+    .clear-mini.show { display: inline-flex; align-items: center; }
+    .clear-mini:hover { filter: brightness(0.96); }
+    .override-pill {
+      display: none; margin-top: 7px; padding: 7px 10px; border-radius: 9px; font-size: 11.8px; line-height: 1.4;
+      font-weight: 600; color: #7C4F08; background: rgba(184, 147, 66, 0.14); border: 1px solid rgba(184, 147, 66, 0.45);
+    }
+    .override-pill.show { display: block; }
 
     /* Dark Obsidian-Gold Result Panel */
     .result-panel {
@@ -460,7 +476,7 @@
         </button>
         <button type="button" class="deed-tab" role="tab" aria-selected="false" data-deed="gift">
           <strong>Gift Deed (Daan Patra)</strong>
-          <span>Family ₹5k Cap vs Others</span>
+          <span>Family ₹5k Stamp + Rasid</span>
         </button>
         <button type="button" class="deed-tab" role="tab" aria-selected="false" data-deed="ats">
           <strong>Agreement to Sell</strong>
@@ -525,6 +541,11 @@
                 <span class="input-prefix">₹</span>
                 <input id="circleInput" class="has-prefix" type="number" min="0" step="50000" placeholder="Leave 0 to use Sale Consideration" value="0" inputmode="numeric" />
               </div>
+              <div class="words-row">
+                <div class="words-preview" id="circleWords">Not set (using Sale Consideration)</div>
+                <button type="button" class="clear-mini" id="clearCircleBtn">Clear Circle Rate</button>
+              </div>
+              <div class="override-pill" id="circleOverrideNote"></div>
               <div class="helper-inline" id="circleHint">Stamp duty &amp; Rasid fee apply on <strong>higher of Sale Consideration or Circle Rate</strong> (IGRSUP Rule).</div>
             </div>
 
@@ -535,6 +556,7 @@
                 <span class="input-prefix">₹</span>
                 <input id="propBInput" class="has-prefix" type="number" min="0" step="50000" value="4000000" inputmode="numeric" />
               </div>
+              <div class="words-preview" id="propBWords">₹40.00 Lakh</div>
               <div class="helper-inline">In UP Exchange Deed, stamp duty applies on the <strong>higher-value property</strong>.</div>
             </div>
 
@@ -542,7 +564,7 @@
             <div class="field" id="giftRelField" style="display:none;">
               <label>Relationship Type</label>
               <div class="segmented" id="giftRelSeg">
-                <button type="button" class="seg-btn active" data-val="family">Eligible Blood Relative<small>Parents, Spouse, Child, Siblings</small></button>
+                <button type="button" class="seg-btn active" data-val="family">Eligible Blood Relative<small>₹5k Stamp + ₹1k + 1% Rasid (max ₹20k)</small></button>
                 <button type="button" class="seg-btn" data-val="other">Non-Relative / Other<small>Normal Stamp Duty Applies</small></button>
               </div>
             </div>
@@ -583,9 +605,9 @@
             <div class="field" id="buyerField">
               <label>Buyer / Owner Category <span class="hint">Govt. Stamp Rebate</span></label>
               <div class="segmented three" id="buyerSeg">
-                <button type="button" class="seg-btn active" data-buyer="male">Male / Firm<small>Standard 7% (Urban)</small></button>
-                <button type="button" class="seg-btn" data-buyer="female">Female Buyer<small>6% up to ₹1 Cr (1% Off!)</small></button>
-                <button type="button" class="seg-btn" data-buyer="joint">Joint (M + F)<small>6.5% Planning Rate*</small></button>
+                <button type="button" class="seg-btn active" data-buyer="male">Male / Firm<small id="buyerMaleSub">Standard 7% (Urban)</small></button>
+                <button type="button" class="seg-btn" data-buyer="female">Female Buyer<small id="buyerFemaleSub">6% up to ₹1 Cr (1% Off!)</small></button>
+                <button type="button" class="seg-btn" data-buyer="joint">Joint (M + F)<small id="buyerJointSub">6.5% up to ₹1 Cr*</small></button>
               </div>
             </div>
 
@@ -605,6 +627,7 @@
                 <span class="input-prefix">₹</span>
                 <input id="leaseExtraInput" class="has-prefix" type="number" min="0" step="10000" value="0" inputmode="numeric" />
               </div>
+              <div class="words-preview" id="leaseExtraWords">₹0</div>
               <div class="helper-inline">In GNIDA / YEIDA 90-year lease deeds, total taxable base often includes Plot Premium + One-Time Lease Rent (if applicable).</div>
             </div>
           </div>
@@ -775,7 +798,7 @@
             <tr>
               <td><strong>Gift Deed (Eligible Blood Relatives)</strong></td>
               <td colspan="2">Flat ₹5,000 (UP Govt. Exemption)*</td>
-              <td>₹1,000 / verify SRO cap</td>
+              <td>₹1,000 proc. + 1% (max ₹20k)*</td>
             </tr>
             <tr>
               <td><strong>Gift Deed (Non-Relative)</strong></td>
@@ -816,16 +839,16 @@
         <div class="info-card">
           <h3>Women's 1% Rebate (Up to ₹1 Crore)</h3>
           <ul>
-            <li>UP Cabinet (July 2025) raised the limit from ₹10 Lakh to <strong>₹1 Crore</strong> (saving up to <strong>₹1,00,000</strong>).</li>
+            <li>UP Cabinet (July 2025) raised the limit from ₹10 Lakh to <strong>₹1 Crore</strong> (saving up to <strong>₹1,00,000</strong> on eligible residential properties).</li>
             <li>Applies on stamp duty only — <strong>1% Registration Fee (Rasid)</strong> applies to everyone.</li>
-            <li>Above ₹1 Crore, confirm current notification on IGRSUP / SRO before finalizing pay order.</li>
+            <li>Above ₹1 Crore, full <strong>7% (Urban) / 5% (Rural)</strong> is budgeted as a safe estimate; verify exact rebate on IGRSUP / SRO.</li>
           </ul>
         </div>
         <div class="info-card">
-          <h3>Circle Rate vs Sale Consideration</h3>
+          <h3>Circle Rate &amp; ₹10 Rounding Rule</h3>
           <ul>
             <li>Stamp duty &amp; Rasid are always charged on the <strong>higher amount</strong> between Sale Price and DM Circle Rate.</li>
-            <li>If you buy below circle rate, you still pay govt. duty on the circle rate valuation.</li>
+            <li>Per UP Indian Stamp Act (Schedule I-B), percentage-based stamp duty is rounded <strong>up to the next multiple of ₹10</strong>.</li>
           </ul>
         </div>
         <div class="info-card">
@@ -929,6 +952,12 @@
 
       const $ = (id) => document.getElementById(id);
       const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+      // UP Indian Stamp Act Schedule I-B: round percentage-based stamp duty UP to next multiple of ₹10 (float-safe)
+      const round10 = (n) => {
+        if (!n || n <= 0) return 0;
+        const paiseFixed = Math.round(n * 100) / 100;
+        return Math.ceil((paiseFixed - 1e-9) / 10) * 10;
+      };
       const toWordsShort = (n) => {
         if (!n || n <= 0) return "₹0";
         if (n >= 10000000) return "₹" + (n / 10000000).toFixed(2) + " Crore";
@@ -941,16 +970,16 @@
         const baseRate = area === "urban" ? 0.07 : 0.05;
         let rate = baseRate;
         let note = "";
-        let above1CrFemale = false;
+        let above1CrRebate = false;
 
         if (buyer === "female") {
           if (taxable <= 10000000) {
             rate = baseRate - 0.01;
             note = "1% Women's Rebate applied (up to ₹1 Cr cap)";
           } else {
-            rate = baseRate; // Conservative planning budget; sources differ above ₹1 Cr
-            above1CrFemale = true;
-            note = "Above ₹1 Cr — confirm rebate on IGRSUP / SRO";
+            rate = baseRate; // Conservative safe budget; verify on IGRSUP if ₹1L cap applies above ₹1 Cr
+            above1CrRebate = true;
+            note = `Above ₹1 Cr — safe ${area === "urban" ? "7%" : "5%"} rate shown`;
           }
         } else if (buyer === "joint") {
           if (taxable <= 10000000) {
@@ -958,13 +987,19 @@
             note = "0.5% Joint (M+F) indicative planning rate";
           } else {
             rate = baseRate;
-            above1CrFemale = true;
-            note = "Above ₹1 Cr — confirm joint rate on IGRSUP / SRO";
+            above1CrRebate = true;
+            note = `Above ₹1 Cr — safe ${area === "urban" ? "7%" : "5%"} rate shown`;
           }
         } else {
           note = area === "urban" ? "Standard Urban 7% rate" : "Standard Rural 5% rate";
         }
-        return { duty: taxable * rate, ratePct: (rate * 100).toFixed(1).replace(/\.0$/, ""), baseRate, note, above1CrFemale };
+        return {
+          duty: round10(taxable * rate),
+          ratePct: (rate * 100).toFixed(1).replace(/\.0$/, ""),
+          baseRate,
+          note,
+          above1CrFemale: above1CrRebate
+        };
       }
 
       // UP Rent Agreement Oct 2026 Slabs (<=10 years)
@@ -996,9 +1031,20 @@
         return total;
       }
 
+      function syncBuyerLabels() {
+        const isUrban = state.area === "urban";
+        const mSub = $("buyerMaleSub");
+        const fSub = $("buyerFemaleSub");
+        const jSub = $("buyerJointSub");
+        if (mSub) mSub.textContent = isUrban ? "Standard 7% (Urban)" : "Standard 5% (Rural)";
+        if (fSub) fSub.textContent = isUrban ? "6% up to ₹1 Cr (1% Off!)" : "4% up to ₹1 Cr (1% Off!)";
+        if (jSub) jSub.textContent = isUrban ? "6.5% up to ₹1 Cr*" : "4.5% up to ₹1 Cr*";
+      }
+
       function syncVisibility() {
         const d = state.deed;
         const isRent = d === "rent";
+        const isGeneralGpa = d === "gpa" && state.gpaMode === "general";
         $("propertyFields").style.display = isRent ? "none" : "block";
         $("rentFields").style.display = isRent ? "block" : "none";
         $("inputTitle").textContent = DEEDS[d].title;
@@ -1012,7 +1058,7 @@
           d === "partition" ? "Total Property / Share Value" :
           "Sale Consideration Amount";
 
-        $("circleField").style.display = ["sale", "lease90", "gift", "ats", "gpa"].includes(d) ? "block" : "none";
+        $("circleField").style.display = (["sale", "lease90", "gift", "ats", "gpa"].includes(d) && !isGeneralGpa) ? "block" : "none";
         $("propBField").style.display = d === "exchange" ? "block" : "none";
         $("giftRelField").style.display = d === "gift" ? "block" : "none";
         $("atsField").style.display = d === "ats" ? "block" : "none";
@@ -1026,10 +1072,12 @@
           (d === "gift" && state.giftRel === "family") ||
           (d === "partition" && state.partMode === "ancestral") ||
           (d === "mortgage" && state.mortMode === "without") ||
-          (d === "gpa" && state.gpaMode === "general");
+          isGeneralGpa;
         $("buyerField").style.display = hideBuyerArea ? "none" : "block";
         $("areaField").style.display = hideBuyerArea ? "none" : "block";
-        $("amtField").style.display = (d === "gpa" && state.gpaMode === "general") ? "none" : "block";
+        $("amtField").style.display = isGeneralGpa ? "none" : "block";
+
+        syncBuyerLabels();
 
         $("secondaryBtn").textContent = isRent ? "Free Rent PDF Maker" : "Registry / TM Desk →";
         $("secondaryBtn").href = isRent ? "/rent-agreement-maker/" : "/property-registry-tm-ptm-greater-noida";
@@ -1044,6 +1092,24 @@
         const leaseExtra = Math.max(0, Number($("leaseExtraInput").value) || 0);
 
         $("amountWords").textContent = toWordsShort(amt);
+        if ($("propBWords")) $("propBWords").textContent = toWordsShort(propB);
+        if ($("leaseExtraWords")) $("leaseExtraWords").textContent = toWordsShort(leaseExtra);
+
+        const circleWordsEl = $("circleWords");
+        const clearCircleBtn = $("clearCircleBtn");
+        const circleOverrideEl = $("circleOverrideNote");
+        if (circleWordsEl) circleWordsEl.textContent = circ > 0 ? toWordsShort(circ) : "Not set (using declared amount)";
+        if (clearCircleBtn) clearCircleBtn.classList.toggle("show", circ > 0);
+        const compareAmtForCircle = d === "lease90" ? (amt + leaseExtra) : amt;
+        const circleActive = ["sale", "lease90", "gift", "ats", "gpa"].includes(d) && !(d === "gpa" && state.gpaMode === "general") && circ > compareAmtForCircle;
+        if (circleOverrideEl) {
+          if (circleActive) {
+            circleOverrideEl.textContent = `Higher Circle Rate active: calculating on ${toWordsShort(circ)} instead of ${toWordsShort(compareAmtForCircle)}.`;
+            circleOverrideEl.classList.add("show");
+          } else {
+            circleOverrideEl.classList.remove("show");
+          }
+        }
 
         let rows = [];
         let statuses = [];
@@ -1069,7 +1135,7 @@
           plus = sl.cappedAbove10L ? "+" : "";
           badge = "Slab: " + sl.bandLabel;
           totalNote = sl.cappedAbove10L
-            ? "First ₹10L/yr shown. Excess attracts ordinary ad valorem rate — confirm on IGRSUP."
+            ? `Cap covers first ₹10L/yr. Excess ${fmt(avgAnnual - 1000000)}/yr is charged extra per IGRSUP.`
             : "UP Oct 2026 lease slab estimate (excludes drafting, notary & delivery fee).";
 
           rows = [
@@ -1078,8 +1144,14 @@
             ["e-Stamp Duty (स्टाम्प शुल्क)", fmt(stamp) + plus, "gold"],
             ["Registration Fee (Rasid / निबंधन)", willReg ? fmt(reg) + plus : "₹0 (Optional)", ""]
           ];
+          if (sl.cappedAbove10L) {
+            rows.push(["Excess Rent Above ₹10L/yr Cap", fmt(avgAnnual - 1000000) + "/yr (Extra)", ""]);
+          }
           if (mandReg) statuses.push(["status-warn", "<strong>Registration Mandatory:</strong> Leases of 12+ months must be registered at SRO (Sec 17(1)(d), Registration Act)."]);
           else statuses.push(["status-ok", willReg ? "<strong>Voluntary Registration Selected:</strong> Stronger legal validity for GST, banks &amp; corporate setups." : "<strong>No SRO Visit Needed:</strong> 11-month notarized agreement uses valid UP e-Stamp without mandatory SRO visit."]);
+          if (sl.cappedAbove10L) {
+            statuses.push(["status-warn", `<strong>Above ₹10L/yr Cap:</strong> Flat cap covers the first ₹10,00,000/yr. The excess <strong>${fmt(avgAnnual - 1000000)}/yr</strong> attracts ordinary Article 35 rate — confirm final e-Stamp on igrsup.gov.in.`]);
+          }
 
           const capMo = state.propType === "residential" ? 2 : 6;
           const capAmt = monthly * capMo;
@@ -1109,7 +1181,7 @@
             `Type: ${state.propType} | Duration: ${months} months`,
             `Monthly Rent: ${fmt(monthly)} | Deposit: ${fmt(deposit)}`,
             `e-Stamp: ${fmt(stamp)}${plus} | Rasid: ${fmt(reg)}${plus}`,
-            `Total Govt.: ${fmt(total)}${plus}`
+            `Total Govt.: ${fmt(total)}${plus}${sl.cappedAbove10L ? " (1st ₹10L/yr cap; excess extra)" : ""}`
           ];
         } else {
           // Determine taxable base
@@ -1120,45 +1192,68 @@
             baseLabel = amt >= propB ? "Property A (Higher Value)" : "Property B (Higher Value)";
           } else if (d === "lease90") {
             taxable = Math.max(amt + leaseExtra, circ);
-            baseLabel = (amt + leaseExtra) >= circ ? (leaseExtra > 0 ? "Premium + Lease Rent" : "Declared Premium Value") : "Circle Rate Value (Higher)";
+            baseLabel = (amt + leaseExtra) >= circ ? (leaseExtra > 0 ? "Premium + Lease Rent" : "Declared Premium Value") : "Circle Rate Value (Higher!)";
           } else if (["sale", "gift", "ats", "gpa"].includes(d)) {
             taxable = Math.max(amt, circ);
             baseLabel = circ > amt ? "Circle Rate Value (Higher!)" : "Sale Consideration";
           }
 
           const renderGenderCompare = (val, mult = 1, title = "Compare Male vs Female vs Joint Charges") => {
-            const mC = getConveyanceStamp(val * mult, "male", state.area);
-            const fC = getConveyanceStamp(val * mult, "female", state.area);
-            const jC = getConveyanceStamp(val * mult, "joint", state.area);
-            const regBase = Math.round(val * mult * 0.01);
+            const assessed = val * mult;
+            const mC = getConveyanceStamp(assessed, "male", state.area);
+            const fC = getConveyanceStamp(assessed, "female", state.area);
+            const jC = getConveyanceStamp(assessed, "joint", state.area);
+            const regBase = Math.round(assessed * 0.01);
             $("compareTitle").textContent = title;
-            $("compareLead").textContent = `Exact comparison on taxable value ${fmt(val * mult)} (${state.area === "urban" ? "Urban / GNIDA / YEIDA" : "Rural"} zone).`;
+            $("compareLead").textContent = `Exact comparison on taxable value ${fmt(assessed)} (${state.area === "urban" ? "Urban / GNIDA / YEIDA" : "Rural"} zone; stamp rounded up to next ₹10).`;
             $("compareHead").innerHTML = "<tr><th>Buyer Category</th><th>Stamp Rate</th><th>Stamp Duty</th><th>Rasid (1%)</th><th>Total Govt.</th></tr>";
             $("compareBody").innerHTML = [
               { id: "male", lbl: "Male / Company / Firm", c: mC },
-              { id: "female", lbl: "Female Buyer (1% Off up to ₹1 Cr)", c: fC },
-              { id: "joint", lbl: "Joint (Male + Female)*", c: jC }
+              { id: "female", lbl: fC.above1CrFemale ? "Female Buyer (>₹1 Cr — safe rate)" : "Female Buyer (1% Off up to ₹1 Cr)", c: fC },
+              { id: "joint", lbl: jC.above1CrFemale ? "Joint M+F (>₹1 Cr — safe rate)" : "Joint (Male + Female)*", c: jC }
             ].map((o) => `<tr class="${state.buyer === o.id ? "highlight-row" : ""}">
               <td>${o.lbl}</td><td>${o.c.ratePct}%</td><td>${fmt(o.c.duty)}</td><td>${fmt(regBase)}</td><td><strong>${fmt(o.c.duty + regBase)}</strong></td>
             </tr>`).join("");
           };
 
           if (d === "gift" && state.giftRel === "family") {
+            const procFee = 1000;
             stamp = 5000;
-            reg = 1000;
-            total = stamp + reg;
-            badge = "Family Gift Exemption";
-            const normal = getConveyanceStamp(taxable, "male", state.area).duty + taxable * 0.01;
-            saving = Math.max(0, normal - total);
+            reg = Math.min(Math.round(taxable * 0.01), 20000);
+            total = stamp + procFee + reg;
+            badge = "Family Gift • Max ₹26k";
+            totalNote = "₹5,000 flat stamp + ₹1,000 processing + 1% Rasid (capped at ₹20,000 max).";
+            const maleStd = getConveyanceStamp(taxable, "male", state.area).duty + Math.round(taxable * 0.01);
+            const femaleStd = getConveyanceStamp(taxable, "female", state.area).duty + Math.round(taxable * 0.01);
+            saving = Math.max(0, maleStd - total);
             savingText = "Estimated Saving vs Normal Sale Deed";
             rows = [
               ["Taxable Property Value (" + baseLabel + ")", fmt(taxable), ""],
               ["Stamp Duty (UP Family Exemption)", fmt(stamp) + " (Flat)", "gold"],
-              ["Processing / Reg. Fee (Rasid)*", fmt(reg) + " (Flat Ref.)", ""]
+              ["Processing Fee (UP Family Gift)", fmt(procFee) + " (Flat)", ""],
+              ["Registration Fee (Rasid, 1% max ₹20k)", fmt(reg), ""]
             ];
-            statuses.push(["status-ok", "<strong>Blood Relative Exemption:</strong> Applies only to UP notified family members (spouse, parents, children, siblings, etc.)."]);
-            statuses.push(["status-warn", "<strong>Verify Rasid Cap at SRO:</strong> Some SRO portals apply ₹1,000 flat fee while older guides cite ₹20,000 cap. Confirm exact payable fee on igrsup.gov.in before payment."]);
-            renderGenderCompare(taxable, 1, "Family Gift vs Standard Sale Deed (For Reference)");
+            if (saving > 0) rows.push(["Saving vs Normal Male Sale Deed", "− " + fmt(saving), "green"]);
+            statuses.push(["status-ok", "<strong>Blood Relative Exemption:</strong> Applies only to UP notified family members (spouse, parents, children, siblings, etc.). Total = <strong>₹5,000 + ₹1,000 + 1% Rasid (capped at ₹20,000)</strong>."]);
+            statuses.push(["status-warn", "<strong>Verify on IGRSUP:</strong> Confirm eligible relationship, 5-year re-gift lock rule &amp; exact SRO payable amount on igrsup.gov.in before executing."]);
+
+            $("compareTitle").textContent = "Family Gift Deed vs Standard Sale / Gift Deed";
+            $("compareLead").textContent = `Comparison on taxable value ${fmt(taxable)} (${state.area === "urban" ? "Urban" : "Rural"} zone reference).`;
+            $("compareHead").innerHTML = "<tr><th>Deed Option</th><th>Stamp Duty</th><th>Processing + Rasid</th><th>Total Govt.</th></tr>";
+            $("compareBody").innerHTML = [
+              `<tr class="highlight-row"><td><strong>Eligible Blood Relative Gift</strong></td><td>${fmt(stamp)} (Flat)</td><td>${fmt(procFee)} + ${fmt(reg)}</td><td><strong>${fmt(total)}</strong></td></tr>`,
+              `<tr><td>Non-Relative Gift / Sale (Female)</td><td>${fmt(getConveyanceStamp(taxable, "female", state.area).duty)}</td><td>${fmt(Math.round(taxable * 0.01))}</td><td><strong>${fmt(femaleStd)}</strong></td></tr>`,
+              `<tr><td>Non-Relative Gift / Sale (Male)</td><td>${fmt(getConveyanceStamp(taxable, "male", state.area).duty)}</td><td>${fmt(Math.round(taxable * 0.01))}</td><td><strong>${fmt(maleStd)}</strong></td></tr>`
+            ].join("");
+
+            waLines = [
+              "Deed: Gift Deed (Eligible Blood Relative)",
+              `Taxable Value: ${fmt(taxable)}`,
+              `Stamp Duty: ${fmt(stamp)} (Flat) | Processing: ${fmt(procFee)}`,
+              `Rasid (1% max ₹20k): ${fmt(reg)}`,
+              `Total Govt.: ${fmt(total)}`
+            ];
+            if (saving > 0) waLines.push(`Saving vs Normal Sale: ${fmt(saving)}`);
           } else if (d === "partition" && state.partMode === "ancestral") {
             stamp = 10000;
             reg = 0;
@@ -1172,19 +1267,30 @@
             ];
             statuses.push(["status-warn", "<strong>Technical Eligibility:</strong> Flat ₹10,000 rule applies strictly to qualifying ancestral joint-family property where all co-sharers consent. Confirm exact SRO fees before execution."]);
             renderGenderCompare(taxable, 1, "Reference: Normal Sale Rates (Not Applicable to Eligible Ancestral Partition)");
+            waLines = [
+              `Deed: ${DEEDS[d].label} (Ancestral)`,
+              `Property Value: ${fmt(taxable)}`,
+              `Flat Stamp Ref.: ${fmt(stamp)} | Rasid: Confirm at SRO`
+            ];
           } else if (d === "mortgage" && state.mortMode === "without") {
-            stamp = taxable * 0.005;
-            reg = Math.min(taxable * 0.01, 20000);
+            stamp = round10(taxable * 0.005);
+            reg = Math.min(Math.round(taxable * 0.01), 20000);
             total = stamp + reg;
             badge = "Simple Mortgage (0.5% Est.)";
             totalNote = "Indicative bank/simple mortgage estimate. MODT/title-deed deposit caps vary.";
             rows = [
               ["Secured Loan Amount", fmt(taxable), ""],
               ["Est. Stamp Duty (0.5% Ref.)", fmt(stamp), "gold"],
-              ["Est. Registration Fee (Rasid)*", fmt(reg), ""]
+              ["Est. Registration Fee (1% max ₹20k)*", fmt(reg), ""]
             ];
             statuses.push(["status-warn", "<strong>Check Loan Type:</strong> Equitable mortgage (deposit of title deeds) vs registered mortgage deed attracts different UP stamp caps. Verify on IGRSUP / bank format."]);
             renderGenderCompare(taxable, 1, "Reference: Conveyance Rates (If With Possession)");
+            waLines = [
+              `Deed: ${DEEDS[d].label} (Without Possession)`,
+              `Loan Amount: ${fmt(taxable)}`,
+              `Est. Stamp (0.5%): ${fmt(stamp)} | Est. Rasid: ${fmt(reg)}`,
+              `Total Est.: ${fmt(total)}`
+            ];
           } else if (d === "gpa" && state.gpaMode === "general") {
             stamp = 500;
             reg = 0;
@@ -1199,38 +1305,46 @@
             statuses.push(["status-ok", "<strong>No Sale Consideration:</strong> Valid for administrative/family representation only — does not transfer ownership title."]);
             statuses.push(["status-warn", "<strong>Important:</strong> If the GPA gives power to sell to a non-relative for consideration, full conveyance stamp duty applies."]);
             renderGenderCompare(taxable || 5000000, 1, "Reference: If Converted to Irrevocable Sale GPA");
+            waLines = [
+              "Deed: General / Family POA (No Sale Power)",
+              `Indicative Stamp Ref.: ${fmt(stamp)} (Verify e-Stamp)`
+            ];
           } else {
-            // Standard percentage-based Conveyance calculation (Sale, Transfer, Lease 90+, Gift non-relative, ATS, Exchange, Partition general, Mortgage w/ possession, Sale GPA)
+            // Standard percentage-based Conveyance calculation
             const mult = (d === "ats" && state.atsMode === "without") ? 0.5 : (d === "partition" && state.partMode === "general") ? 0.5 : 1.0;
             const effectiveBase = taxable * mult;
             const calc = getConveyanceStamp(effectiveBase, state.buyer, state.area);
             const maleRef = getConveyanceStamp(effectiveBase, "male", state.area);
             stamp = calc.duty;
-            reg = effectiveBase * 0.01;
+            reg = Math.round(effectiveBase * 0.01);
             total = stamp + reg;
             saving = Math.max(0, maleRef.duty - stamp);
-            badge = `${state.buyer === "male" ? "Male" : state.buyer === "female" ? "Female" : "Joint M+F"} • ${calc.ratePct}%`;
+            const buyerLbl = state.buyer === "male" ? "Male" : state.buyer === "female" ? "Female" : "Joint M+F";
+            badge = calc.above1CrFemale ? `${buyerLbl} • ${calc.ratePct}% (>₹1 Cr)` : `${buyerLbl} • ${calc.ratePct}%`;
+            totalNote = calc.above1CrFemale
+              ? `Above ₹1 Cr: full ${calc.ratePct}% rate budgeted as safe estimate (verify rebate on igrsup.gov.in).`
+              : "Stamp rounded up to next ₹10 (UP Stamp Act). Excludes drafting & authority TM charges.";
 
             rows = [
-              ["Taxable Base (" + baseLabel + ")", fmt(taxable), ""],
+              ["Taxable Base (" + baseLabel + ")", fmt(taxable), ""]
             ];
             if (mult !== 1) rows.push([d === "ats" ? "Assessed Value (50% — No Possession)" : "Indicative Share Factor (50%)", fmt(effectiveBase), ""]);
             rows.push(
               [`Stamp Duty (${calc.ratePct}% — स्टाम्प शुल्क)`, fmt(stamp), "gold"],
               ["Registration Fee (1% — Rasid / निबंधन)", fmt(reg), ""]
             );
-            if (saving > 0) rows.push(["Govt. Female Rebate Saved", "− " + fmt(saving), "green"]);
+            if (saving > 0) rows.push(["Govt. Female / Joint Rebate Saved", "− " + fmt(saving), "green"]);
 
             if (state.buyer === "female" && !calc.above1CrFemale && taxable > 0) {
-              statuses.push(["status-ok", `<strong>Female Rebate Applied:</strong> 1% concession (UP Cabinet July 2025 decision, up to ₹1 Cr) saves <strong>${fmt(saving)}</strong>! 1% Rasid fee applies equally.`]);
+              statuses.push(["status-ok", `<strong>Female Rebate Applied:</strong> 1% concession (UP Cabinet July 2025 decision, up to ₹1 Cr residential) saves <strong>${fmt(saving)}</strong>! 1% Rasid fee applies equally.`]);
             } else if (calc.above1CrFemale) {
-              statuses.push(["status-warn", "<strong>Above ₹1 Crore Note:</strong> Published UP guides differ on whether female/joint rebate caps at ₹1 Lakh or drops to 7% above ₹1 Cr. Conservative full rate shown — verify exact figure on igrsup.gov.in before payment."]);
+              statuses.push(["status-warn", `<strong>Above ₹1 Crore Note:</strong> UP's 1% female rebate applies up to ₹1 Crore. For ${toWordsShort(effectiveBase)}, full ${calc.ratePct}% rate is shown safely — confirm on igrsup.gov.in if ₹1L cap applies.`]);
             }
             if (state.buyer === "joint" && !calc.above1CrFemale) {
               statuses.push(["status-warn", "<strong>Joint Ownership (M+F):</strong> 6.5% (urban) / 4.5% (rural) is shown as an indicative planning rate. Confirm exact exemption on IGRSUP / SRO."]);
             }
-            if (circ > amt && ["sale", "lease90", "gift", "ats", "gpa"].includes(d)) {
-              statuses.push(["status-warn", `<strong>Circle Rate Applied:</strong> Your Circle Rate (${fmt(circ)}) is higher than Sale Consideration (${fmt(amt)}), so duty &amp; Rasid are calculated on ${fmt(circ)}.`]);
+            if (circ > compareAmtForCircle && ["sale", "lease90", "gift", "ats", "gpa"].includes(d)) {
+              statuses.push(["status-warn", `<strong>Circle Rate Applied:</strong> Your Circle Rate (${fmt(circ)}) is higher than declared value (${fmt(compareAmtForCircle)}), so duty &amp; Rasid are calculated on ${fmt(circ)}.`]);
             }
             if (d === "ats" && state.atsMode === "without") {
               statuses.push(["status-ok", "<strong>Adjustable Duty:</strong> Stamp duty paid on Agreement to Sell is generally adjustable against the final Sale Deed."]);
@@ -1239,16 +1353,16 @@
               statuses.push(["status-ok", "<strong>GNIDA / YEIDA Lease Deed:</strong> 90-year authority leases are charged at conveyance rate + 1% Rasid. Authority TM charges (if resale) are separate."]);
             }
             renderGenderCompare(taxable, mult);
-          }
 
-          waLines = [
-            `Deed: ${DEEDS[d].label}`,
-            `Buyer: ${state.buyer.toUpperCase()} | Zone: ${state.area.toUpperCase()}`,
-            `Taxable Value: ${fmt(taxable)}`,
-            `Stamp Duty: ${fmt(stamp)} | Rasid (Reg. Fee): ${fmt(reg)}`,
-            `Total Govt.: ${fmt(total)}`
-          ];
-          if (saving > 0) waLines.push(`Rebate/Saving: ${fmt(saving)}`);
+            waLines = [
+              `Deed: ${DEEDS[d].label}`,
+              `Buyer: ${state.buyer.toUpperCase()} | Zone: ${state.area.toUpperCase()}`,
+              `Taxable Value: ${fmt(effectiveBase)}`,
+              `Stamp Duty (${calc.ratePct}%): ${fmt(stamp)} | Rasid (1%): ${fmt(reg)}`,
+              `Total Govt.: ${fmt(total)}`
+            ];
+            if (saving > 0) waLines.push(`Rebate/Saving: ${fmt(saving)}`);
+          }
         }
 
         $("slabBadge").textContent = badge;
@@ -1272,7 +1386,7 @@
         $("mobileWaBtn").href = waUrl;
       }
 
-      // Bind top deed tabs
+      // Bind top deed tabs (reset stale Circle Rate when switching deeds)
       document.querySelectorAll("#deedTabs .deed-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#deedTabs .deed-tab").forEach((b) => {
@@ -1281,6 +1395,9 @@
           });
           btn.classList.add("active");
           btn.setAttribute("aria-selected", "true");
+          if (state.deed !== btn.dataset.deed) {
+            $("circleInput").value = "0";
+          }
           state.deed = btn.dataset.deed;
           update();
         });
@@ -1326,6 +1443,13 @@
           update();
         });
       });
+
+      if ($("clearCircleBtn")) {
+        $("clearCircleBtn").addEventListener("click", () => {
+          $("circleInput").value = "0";
+          update();
+        });
+      }
 
       ["amountInput", "circleInput", "propBInput", "leaseExtraInput", "rentInput", "durationSelect", "escalationInput", "depositInput"].forEach((id) => {
         $(id).addEventListener("input", () => {
