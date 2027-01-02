@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart PDF Scanner &amp; Font Editor Studio | Legal With Shiva</title>
+  <meta name="description" content="Free 100% private browser-based Document Scanner to HD PDF (perspective crop, shadow removal, Magic Color, B&amp;W) and PDF/Photo Font Editor (change text fonts, OCR English/Hindi, signature pad, stamp &amp; merge). Zero uploads." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://legalwithshiva.in/pdf-studio/" />
+  <meta property="og:title" content="Smart PDF Scanner &amp; Font Editor Studio | Legal With Shiva" />
+  <meta property="og:description" content="Scan any photo/file into a crisp real-feel PDF with 4-corner perspective crop &amp; shadow removal, or edit PDF/photo text &amp; fonts directly in your browser. 100% Free &amp; Private." />
+  <meta property="og:image" content="https://legalwithshiva.in/assets/logo-og.jpg" />
+  <meta property="og:url" content="https://legalwithshiva.in/pdf-studio/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,600;0,700;1,400&family=Roboto+Mono:wght@400;600;700&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css?v=1" />
+
+  <!-- Classic UMD browser libraries (100% free, zero server uploads) -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+  <!-- TOP BRAND HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="Legal With Shiva Home">
+        <img src="/assets/logo-user.webp" alt="Legal With Shiva Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Legal With <em>Shiva</em></span>
+          <span class="brand-sub">Smart PDF Scanner &amp; Font Editor</span>
+        </div>
+      </a>
+
+      <nav class="mode-switch" role="tablist" aria-label="Studio mode">
+        <button type="button" class="mode-btn active" id="tabBtnScanner" role="tab" aria-selected="true" data-mode="scanner">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Doc Scanner</span>
+        </button>
+        <button type="button" class="mode-btn" id="tabBtnEditor" role="tab" aria-selected="false" data-mode="editor">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>PDF &amp; Font Editor</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="privacy-pill" title="All files stay on your device. Nothing is uploaded to any server.">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>100% Private</span>
+        </span>
+        <a href="/" class="btn-outline-sm">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HONEST, SUBTLE NOTICE STRIP -->
+  <div class="notice-strip">
+    <div class="notice-inner">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span><strong>Offline Browser Tool:</strong> Zero server uploads, zero watermarks. Use only for your own documents, drafts, forms, flyers &amp; authorized edits &mdash; never alter official/govt. IDs, signed stamp papers or certificates.</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODE 1: PRO DOCUMENT SCANNER -> HD PDF
+       ========================================================= -->
+  <main id="modeScanner" class="workspace active" role="tabpanel" aria-labelledby="tabBtnScanner">
+    <!-- Empty / Upload State -->
+    <section id="scanDropView" class="drop-shell">
+      <div class="drop-card">
+        <div class="drop-badge">CamScanner-Grade • Real Flatbed Look</div>
+        <h1>Scan Any Document Into a <span class="gold-text">Real HD PDF</span></h1>
+        <p class="drop-sub">Photo ya PDF daalein &mdash; 4-corner perspective straighten, automatic shadow removal, Magic Color Pro &amp; crisp B&amp;W scan filter ke saath real scanned PDF banayein.</p>
+
+        <div class="drop-zone" id="scanDropZone">
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>
+          </div>
+          <p class="drop-title">Drop photos or PDF pages here</p>
+          <p class="drop-hint">JPG, PNG, WEBP, or PDF &bull; Multiple pages supported</p>
+          <div class="drop-btns">
+            <label class="btn-gold">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Select Photos / PDF</span>
+              <input type="file" id="scanFileInput" accept="image/*,.pdf" multiple hidden />
+            </label>
+            <label class="btn-wa">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span>Scan With Camera</span>
+              <input type="file" id="scanCameraInput" accept="image/*" capture="environment" multiple hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feat-item"><strong>4-Corner Straighten</strong><span>Perspective warp fixes tilted photos with zoom loupe</span></div>
+          <div class="feat-item"><strong>Shadow Removal</strong><span>Local illumination division turns dark clicks paper-white</span></div>
+          <div class="feat-item"><strong>Magic Color &amp; B&amp;W</strong><span>Natural flatbed ink contrast + crisp unsharp mask</span></div>
+          <div class="feat-item"><strong>Send to Font Editor</strong><span>One click to edit text, add sign, stamp or change fonts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Scanner Studio -->
+    <section id="scanStudioView" class="studio-shell hidden">
+      <!-- Left Page Strip -->
+      <aside class="pages-rail" aria-label="Scanned pages">
+        <div class="rail-head">
+          <span class="rail-title">Pages (<span id="scanPageCount">0</span>)</span>
+          <label class="btn-mini-gold" title="Add more photos or PDF">
+            + Add
+            <input type="file" id="scanAddMoreInput" accept="image/*,.pdf" multiple hidden />
+          </label>
+        </div>
+        <div class="rail-list" id="scanPageList"></div>
+        <div class="rail-foot">
+          <label class="btn-outline-xs full">
+            📷 Camera Add
+            <input type="file" id="scanCameraMoreInput" accept="image/*" capture="environment" multiple hidden />
+          </label>
+        </div>
+      </aside>
+
+      <!-- Center Canvas Stage -->
+      <div class="stage-col">
+        <div class="stage-bar">
+          <div class="stage-bar-group">
+            <button type="button" class="chip-btn active" id="scanViewCropBtn">1. Crop &amp; Straighten</button>
+            <button type="button" class="chip-btn" id="scanViewPreviewBtn">2. Enhanced Scan</button>
+          </div>
+          <div class="stage-bar-group">
+            <button type="button" class="tool-pill" id="scanAutoEdgeBtn" title="Auto-detect paper corners">✨ Auto Corners</button>
+            <button type="button" class="tool-pill" id="scanFullFrameBtn" title="Reset corners to full image">⬜ Full Frame</button>
+            <button type="button" class="tool-pill" id="scanRotateBtn" title="Rotate 90 degrees clockwise">↻ Rotate 90°</button>
+            <button type="button" class="tool-pill primary-soft" id="scanApplyCropBtn" title="Straighten and view enhanced scan">Apply &amp; Enhance →</button>
+          </div>
+        </div>
+
+        <div class="stage-viewport" id="scanViewport">
+          <div class="scan-stage-wrap" id="scanCropWrap">
+            <canvas id="scanCropCanvas"></canvas>
+            <svg id="scanCropOverlay" class="crop-overlay" aria-label="Perspective crop corners"></svg>
+            <div id="scanLoupe" class="loupe hidden" aria-hidden="true">
+              <canvas id="scanLoupeCanvas" width="120" height="120"></canvas>
+              <div class="loupe-cross"></div>
+            </div>
+          </div>
+
+          <div class="scan-stage-wrap hidden" id="scanPreviewWrap">
+            <canvas id="scanPreviewCanvas"></canvas>
+            <div id="scanBusyOverlay" class="busy-overlay hidden">
+              <div class="spinner"></div>
+              <span id="scanBusyText">Enhancing document…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <span id="scanStageHint">Drag the 4 golden corners around your paper edges, then click <strong>Apply &amp; Enhance →</strong></span>
+          <span id="scanPageDims" class="dim-pill"></span>
+        </div>
+      </div>
+
+      <!-- Right Controls Panel -->
+      <aside class="inspector-panel">
+        <div class="panel-scroll">
+          <div class="panel-sec">
+            <h3>Scan Filter</h3>
+            <div class="filter-grid" id="scanFilterGrid">
+              <button type="button" class="filter-btn active" data-filter="magic">
+                <span class="f-swatch f-magic"></span>
+                <span>Magic Color</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="crisp">
+                <span class="f-swatch f-crisp"></span>
+                <span>Crisp Scan</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="bw">
+                <span class="f-swatch f-bw"></span>
+                <span>B&amp;W Doc</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="gray">
+                <span class="f-swatch f-gray"></span>
+                <span>Grayscale</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="original">
+                <span class="f-swatch f-orig"></span>
+                <span>Original</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-sec">
+            <div class="sec-row">
+              <h3>Fine Tune</h3>
+              <button type="button" class="link-btn" id="scanResetTuneBtn">Reset</button>
+            </div>
+            <label class="slider-row">
+              <span>Brightness <b id="valBright">0</b></span>
+              <input type="range" id="rngBright" min="-60" max="80" value="0" />
+            </label>
+            <label class="slider-row">
+              <span>Contrast <b id="valContrast">10</b></span>
+              <input type="range" id="rngContrast" min="-40" max="80" value="10" />
+            </label>
+            <label class="slider-row">
+              <span>Shadow Lift <b id="valShadow">65</b></span>
+              <input type="range" id="rngShadow" min="0" max="100" value="65" />
+            </label>
+            <label class="slider-row">
+              <span>Sharpness <b id="valSharp">35</b></span>
+              <input type="range" id="rngSharp" min="0" max="100" value="35" />
+            </label>
+            <button type="button" class="btn-outline-xs full" id="scanApplyAllBtn">Apply Filter &amp; Sliders to All Pages</button>
+          </div>
+
+          <div class="panel-sec">
+            <h3>PDF Export Settings</h3>
+            <label class="field-row">
+              <span>File Name</span>
+              <input type="text" id="scanPdfName" value="LegalWithShiva_Scanned_Document" placeholder="Document name" />
+            </label>
+            <div class="two-col">
+              <label class="field-row">
+                <span>Page Size</span>
+                <select id="scanPageSize">
+                  <option value="a4" selected>A4</option>
+                  <option value="legal">Legal (IN)</option>
+                  <option value="letter">Letter</option>
+                  <option value="auto">Auto Fit</option>
+                </select>
+              </label>
+              <label class="field-row">
+                <span>Margin</span>
+                <select id="scanMargin">
+                  <option value="12" selected>Narrow</option>
+                  <option value="0">None</option>
+                  <option value="28">Standard</option>
+                </select>
+              </label>
+            </div>
+            <label class="field-row">
+              <span>PDF Quality</span>
+              <select id="scanQuality">
+                <option value="high" selected>High HD (Print Ready)</option>
+                <option value="balanced">Balanced (WhatsApp Friendly)</option>
+                <option value="compact">Compact (Smallest File)</option>
+              </select>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="scanWatermark" />
+              <span>Add subtle footer (&ldquo;Scanned via LegalWithShiva&rdquo;)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-foot">
+          <button type="button" class="btn-gold full" id="scanSendToEditorBtn">
+            ✏️ Open in Font Editor →
+          </button>
+          <button type="button" class="btn-wa full" id="scanExportPdfBtn">
+            ⬇ Download HD PDF
+          </button>
+          <div class="foot-mini-row">
+            <button type="button" class="btn-outline-xs" id="scanDownloadJpgBtn">Save JPG</button>
+            <button type="button" class="btn-outline-xs" id="scanSharePdfBtn">Share PDF</button>
+            <button type="button" class="btn-outline-xs danger" id="scanClearAllBtn">Clear</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODE 2: PDF & PHOTO FONT EDITOR
+       ========================================================= -->
+  <main id="modeEditor" class="workspace" role="tabpanel" aria-labelledby="tabBtnEditor">
+    <!-- Empty / Upload State -->
+    <section id="editDropView" class="drop-shell">
+      <div class="drop-card">
+        <div class="drop-badge">Smart Text &amp; Font Replacement • English + Hindi</div>
+        <h1>Edit Any PDF or Photo &mdash; <span class="gold-text">Change Text &amp; Fonts</span></h1>
+        <p class="drop-sub">PDF ya Photo open karein &mdash; existing text auto-detect karein (Digital PDF instant / OCR for photos), background color automatically match karein, aur naye fonts, size, color, signature &amp; stamp lagakar HD PDF export karein.</p>
+
+        <div class="drop-zone" id="editDropZone">
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <p class="drop-title">Open any PDF or Photo to edit</p>
+          <p class="drop-hint">PDF, JPG, PNG, WEBP &bull; Zero uploads, 100% browser processing</p>
+          <div class="drop-btns">
+            <label class="btn-gold">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Open PDF / Photo</span>
+              <input type="file" id="editFileInput" accept=".pdf,image/*" hidden />
+            </label>
+            <button type="button" class="btn-outline" id="editBlankPageBtn">
+              + Start Blank A4 Page
+            </button>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feat-item"><strong>Smart Font Replace</strong><span>Draw box over old text &rarr; auto-matches paper color &rarr; type in new font</span></div>
+          <div class="feat-item"><strong>Auto-Detect (PDF &amp; OCR)</strong><span>Click any detected English or Hindi text line to swap &amp; restyle</span></div>
+          <div class="feat-item"><strong>12+ Pro &amp; Hindi Fonts</strong><span>Playfair, Merriweather, Inter, Devanagari, Mono, Caveat &amp; more</span></div>
+          <div class="feat-item"><strong>Sign, Stamp &amp; Merge</strong><span>Transparent signature pad, seals/logos, whiteout, rotate &amp; merge PDFs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Editor Studio -->
+    <section id="editStudioView" class="studio-shell hidden">
+      <!-- Left Page Strip -->
+      <aside class="pages-rail" aria-label="Document pages">
+        <div class="rail-head">
+          <span class="rail-title">Pages (<span id="editPageCount">0</span>)</span>
+          <label class="btn-mini-gold" title="Append another PDF or image">
+            + Merge
+            <input type="file" id="editMergeInput" accept=".pdf,image/*" multiple hidden />
+          </label>
+        </div>
+        <div class="rail-list" id="editPageList"></div>
+        <div class="rail-foot">
+          <button type="button" class="btn-outline-xs full" id="editAddBlankBtn">+ Blank A4</button>
+        </div>
+      </aside>
+
+      <!-- Center Editor Canvas Stage -->
+      <div class="stage-col">
+        <div class="stage-bar edit-toolbar">
+          <div class="stage-bar-group">
+            <button type="button" class="tool-btn active" data-tool="select" title="Select, move, resize & edit">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l7.1 17 2.5-7.4L21 11.1z"/></svg>
+              <span>Select</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="patch" title="Drag over any text to auto-match background & replace with new font">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2" stroke-dasharray="3 2"/><path d="M8 12h8"/></svg>
+              <span>Replace Text</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="text" title="Click anywhere to add new text">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              <span>Add Text</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="erase" title="Cover area with auto-matched or white patch">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20H7L3 16c-.6-.6-.6-1.5 0-2.1L13.1 3.8c.6-.6 1.5-.6 2.1 0l5 5c.6.6.6 1.5 0 2.1L11 20"/></svg>
+              <span>Cover / Erase</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="highlight" title="Drag to highlight text">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+              <span>Highlight</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="draw" title="Freehand pen draw">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              <span>Draw</span>
+            </button>
+            <button type="button" class="tool-btn" id="editOpenSignBtn" title="Draw or type signature">
+              <span>✍ Sign</span>
+            </button>
+            <label class="tool-btn" title="Insert stamp, seal, logo or photo">
+              <span>🖼 Image</span>
+              <input type="file" id="editInsertImgInput" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <div class="stage-bar-group">
+            <button type="button" class="tool-pill" id="editUndoBtn" title="Undo (Ctrl+Z)" disabled>↶</button>
+            <button type="button" class="tool-pill" id="editRedoBtn" title="Redo (Ctrl+Y)" disabled>↷</button>
+            <div class="zoom-grp">
+              <button type="button" class="tool-pill" id="editZoomOutBtn" title="Zoom out">−</button>
+              <span id="editZoomLabel">100%</span>
+              <button type="button" class="tool-pill" id="editZoomInBtn" title="Zoom in">+</button>
+              <button type="button" class="tool-pill" id="editZoomFitBtn" title="Fit width">Fit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-Detect Bar -->
+        <div class="detect-bar">
+          <div class="detect-left">
+            <button type="button" class="detect-btn" id="editDetectPdfBtn" title="Extract embedded text boxes directly from digital PDFs">
+              ⚡ Detect PDF Text
+            </button>
+            <div class="ocr-grp">
+              <select id="editOcrLang" aria-label="OCR language">
+                <option value="eng">English OCR</option>
+                <option value="hin+eng">Hindi + English OCR</option>
+                <option value="hin">Hindi OCR</option>
+              </select>
+              <button type="button" class="detect-btn gold-soft" id="editDetectOcrBtn" title="Run free local OCR on photos & scanned PDFs">
+                🔍 Auto-Detect Photo Text (OCR)
+              </button>
+            </div>
+            <button type="button" class="detect-btn hidden" id="editClearDetectBtn">✕ Hide Boxes</button>
+          </div>
+          <div class="detect-status" id="editDetectStatus">Tip: Pick <strong>Replace Text</strong> &amp; drag over any text to swap its font seamlessly.</div>
+        </div>
+
+        <!-- Progress bar for OCR -->
+        <div id="editOcrProgress" class="ocr-progress hidden">
+          <div class="ocr-bar"><div class="ocr-fill" id="editOcrFill"></div></div>
+          <span id="editOcrText">Preparing OCR engine…</span>
+        </div>
+
+        <!-- Canvas Stage -->
+        <div class="stage-viewport editor-viewport" id="editViewport">
+          <div class="page-frame" id="editPageFrame">
+            <canvas id="editBgCanvas"></canvas>
+            <canvas id="editDrawCanvas"></canvas>
+            <div id="editDetectLayer" class="detect-layer"></div>
+            <div id="editObjLayer" class="obj-layer"></div>
+            <div id="editTempRect" class="temp-rect hidden"></div>
+            <div id="editBusyOverlay" class="busy-overlay hidden">
+              <div class="spinner"></div>
+              <span id="editBusyText">Loading page…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <span id="editFootHint">Click any object to edit font/color &bull; Double-click text to type &bull; <strong>Ctrl+Z</strong> to undo</span>
+          <span id="editPageInfo" class="dim-pill"></span>
+        </div>
+      </div>
+
+      <!-- Right Inspector Panel -->
+      <aside class="inspector-panel">
+        <div class="panel-scroll">
+          <!-- No selection state -->
+          <div id="inspEmpty" class="panel-sec">
+            <h3>How to Change Photo/PDF Font</h3>
+            <ol class="quick-steps">
+              <li>Click <strong>⚡ Detect PDF Text</strong> (digital PDF) ya <strong>🔍 OCR</strong> (photo/scan) &mdash; <em>OR</em> pick <strong>Replace Text</strong> aur purane text ke upar drag karein.</li>
+              <li>Background color <strong>automatically match</strong> ho jayega so purana text smoothly chhup jaaye.</li>
+              <li>Naya text type karein aur right panel se <strong>Font, Size, Weight, Color</strong> change karein.</li>
+            </ol>
+            <div class="pen-box" id="penSettingsBox">
+              <h4>Draw / Pen Options</h4>
+              <div class="two-col">
+                <label class="field-row">
+                  <span>Color</span>
+                  <input type="color" id="penColor" value="#1F1D1A" />
+                </label>
+                <label class="field-row">
+                  <span>Size (<b id="penSizeVal">3</b>px)</span>
+                  <input type="range" id="penSize" min="1" max="24" value="3" />
+                </label>
+              </div>
+            </div>
+            <div class="pen-box" style="margin-top:10px;">
+              <h4>Highlight / Erase Options</h4>
+              <div class="two-col">
+                <label class="field-row">
+                  <span>Erase Mode</span>
+                  <select id="eraseModeSel">
+                    <option value="auto" selected>Auto-Match BG</option>
+                    <option value="white">Pure White</option>
+                    <option value="custom">Custom Color</option>
+                  </select>
+                </label>
+                <label class="field-row">
+                  <span>Highlight</span>
+                  <input type="color" id="hlColor" value="#F7DF72" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text Object Inspector -->
+          <div id="inspText" class="panel-sec hidden">
+            <div class="sec-row">
+              <h3>Text &amp; Font Style</h3>
+              <button type="button" class="link-btn danger" id="objDeleteBtn">Delete</button>
+            </div>
+
+            <label class="field-row">
+              <span>Text Content</span>
+              <textarea id="propText" rows="3" placeholder="Type replacement text…"></textarea>
+            </label>
+
+            <label class="field-row">
+              <span>Font Family (English + Hindi)</span>
+              <select id="propFont">
+                <option value="'Inter', sans-serif">Inter (Modern Clean)</option>
+                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Brand)</option>
+                <option value="'Poppins', sans-serif">Poppins (Modern Bold)</option>
+                <option value="'Roboto', sans-serif">Roboto (Standard Android)</option>
+                <option value="'Noto Sans Devanagari', 'Inter', sans-serif">Noto Sans Devanagari (हिन्दी / Hindi)</option>
+                <option value="'Playfair Display', serif">Playfair Display (Royal Serif)</option>
+                <option value="'Merriweather', serif">Merriweather (Legal Deed Serif)</option>
+                <option value="'Libre Baskerville', serif">Libre Baskerville (Formal Print)</option>
+                <option value="Georgia, 'Times New Roman', serif">Times / Georgia (Classic Doc)</option>
+                <option value="'Roboto Mono', monospace">Roboto Mono (Typewriter / Form)</option>
+                <option value="'Oswald', sans-serif">Oswald (Bold Poster Head)</option>
+                <option value="'Caveat', cursive">Caveat (Handwritten Note)</option>
+              </select>
+            </label>
+
+            <div class="two-col">
+              <label class="field-row">
+                <span>Size (px)</span>
+                <input type="number" id="propSize" min="6" max="200" step="0.5" value="18" />
+              </label>
+              <label class="field-row">
+                <span>Weight</span>
+                <select id="propWeight">
+                  <option value="400">Regular</option>
+                  <option value="500">Medium</option>
+                  <option value="600">SemiBold</option>
+                  <option value="700">Bold</option>
+                  <option value="800">ExtraBold</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="style-toggle-row">
+              <button type="button" class="toggle-sq" id="propBoldBtn" title="Bold"><b>B</b></button>
+              <button type="button" class="toggle-sq" id="propItalicBtn" title="Italic"><i>I</i></button>
+              <button type="button" class="toggle-sq" id="propUnderlineBtn" title="Underline"><u>U</u></button>
+              <button type="button" class="toggle-sq" data-align="left" title="Align left">⯇</button>
+              <button type="button" class="toggle-sq" data-align="center" title="Align center">≡</button>
+              <button type="button" class="toggle-sq" data-align="right" title="Align right">⯈</button>
+            </div>
+
+            <div class="two-col">
+              <label class="field-row">
+                <span>Text Color</span>
+                <div class="color-combo">
+                  <input type="color" id="propColor" value="#1F1D1A" />
+                  <button type="button" class="pick-btn" id="pickTextColorBtn" title="Pick exact text color from document">💧</button>
+                </div>
+              </label>
+              <label class="field-row">
+                <span>Cover BG Color</span>
+                <div class="color-combo">
+                  <input type="color" id="propBgColor" value="#FFFFFF" />
+                  <button type="button" class="pick-btn" id="pickBgColorBtn" title="Pick exact paper color from document">💧</button>
+                </div>
+              </label>
+            </div>
+
+            <div class="two-col">
+              <label class="field-row">
+                <span>BG Mode</span>
+                <select id="propBgMode">
+                  <option value="solid">Cover Patch</option>
+                  <option value="transparent">Transparent</option>
+                </select>
+              </label>
+              <label class="field-row">
+                <span>BG Opacity (<b id="valBgOp">100</b>%)</span>
+                <input type="range" id="propBgOpacity" min="0" max="100" value="100" />
+              </label>
+            </div>
+
+            <div class="two-col">
+              <label class="field-row">
+                <span>Line Height</span>
+                <input type="number" id="propLineHeight" min="0.8" max="2.5" step="0.05" value="1.2" />
+              </label>
+              <label class="field-row">
+                <span>Letter Space</span>
+                <input type="number" id="propLetterSpacing" min="-3" max="16" step="0.2" value="0" />
+              </label>
+            </div>
+
+            <div class="two-col">
+              <label class="field-row">
+                <span>Rotate (°)</span>
+                <input type="number" id="propRotate" min="-180" max="180" step="1" value="0" />
+              </label>
+              <label class="field-row">
+                <span>Padding (px)</span>
+                <input type="number" id="propPad" min="0" max="40" step="1" value="4" />
+              </label>
+            </div>
+
+            <div class="action-chips">
+              <button type="button" class="btn-outline-xs" id="propAutoMatchBtn">🎯 Re-Match BG</button>
+              <button type="button" class="btn-outline-xs" id="objDupBtn">Duplicate</button>
+              <button type="button" class="btn-outline-xs" id="objFrontBtn">↑ Front</button>
+            </div>
+          </div>
+
+          <!-- Generic Box / Image / Highlight Inspector -->
+          <div id="inspBox" class="panel-sec hidden">
+            <div class="sec-row">
+              <h3 id="inspBoxTitle">Layer Options</h3>
+              <button type="button" class="link-btn danger" id="boxDeleteBtn">Delete</button>
+            </div>
+            <label class="field-row" id="boxColorRow">
+              <span>Fill Color</span>
+              <div class="color-combo">
+                <input type="color" id="boxColor" value="#FFFFFF" />
+                <button type="button" class="pick-btn" id="pickBoxColorBtn" title="Sample color from page">💧</button>
+              </div>
+            </label>
+            <label class="slider-row">
+              <span>Opacity <b id="valBoxOp">100</b>%</span>
+              <input type="range" id="boxOpacity" min="10" max="100" value="100" />
+            </label>
+            <label class="field-row">
+              <span>Rotate (°)</span>
+              <input type="number" id="boxRotate" min="-180" max="180" step="1" value="0" />
+            </label>
+            <div class="action-chips">
+              <button type="button" class="btn-outline-xs" id="boxDupBtn">Duplicate</button>
+              <button type="button" class="btn-outline-xs" id="boxFrontBtn">↑ Front</button>
+            </div>
+          </div>
+
+          <!-- Export Section -->
+          <div class="panel-sec">
+            <h3>Export Edited PDF</h3>
+            <label class="field-row">
+              <span>File Name</span>
+              <input type="text" id="editPdfName" value="LegalWithShiva_Edited_Document" />
+            </label>
+            <label class="field-row">
+              <span>Output Resolution</span>
+              <select id="editQuality">
+                <option value="2" selected>Ultra HD (2× Print Crisp)</option>
+                <option value="1.5">Balanced (WhatsApp Friendly)</option>
+                <option value="1">Compact (Smallest Size)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-foot">
+          <button type="button" class="btn-wa full" id="editExportPdfBtn">
+            ⬇ Export Edited PDF
+          </button>
+          <div class="foot-mini-row">
+            <button type="button" class="btn-outline-xs" id="editExportPngBtn">Save PNG</button>
+            <button type="button" class="btn-outline-xs" id="editSharePdfBtn">Share PDF</button>
+            <button type="button" class="btn-outline-xs danger" id="editCloseDocBtn">New File</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- SIGNATURE MODAL -->
+  <div id="signModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="signModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="signModalTitle">Add Signature</h3>
+        <button type="button" class="modal-x" id="signCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="sign-tabs">
+        <button type="button" class="chip-btn active" id="signTabDraw">✍ Draw Sign</button>
+        <button type="button" class="chip-btn" id="signTabType">Abc Type Sign</button>
+      </div>
+      <div id="signDrawPane">
+        <div class="sign-pad-wrap">
+          <canvas id="signCanvas" width="520" height="200"></canvas>
+        </div>
+        <div class="sign-opts">
+          <label class="inline-opt">Ink:
+            <input type="color" id="signInkColor" value="#1F1D1A" />
+          </label>
+          <button type="button" class="btn-outline-xs" id="signClearBtn">Clear Pad</button>
+        </div>
+      </div>
+      <div id="signTypePane" class="hidden">
+        <input type="text" id="signTypeInput" placeholder="Type your full name…" value="Authorized Sign" />
+        <div class="sign-type-preview" id="signTypePreview">Authorized Sign</div>
+        <label class="inline-opt" style="margin-top:8px;">Ink:
+          <input type="color" id="signTypeColor" value="#1F1D1A" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline-sm" id="signCancelBtn">Cancel</button>
+        <button type="button" class="btn-wa" id="signInsertBtn">Place Signature on Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- App scripts -->
+  <script src="./scanner.js?v=1" defer></script>
+  <script src="./editor.js?v=1" defer></script>
+  <script>
+    // Mode switcher shared between Scanner & Editor
+    document.addEventListener('DOMContentLoaded', () => {
+      const btnScan = document.getElementById('tabBtnScanner');
+      const btnEdit = document.getElementById('tabBtnEditor');
+      const secScan = document.getElementById('modeScanner');
+      const secEdit = document.getElementById('modeEditor');
+
+      window.switchStudioMode = (mode) => {
+        const isScan = mode === 'scanner';
+        btnScan.classList.toggle('active', isScan);
+        btnEdit.classList.toggle('active', !isScan);
+        btnScan.setAttribute('aria-selected', String(isScan));
+        btnEdit.setAttribute('aria-selected', String(!isScan));
+        secScan.classList.toggle('active', isScan);
+        secEdit.classList.toggle('active', !isScan);
+        window.dispatchEvent(new CustomEvent('studio-mode-changed', { detail: { mode } }));
+      };
+
+      btnScan.addEventListener('click', () => window.switchStudioMode('scanner'));
+      btnEdit.addEventListener('click', () => window.switchStudioMode('editor'));
+
+      let toastTimer = null;
+      window.showToast = (msg, ms = 2800) => {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), ms);
+      };
+
+      // Configure PDF.js worker once available
+      const setWorker = () => {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          return true;
+        }
+        return false;
+      };
+      if (!setWorker()) {
+        const t = setInterval(() => { if (setWorker()) clearInterval(t); }, 150);
+        setTimeout(() => clearInterval(t), 12000);
+      }
+
+      // Sign modal ink default check (classic black/charcoal ink)
+      const signInk = document.getElementById('signInkColor');
+      if (signInk) signInk.value = '#1F1D1A';
+    });
+  </script>
+</body>
+</html>
